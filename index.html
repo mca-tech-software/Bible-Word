@@ -820,9 +820,9 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v5</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v5</span> • <strong>Build:</strong> Dec 9, 2026</p>
- <p class="small-note" style="margin:0;">Includes scrollable flashcards with hidden-word summary pill, adjustable letter wheel size, 10-word verse chunking, 66-book autocomplete, nature/instrumental soundscapes, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v6</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v6</span> • <strong>Build:</strong> Dec 11, 2026</p>
+ <p class="small-note" style="margin:0;">Includes in-library verse editing, scrollable flashcards with hidden-word summary pill, adjustable letter wheel size, 10-word verse chunking, 66-book autocomplete, nature/instrumental soundscapes, and offline PWA support.</p>
  </div>
  </section>
  </main>
@@ -894,11 +894,39 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 </div>
 
+<!-- Edit Verse Overlay -->
+<div class="overlay" id="edit-overlay">
+ <div class="modal">
+ <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+ <h3 style="margin:0;">✏️ Edit Verse</h3>
+ <button class="btn btn-sm" id="btn-edit-close">✕ Close</button>
+ </div>
+ <label class="field-lbl">Bible Reference (66-book autocomplete)</label>
+ <div class="ac-wrap">
+ <input type="text" id="edit-ref" placeholder="e.g., Philippians 4:6-7" autocomplete="off">
+ <div class="ac-list" id="edit-ac"></div>
+ <div class="ac-hint" id="edit-ac-hint"></div>
+ </div>
+ <label class="field-lbl">Translation Label</label>
+ <div class="chip-row" id="edit-trans-chips"></div>
+ <input type="text" id="edit-trans" placeholder="NKJV, ESV, NLT, NASB...">
+ <label class="field-lbl">Category (updates its Flashcard Deck)</label>
+ <input type="text" id="edit-cat" list="cat-datalist" placeholder="Peace, Strength, Survival Verses...">
+ <label class="field-lbl">Verse Text</label>
+ <textarea id="edit-text" style="min-height:110px;" placeholder="Edit verse text..."></textarea>
+ <div class="row" style="margin-top:12px;">
+ <button class="btn" id="btn-edit-cancel">Cancel</button>
+ <button class="btn btn-primary" id="btn-edit-save" style="flex:1;">💾 Save Changes</button>
+ <button class="btn btn-accent" id="btn-edit-save-play">Save &amp; Play ▶</button>
+ </div>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
 (() => {
- const APP_VERSION = 'v5';
+ const APP_VERSION = 'v6';
  const STORAGE_KEY = 'bible_word_v1';
  const LEGACY_KEYS = ['selah_word_v1', 'selah_word_state', 'bible_word_state'];
 
@@ -1881,6 +1909,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  }
  setupAutocomplete('fetch-ref', 'fetch-ac', 'fetch-ac-hint');
  setupAutocomplete('paste-ref', 'paste-ac', 'paste-ac-hint');
+ setupAutocomplete('edit-ref', 'edit-ac', 'edit-ac-hint');
 
  // ===== ADD / FETCH VERSES =====
  $('subtab-fetch').onclick = () => {
@@ -2018,10 +2047,12 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <div class="row">
  <button class="btn btn-primary btn-sm" data-play="${v.id}">▶ Play</button>
  <button class="btn btn-sm" data-deck="${v.category}">🃏 Study Deck</button>
+ <button class="btn btn-sm" data-edit="${v.id}">✏️ Edit</button>
  <button class="btn btn-sm" data-del="${v.id}" style="margin-left:auto;">🗑</button>
  </div>`;
  div.querySelector('[data-play]').onclick = () => { switchTab('play'); startPuzzle(v.id); };
  div.querySelector('[data-deck]').onclick = () => { fcDeck = v.category; fcIdx = 0; switchTab('cards'); renderFlashcards(); };
+ div.querySelector('[data-edit]').onclick = () => openEditModal(v.id);
  div.querySelector('[data-del]').onclick = () => {
  if (state.verses.length <= 1) return showToast('Keep at least 1 verse in your library.');
  state.verses = state.verses.filter(x => x.id !== v.id);
@@ -2032,6 +2063,80 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  });
  }
  $('lib-search').oninput = renderLibrary;
+
+ // ===== EDIT VERSE IN LIBRARY =====
+ let editingVerseId = null;
+ function syncEditTransChips(val) {
+ const upper = (val || '').trim().toUpperCase();
+ $('edit-trans-chips').querySelectorAll('.chip').forEach(x => {
+ x.classList.toggle('active', x.textContent === upper);
+ });
+ }
+ TRANS_CHIPS.forEach(t => {
+ const c = document.createElement('button');
+ c.type = 'button';
+ c.className = 'chip';
+ c.textContent = t;
+ c.onclick = () => {
+ $('edit-trans').value = t;
+ syncEditTransChips(t);
+ };
+ $('edit-trans-chips').appendChild(c);
+ });
+ $('edit-trans').addEventListener('input', (e) => syncEditTransChips(e.target.value));
+
+ function openEditModal(verseId) {
+ const v = state.verses.find(x => x.id === verseId);
+ if (!v) return;
+ editingVerseId = v.id;
+ $('edit-ref').value = v.ref || '';
+ $('edit-trans').value = v.trans || '';
+ $('edit-cat').value = v.category || 'General';
+ $('edit-text').value = v.text || '';
+ $('edit-ac-hint').textContent = '';
+ $('edit-ac').classList.remove('open');
+ syncEditTransChips(v.trans);
+ $('edit-overlay').classList.add('open');
+ }
+ function closeEditModal() {
+ $('edit-overlay').classList.remove('open');
+ $('edit-ac').classList.remove('open');
+ editingVerseId = null;
+ }
+ function saveEditedVerse(playNow) {
+ if (!editingVerseId) return;
+ const v = state.verses.find(x => x.id === editingVerseId);
+ if (!v) return closeEditModal();
+ const ref = $('edit-ref').value.trim();
+ const text = $('edit-text').value.replace(/\s+/g, ' ').trim();
+ if (!ref || !text) return showToast('Please enter both Reference and Verse Text.');
+ const trans = ($('edit-trans').value || 'CUSTOM').trim().toUpperCase() || 'CUSTOM';
+ const cat = ($('edit-cat').value || 'General').trim() || 'General';
+ if (!state.categories.includes(cat)) state.categories.push(cat);
+ v.ref = ref;
+ v.text = text;
+ v.trans = trans;
+ v.category = cat;
+ saveState();
+ refreshCategoriesDatalist();
+ renderLibrary();
+ renderFlashcards();
+ closeEditModal();
+ if (playNow) {
+ switchTab('play');
+ startPuzzle(v.id);
+ } else if (puzzle && puzzle.verse.id === v.id) {
+ startPuzzle(v.id);
+ }
+ showToast(`Updated "${v.ref}"!`);
+ }
+ $('btn-edit-close').onclick = closeEditModal;
+ $('btn-edit-cancel').onclick = closeEditModal;
+ $('btn-edit-save').onclick = () => saveEditedVerse(false);
+ $('btn-edit-save-play').onclick = () => saveEditedVerse(true);
+ $('edit-overlay').addEventListener('click', (e) => {
+ if (e.target === $('edit-overlay')) closeEditModal();
+ });
 
  // ===== 3D FLASHCARDS =====
  let fcDeck = 'All', fcIdx = 0, fcRefFirst = true, fcPeek = false;
