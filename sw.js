@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-word-v6-cache';
+const CACHE_NAME = 'bible-word-v7-cache';
 const APP_SHELL = [
   './',
   './index.html',
@@ -38,6 +38,12 @@ self.addEventListener('fetch', (event) => {
         headers: { 'Content-Type': 'application/json' }
       }))
     );
+    return;
+  }
+
+  // Always bypass cache for live GitHub version checks
+  if (url.searchParams.has('vcheck')) {
+    event.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
 

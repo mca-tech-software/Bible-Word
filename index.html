@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
+<meta name="app-version" content="7">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -522,6 +523,35 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 @media (min-width: 960px) and (orientation: landscape) {
  .play-stage { grid-template-columns: 1fr 400px; }
 }
+
+/* Automatic GitHub Update Banner */
+.update-banner {
+ display: none; align-items: center; justify-content: space-between; gap: 8px;
+ padding: 8px 12px; flex-shrink: 0;
+ background: linear-gradient(135deg, var(--c1), var(--c3));
+ color: #fff; border-bottom: 1px solid rgba(255,255,255,0.22);
+ box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+ animation: slideDownBanner 0.22s ease-out;
+}
+.update-banner.show { display: flex; }
+@keyframes slideDownBanner {
+ from { opacity: 0; transform: translateY(-8px); }
+ to { opacity: 1; transform: translateY(0); }
+}
+.update-banner-btn {
+ flex: 1; border: none; background: transparent; color: #fff;
+ font-weight: 800; font-size: 0.84rem; text-align: left; cursor: pointer;
+ padding: 2px 0; display: flex; align-items: center; gap: 6px;
+}
+.update-banner-close {
+ border: none; background: rgba(255,255,255,0.2); color: #fff;
+ width: 26px; height: 26px; border-radius: 50%; font-weight: 800;
+ font-size: 0.78rem; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+}
+@media (min-width: 700px) {
+ .update-banner { padding: 10px 24px; }
+ .update-banner-btn { font-size: 0.96rem; }
+}
 </style>
 </head>
 <body>
@@ -540,6 +570,11 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="icon-btn" id="btn-theme-pop" title="Themes">🎨</button>
  </div>
  </header>
+
+ <div class="update-banner" id="update-banner" role="alert">
+ <button class="update-banner-btn" id="btn-apply-update" type="button">✨ Update available — Tap to update</button>
+ <button class="update-banner-close" id="btn-dismiss-update" type="button" title="Dismiss">✕</button>
+ </div>
 
  <main class="main-area">
  <!-- PLAY TAB -->
@@ -820,9 +855,13 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v6</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v6</span> • <strong>Build:</strong> Dec 11, 2026</p>
- <p class="small-note" style="margin:0;">Includes in-library verse editing, scrollable flashcards with hidden-word summary pill, adjustable letter wheel size, 10-word verse chunking, 66-book autocomplete, nature/instrumental soundscapes, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v7</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v7</span> • <strong>Build:</strong> Dec 11, 2026</p>
+ <p class="small-note" style="margin:0 0 10px;">Includes automatic GitHub update detection, in-library verse editing, scrollable flashcards with hidden-word summary pill, adjustable letter wheel size, 10-word verse chunking, 66-book autocomplete, nature/instrumental soundscapes, and offline PWA support.</p>
+ <div class="row" style="align-items:center;">
+ <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
+ <span class="small-note" id="update-check-status"></span>
+ </div>
  </div>
  </section>
  </main>
@@ -926,7 +965,9 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
 <script>
 (() => {
- const APP_VERSION = 'v6';
+ const APP_VERSION_NUM = 7;
+ const APP_VERSION = 'v' + APP_VERSION_NUM;
+ const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
  const LEGACY_KEYS = ['selah_word_v1', 'selah_word_state', 'bible_word_state'];
 
@@ -2497,11 +2538,15 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('btn-install-top').onclick = triggerInstall;
  $('btn-install-settings').onclick = triggerInstall;
 
+ let swRegistration = null;
+ let pendingUpdateVer = null;
+ let lastUpdateCheckTs = 0;
+
  async function initPWA() {
  const notes = [];
  if ('serviceWorker' in navigator) {
  try {
- await navigator.serviceWorker.register('./sw.js', { scope: './' });
+ swRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
  notes.push('Offline mode: Active');
  } catch (e) { notes.push('Offline mode: Waiting for HTTPS host'); }
  }
@@ -2514,6 +2559,90 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('pwa-status').textContent = notes.join(' • ') || 'Ready';
  }
 
+ function parseRemoteVersion(htmlText) {
+ const metaMatch = htmlText.match(/<meta\s+name=["']app-version["']\s+content=["'](\d+)["']/i);
+ if (metaMatch) return parseInt(metaMatch[1], 10);
+ const numMatch = htmlText.match(/const\s+APP_VERSION_NUM\s*=\s*(\d+)/);
+ if (numMatch) return parseInt(numMatch[1], 10);
+ const strMatch = htmlText.match(/const\s+APP_VERSION\s*=\s*['"]v(\d+)['"]/i);
+ if (strMatch) return parseInt(strMatch[1], 10);
+ return null;
+ }
+
+ function showUpdateBanner(newVer) {
+ pendingUpdateVer = newVer;
+ $('btn-apply-update').textContent = `✨ Update available (v${newVer}) — Tap to update`;
+ $('btn-apply-update').disabled = false;
+ $('update-banner').classList.add('show');
+ $('update-check-status').textContent = `New update ready: Bible Word v${newVer}! Tap the banner above to update.`;
+ }
+
+ async function checkForGitHubUpdate(manual = false) {
+ const now = Date.now();
+ if (!manual && now - lastUpdateCheckTs < 120000) return;
+ if (!navigator.onLine) {
+ if (manual) {
+ $('update-check-status').textContent = 'Offline — connect to the internet to check.';
+ showToast('Offline — unable to check for updates.');
+ }
+ return;
+ }
+ lastUpdateCheckTs = now;
+ if (manual) {
+ $('update-check-status').textContent = 'Checking GitHub for updates...';
+ $('btn-check-updates').disabled = true;
+ }
+ try {
+ const res = await fetch(`./index.html?vcheck=${now}`, { cache: 'no-store' });
+ if (!res.ok) throw new Error('HTTP ' + res.status);
+ const text = await res.text();
+ const remoteVer = parseRemoteVersion(text);
+ if (remoteVer && remoteVer > APP_VERSION_NUM) {
+ showUpdateBanner(remoteVer);
+ if (manual) showToast(`✨ New update v${remoteVer} available!`);
+ } else if (manual) {
+ $('update-check-status').textContent = `You're up to date (Bible Word ${APP_VERSION}).`;
+ showToast(`You're on the latest version (${APP_VERSION}).`);
+ }
+ } catch (e) {
+ if (manual) {
+ $('update-check-status').textContent = 'Could not reach GitHub right now. Try again shortly.';
+ showToast('Update check failed — try again when online.');
+ }
+ } finally {
+ if (manual) $('btn-check-updates').disabled = false;
+ }
+ }
+
+ async function applyAppUpdate() {
+ const btn = $('btn-apply-update');
+ btn.disabled = true;
+ btn.textContent = '⏳ Installing new update...';
+ try {
+ localStorage.setItem(UPDATE_FLAG_KEY, String(pendingUpdateVer || (APP_VERSION_NUM + 1)));
+ } catch (e) {}
+ try {
+ if ('caches' in window) {
+ const keys = await caches.keys();
+ await Promise.all(keys.map(k => caches.delete(k)));
+ }
+ if (swRegistration) {
+ await swRegistration.update().catch(() => {});
+ } else if ('serviceWorker' in navigator) {
+ const regs = await navigator.serviceWorker.getRegistrations();
+ await Promise.all(regs.map(r => r.update().catch(() => {})));
+ }
+ } catch (e) {}
+ window.location.reload();
+ }
+
+ $('btn-apply-update').onclick = applyAppUpdate;
+ $('btn-dismiss-update').onclick = () => $('update-banner').classList.remove('show');
+ $('btn-check-updates').onclick = () => checkForGitHubUpdate(true);
+ document.addEventListener('visibilitychange', () => {
+ if (!document.hidden) checkForGitHubUpdate(false);
+ });
+
  // ===== BOOT =====
  applyTheme(state.settings.theme);
  syncSettingsUI();
@@ -2523,6 +2652,14 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  renderBadges();
  startPuzzle(state.currentVerseId);
  initPWA();
+ try {
+ const updatedFlag = localStorage.getItem(UPDATE_FLAG_KEY);
+ if (updatedFlag) {
+ localStorage.removeItem(UPDATE_FLAG_KEY);
+ setTimeout(() => showToast(`✨ New update applied! Running Bible Word ${APP_VERSION}`), 500);
+ }
+ } catch (e) {}
+ setTimeout(() => checkForGitHubUpdate(false), 1500);
 })();
 </script>
 </body>
