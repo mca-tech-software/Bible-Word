@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="9">
+<meta name="app-version" content="10">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -695,6 +695,86 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  .bm-ref-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
  .bm-ref-item { font-size: 0.94rem; padding: 8px 10px; }
 }
+
+/* ===== Books Scramble Mode ===== */
+.bm-subtabs {
+ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
+}
+.bm-subtabs button {
+ border: 1.5px solid var(--border); background: var(--surface-strong); color: var(--text);
+ border-radius: 12px; padding: 9px 10px; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+ display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.bm-subtabs button.active {
+ background: linear-gradient(135deg, var(--c1), var(--c3)); color: #fff; border-color: transparent;
+ box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+}
+.bs-scope-bar {
+ display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px;
+}
+.bs-scope-bar button {
+ border: 1.5px solid var(--border); background: var(--surface-strong); color: var(--text);
+ border-radius: 11px; padding: 8px 6px; font-weight: 800; font-size: 0.78rem; cursor: pointer;
+ text-align: center;
+}
+.bs-scope-bar button.active {
+ background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; border-color: transparent;
+ box-shadow: 0 3px 10px rgba(0,0,0,0.14);
+}
+.bs-placed-box {
+ max-height: 210px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+ padding: 8px; border-radius: 12px; background: rgba(99,102,241,0.06);
+ border: 1.5px dashed var(--border); margin-top: 6px;
+}
+.bs-chip-grid {
+ display: flex; flex-wrap: wrap; gap: 6px;
+}
+.bs-chip {
+ display: inline-flex; align-items: center; gap: 5px;
+ padding: 7px 10px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+ background: var(--surface-strong); border: 1.5px solid var(--border); color: var(--text);
+ cursor: pointer; transition: transform 0.1s, background 0.14s, border-color 0.14s;
+}
+.bs-chip:active { transform: scale(0.95); }
+.bs-chip .bs-num {
+ display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px;
+ border-radius: 999px; font-size: 0.7rem; font-weight: 900;
+ background: rgba(99,102,241,0.14); color: var(--primary);
+}
+.bs-chip.bs-ok {
+ background: rgba(16,185,129,0.14); border-color: #10b981;
+}
+.bs-chip.bs-ok .bs-num { background: #10b981; color: #fff; }
+.bs-chip.bs-wrong {
+ background: rgba(239,68,68,0.14); border-color: #ef4444;
+}
+.bs-chip.bs-wrong .bs-num { background: #ef4444; color: #fff; }
+.bs-chip.bs-selected-swap {
+ border-color: var(--gold); background: rgba(245,158,11,0.18);
+ box-shadow: 0 0 0 2.5px rgba(245,158,11,0.38);
+}
+.bs-chip.bs-hint-glow {
+ animation: bmHintPulse 0.9s ease-in-out 3;
+}
+.bs-chip.bs-shake {
+ animation: shakeAnim 0.3s;
+ border-color: #ef4444; background: rgba(239,68,68,0.14);
+}
+.bs-next-slot {
+ display: inline-flex; align-items: center; gap: 4px;
+ padding: 7px 11px; border-radius: 10px; font-size: 0.8rem; font-weight: 800;
+ border: 1.5px dashed var(--gold); background: rgba(245,158,11,0.12); color: var(--text);
+}
+.bs-bank-box {
+ max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch;
+ padding: 4px 2px;
+}
+@media (min-width: 700px) {
+ .bs-scope-bar button { font-size: 0.9rem; padding: 10px 8px; }
+ .bs-chip { font-size: 0.92rem; padding: 8px 12px; }
+ .bs-placed-box { max-height: 260px; }
+ .bs-bank-box { max-height: 400px; }
+}
 </style>
 </head>
 <body>
@@ -763,6 +843,12 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
  <!-- BOOKS MAP TAB -->
  <section id="tab-books" class="tab-panel">
+ <div class="bm-subtabs">
+ <button id="books-sub-map" class="active" type="button">🗺️ Word Search Map</button>
+ <button id="books-sub-scramble" type="button">🔀 Books Scramble</button>
+ </div>
+
+ <div id="bm-panel-map">
  <div class="card" style="margin-bottom:8px;">
  <div class="bm-testament-bar">
  <button id="bm-btn-ot" class="active" type="button">📜 Old Testament (39)</button>
@@ -810,6 +896,59 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <div class="bm-complete-banner" id="bm-complete-banner">
  <span id="bm-complete-text" style="font-weight:800; font-size:0.88rem;">🎉 Section Complete!</span>
  <button class="btn btn-sm" id="bm-btn-next-sec" type="button" style="background:#fff; color:#1e1b4b; border:none;">Next Section ▶</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div id="bm-panel-scramble" style="display:none;">
+ <div class="card" style="margin-bottom:8px;">
+ <div class="bs-scope-bar">
+ <button id="bs-scope-ot" class="active" type="button">📜 Old Test. (39)</button>
+ <button id="bs-scope-nt" type="button">✝️ New Test. (27)</button>
+ <button id="bs-scope-all" type="button">📖 All 66</button>
+ </div>
+ <div class="bm-controls-row" style="margin-bottom:0;">
+ <div class="mode-toggle">
+ <button id="bs-mode-instant" class="active" type="button">⚡ One-by-One</button>
+ <button id="bs-mode-check" type="button">📋 Build &amp; Check</button>
+ </div>
+ <div class="row" style="gap:5px;">
+ <button class="chip bm-viewall-chip" id="bs-btn-viewall" type="button">📖 View All</button>
+ <span class="pill" id="bs-progress-pill">0 / 39</span>
+ </div>
+ </div>
+ </div>
+
+ <div class="card" style="margin-bottom:8px;">
+ <h3>
+ <span id="bs-placed-title">Your Order</span>
+ <span class="pill" id="bs-mistakes-pill">Mistakes: 0</span>
+ </h3>
+ <p class="small-note" id="bs-tip" style="margin:0;">Tap the books from the scrambled list below in canonical order starting with #1.</p>
+ <div class="bs-placed-box" id="bs-placed-box">
+ <div class="bs-chip-grid" id="bs-placed-list"></div>
+ </div>
+ <div class="row" style="margin-top:8px; justify-content:center;">
+ <button class="btn btn-sm" id="bs-btn-hint" type="button">💡 Hint</button>
+ <button class="btn btn-sm" id="bs-btn-undo" type="button">⌫ Undo</button>
+ <button class="btn btn-sm btn-primary" id="bs-btn-check" type="button" style="display:none;">✅ Check Order</button>
+ <button class="btn btn-sm" id="bs-btn-reshuffle" type="button">🔀 Reshuffle</button>
+ <button class="btn btn-sm" id="bs-btn-restart" type="button">🔄 Restart</button>
+ </div>
+ <div class="bm-complete-banner" id="bs-complete-banner">
+ <span id="bs-complete-text" style="font-weight:800; font-size:0.88rem;">🎉 All books in perfect order!</span>
+ <button class="btn btn-sm" id="bs-btn-play-again" type="button" style="background:#fff; color:#1e1b4b; border:none;">Play Again 🔀</button>
+ </div>
+ </div>
+
+ <div class="card" style="margin-bottom:0;">
+ <h3>
+ <span>🔀 Scrambled Books</span>
+ <span class="pill" id="bs-remaining-pill">39 left</span>
+ </h3>
+ <div class="bs-bank-box">
+ <div class="bs-chip-grid" id="bs-bank-list"></div>
  </div>
  </div>
  </div>
@@ -1052,9 +1191,9 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v9</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v9</span> • <strong>Build:</strong> Dec 13, 2026</p>
- <p class="small-note" style="margin:0 0 10px;">Includes multi-section Books Map selection, Easy/Medium/Hard map difficulties, a full OT/NT study reference viewer, automatic GitHub update detection, in-library verse editing, scrollable flashcards, adjustable letter wheel size, 10-word verse chunking, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v10</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v10</span> • <strong>Build:</strong> Dec 13, 2026</p>
+ <p class="small-note" style="margin:0 0 10px;">Includes Books Scramble (order OT, NT, or all 66 books), multi-section Books Map with Easy/Medium/Hard difficulties and OT/NT viewer, automatic GitHub update detection, in-library verse editing, scrollable flashcards, adjustable letter wheel size, 10-word verse chunking, and offline PWA support.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
  <span class="small-note" id="update-check-status"></span>
@@ -1179,7 +1318,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
 <script>
 (() => {
- const APP_VERSION_NUM = 9;
+ const APP_VERSION_NUM = 10;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -1222,12 +1361,12 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  categories: ['Peace', 'Strength', 'Survival Verses', 'Promises', 'Wisdom'],
  currentVerseId: 'demo-1',
  booksFound: [],
- stats: { points: 0, stars: 0, wordsSolved: 0, versesSolved: 0, tokensFound: 0, flashcardsMastered: 0, spinsUsed: 0, customAdded: 0 },
+ stats: { points: 0, stars: 0, wordsSolved: 0, versesSolved: 0, tokensFound: 0, flashcardsMastered: 0, spinsUsed: 0, customAdded: 0, scramblesWon: 0 },
  settings: {
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
  hintRef: true, hintVerse: false, chunkLongVerses: true, fcRevealMode: 'all',
  decoys: 3, wheelScale: 100, spinSec: 11.5, playMode: 'word',
- booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false,
+ booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleMode: 'instant',
  esvKey: '', apiBibleKey: ''
  }
  };
@@ -3158,6 +3297,314 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  }
  };
 
+ // ===== BOOKS SCRAMBLE (PUT OT, NT, OR ALL 66 BOOKS IN ORDER) =====
+ let bsState = null; // { scope, targetBooks, placed, bank, mistakes, swapIdx, checked, won }
+
+ function getScrambleTargetBooks(scope) {
+ if (scope === 'nt') return BIBLE_BOOKS.slice(39, 66);
+ if (scope === 'all') return BIBLE_BOOKS.slice(0, 66);
+ return BIBLE_BOOKS.slice(0, 39);
+ }
+
+ function shuffleCopy(arr) {
+ const a = [...arr];
+ for (let i = a.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ [a[i], a[j]] = [a[j], a[i]];
+ }
+ // Guarantee it isn't already in order
+ if (a.length > 2 && a.every((v, idx) => v === arr[idx])) {
+ [a[0], a[1]] = [a[1], a[0]];
+ }
+ return a;
+ }
+
+ function initBooksScramble(scopeArg) {
+ const scope = (scopeArg === 'nt' || scopeArg === 'all' || scopeArg === 'ot')
+ ? scopeArg
+ : (state.settings.booksScrambleScope || 'ot');
+ state.settings.booksScrambleScope = scope;
+ const targetBooks = getScrambleTargetBooks(scope);
+ bsState = {
+ scope,
+ targetBooks,
+ placed: [],
+ bank: shuffleCopy(targetBooks),
+ mistakes: 0,
+ swapIdx: null,
+ checked: false,
+ won: false
+ };
+ saveState();
+ renderBooksScramble();
+ }
+
+ function switchBooksSubtab(sub) {
+ const mode = sub === 'scramble' ? 'scramble' : 'map';
+ state.settings.booksSubtab = mode;
+ $('books-sub-map').classList.toggle('active', mode === 'map');
+ $('books-sub-scramble').classList.toggle('active', mode === 'scramble');
+ $('bm-panel-map').style.display = mode === 'map' ? 'block' : 'none';
+ $('bm-panel-scramble').style.display = mode === 'scramble' ? 'block' : 'none';
+ saveState();
+ if (mode === 'map') renderBooksMap();
+ else renderBooksScramble();
+ }
+
+ function completeBooksScramble() {
+ if (!bsState || bsState.won) return;
+ bsState.won = true;
+ bsState.checked = true;
+ bsState.swapIdx = null;
+ const pts = bsState.scope === 'all' ? 125 : (bsState.scope === 'ot' ? 75 : 50);
+ const stars = bsState.scope === 'all' ? 2 : 1;
+ state.stats.points += pts;
+ state.stats.stars += stars;
+ state.stats.scramblesWon = (state.stats.scramblesWon || 0) + 1;
+ if (!Array.isArray(state.booksFound)) state.booksFound = [];
+ bsState.targetBooks.forEach(b => {
+ if (!state.booksFound.includes(b)) state.booksFound.push(b);
+ });
+ playChime('win');
+ saveState();
+ showToast(`🎉 Perfect order! +${pts} pts • +${stars} ★`);
+ renderBooksScramble();
+ }
+
+ function renderBooksScramble() {
+ if (!bsState) {
+ initBooksScramble(state.settings.booksScrambleScope || 'ot');
+ return;
+ }
+ const { scope, targetBooks, placed, bank, mistakes, swapIdx, checked, won } = bsState;
+ const mode = state.settings.booksScrambleMode === 'check' ? 'check' : 'instant';
+
+ $('bs-scope-ot').classList.toggle('active', scope === 'ot');
+ $('bs-scope-nt').classList.toggle('active', scope === 'nt');
+ $('bs-scope-all').classList.toggle('active', scope === 'all');
+ $('bs-mode-instant').classList.toggle('active', mode === 'instant');
+ $('bs-mode-check').classList.toggle('active', mode === 'check');
+
+ const scopeLabel = scope === 'all' ? 'All 66 Books' : (scope === 'nt' ? 'New Testament' : 'Old Testament');
+ $('bs-placed-title').textContent = `Your Order — ${scopeLabel}`;
+ $('bs-progress-pill').textContent = `${placed.length} / ${targetBooks.length}`;
+ $('bs-mistakes-pill').textContent = `Mistakes: ${mistakes}`;
+ $('bs-remaining-pill').textContent = `${bank.length} left`;
+
+ $('bs-btn-check').style.display = mode === 'check' ? 'inline-flex' : 'none';
+ $('bs-btn-undo').disabled = placed.length === 0 || won;
+
+ if (won) {
+ $('bs-tip').textContent = `All ${targetBooks.length} books are in their exact canonical order!`;
+ } else if (mode === 'instant') {
+ $('bs-tip').textContent = `One-by-One: tap book #${placed.length + 1} from the scrambled list below.`;
+ } else {
+ $('bs-tip').textContent = swapIdx !== null
+ ? `Selected #${swapIdx + 1} (${placed[swapIdx]}) — tap another placed book to swap, or tap it again to return to bank.`
+ : 'Build & Check: tap scrambled books to add them in order. Tap any two placed books to swap, then tap Check Order.';
+ }
+
+ // Render placed books list
+ const placedEl = $('bs-placed-list');
+ placedEl.innerHTML = '';
+ placed.forEach((bookName, idx) => {
+ const chip = document.createElement('button');
+ chip.type = 'button';
+ const isRight = bookName === targetBooks[idx];
+ let cls = 'bs-chip';
+ if (mode === 'instant' || won) {
+ cls += ' bs-ok';
+ } else if (checked) {
+ cls += isRight ? ' bs-ok' : ' bs-wrong';
+ }
+ if (swapIdx === idx) cls += ' bs-selected-swap';
+ chip.className = cls;
+ chip.innerHTML = `<span class="bs-num">${idx + 1}</span><span>${bookName}</span>`;
+ chip.onclick = () => {
+ if (won) return;
+ if (mode === 'instant') {
+ // Allow undoing the very last placed book if desired
+ if (idx === placed.length - 1) {
+ const removed = placed.pop();
+ bank.push(removed);
+ playChime('tap');
+ renderBooksScramble();
+ }
+ return;
+ }
+ // Build & Check mode: tap once to select for swap, tap same again to send back to bank, tap another to swap
+ if (swapIdx === null) {
+ bsState.swapIdx = idx;
+ playChime('tap');
+ } else if (swapIdx === idx) {
+ const removed = placed.splice(idx, 1)[0];
+ bank.push(removed);
+ bsState.swapIdx = null;
+ bsState.checked = false;
+ playChime('tap');
+ } else {
+ [placed[swapIdx], placed[idx]] = [placed[idx], placed[swapIdx]];
+ bsState.swapIdx = null;
+ bsState.checked = false;
+ playChime('tap');
+ }
+ renderBooksScramble();
+ };
+ placedEl.appendChild(chip);
+ });
+
+ if (!won) {
+ const slot = document.createElement('span');
+ slot.className = 'bs-next-slot';
+ slot.textContent = `Next: #${placed.length + 1}`;
+ placedEl.appendChild(slot);
+ }
+
+ // Auto-scroll placed box to keep the newest slot visible
+ const placedBox = $('bs-placed-box');
+ placedBox.scrollTop = placedBox.scrollHeight;
+
+ // Render scrambled bank
+ const bankEl = $('bs-bank-list');
+ bankEl.innerHTML = '';
+ if (!bank.length) {
+ const msg = document.createElement('span');
+ msg.className = 'small-note';
+ msg.textContent = won
+ ? 'All books placed in order!'
+ : 'All books placed! Tap "✅ Check Order" above to verify.';
+ bankEl.appendChild(msg);
+ } else {
+ bank.forEach((bookName, bIdx) => {
+ const chip = document.createElement('button');
+ chip.type = 'button';
+ chip.className = 'bs-chip';
+ chip.dataset.book = bookName;
+ chip.textContent = bookName;
+ chip.onclick = () => {
+ if (won) return;
+ if (mode === 'instant') {
+ const expected = targetBooks[placed.length];
+ if (bookName === expected) {
+ bank.splice(bIdx, 1);
+ placed.push(bookName);
+ playChime('tap');
+ if (placed.length === targetBooks.length) {
+ completeBooksScramble();
+ return;
+ }
+ renderBooksScramble();
+ } else {
+ bsState.mistakes++;
+ playChime('err');
+ chip.classList.remove('bs-shake');
+ void chip.offsetWidth;
+ chip.classList.add('bs-shake');
+ $('bs-mistakes-pill').textContent = `Mistakes: ${bsState.mistakes}`;
+ showToast(`Not ${bookName} — look for book #${placed.length + 1}`);
+ }
+ } else {
+ bank.splice(bIdx, 1);
+ placed.push(bookName);
+ bsState.swapIdx = null;
+ bsState.checked = false;
+ playChime('tap');
+ renderBooksScramble();
+ }
+ };
+ bankEl.appendChild(chip);
+ });
+ }
+
+ // Completion banner
+ $('bs-complete-banner').classList.toggle('show', won);
+ if (won) {
+ $('bs-complete-text').textContent = `🎉 ${scopeLabel} complete! (${mistakes} mistake${mistakes === 1 ? '' : 's'})`;
+ }
+ }
+
+ $('books-sub-map').onclick = () => switchBooksSubtab('map');
+ $('books-sub-scramble').onclick = () => switchBooksSubtab('scramble');
+ $('bs-scope-ot').onclick = () => initBooksScramble('ot');
+ $('bs-scope-nt').onclick = () => initBooksScramble('nt');
+ $('bs-scope-all').onclick = () => initBooksScramble('all');
+ $('bs-mode-instant').onclick = () => {
+ state.settings.booksScrambleMode = 'instant';
+ initBooksScramble(bsState ? bsState.scope : 'ot');
+ };
+ $('bs-mode-check').onclick = () => {
+ state.settings.booksScrambleMode = 'check';
+ initBooksScramble(bsState ? bsState.scope : 'ot');
+ };
+ $('bs-btn-viewall').onclick = () => {
+ const t = (bsState && bsState.scope === 'nt') ? 'nt' : 'ot';
+ openBmViewAll(t);
+ };
+ $('bs-btn-undo').onclick = () => {
+ if (!bsState || !bsState.placed.length || bsState.won) return;
+ const last = bsState.placed.pop();
+ bsState.bank.push(last);
+ bsState.swapIdx = null;
+ bsState.checked = false;
+ playChime('tap');
+ renderBooksScramble();
+ };
+ $('bs-btn-reshuffle').onclick = () => {
+ if (!bsState || bsState.won || bsState.bank.length < 2) return;
+ bsState.bank = shuffleCopy(bsState.bank);
+ playChime('tap');
+ renderBooksScramble();
+ showToast('🔀 Scrambled remaining books!');
+ };
+ $('bs-btn-restart').onclick = () => {
+ initBooksScramble(bsState ? bsState.scope : 'ot');
+ showToast('🔄 Scramble reset!');
+ };
+ $('bs-btn-play-again').onclick = () => initBooksScramble(bsState ? bsState.scope : 'ot');
+ $('bs-btn-check').onclick = () => {
+ if (!bsState || bsState.won) return;
+ if (bsState.placed.length < bsState.targetBooks.length) {
+ return showToast(`Place all ${bsState.targetBooks.length} books first (${bsState.bank.length} left).`);
+ }
+ bsState.checked = true;
+ bsState.swapIdx = null;
+ let wrongCount = 0;
+ bsState.placed.forEach((b, i) => { if (b !== bsState.targetBooks[i]) wrongCount++; });
+ if (wrongCount === 0) {
+ completeBooksScramble();
+ } else {
+ bsState.mistakes += wrongCount;
+ playChime('err');
+ showToast(`${wrongCount} book${wrongCount === 1 ? ' is' : 's are'} out of order (highlighted in red). Tap two to swap!`);
+ renderBooksScramble();
+ }
+ };
+ $('bs-btn-hint').onclick = () => {
+ if (!bsState || bsState.won) return;
+ const mode = state.settings.booksScrambleMode === 'check' ? 'check' : 'instant';
+ if (mode === 'instant') {
+ const nextBook = bsState.targetBooks[bsState.placed.length];
+ const el = $('bs-bank-list').querySelector(`.bs-chip[data-book="${CSS.escape(nextBook)}"]`);
+ if (el) {
+ el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+ el.classList.remove('bs-hint-glow');
+ void el.offsetWidth;
+ el.classList.add('bs-hint-glow');
+ }
+ playChime('tap');
+ showToast(`💡 Book #${bsState.placed.length + 1} is ${nextBook}`);
+ } else {
+ // In Build & Check mode, tell them the first misplaced or next unplaced book
+ for (let i = 0; i < bsState.targetBooks.length; i++) {
+ if (bsState.placed[i] !== bsState.targetBooks[i]) {
+ playChime('tap');
+ showToast(`💡 Position #${i + 1} should be ${bsState.targetBooks[i]}`);
+ return;
+ }
+ }
+ }
+ };
+
  // ===== BADGES =====
  const BADGES = [
  { id: 'b1', icon: '🌱', name: 'First Word', desc: 'Solve 1 word', cur: () => state.stats.wordsSolved, req: 1 },
@@ -3171,7 +3618,8 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  { id: 'b9', icon: '🔥', name: 'Word Master', desc: 'Solve 50 words', cur: () => state.stats.wordsSolved, req: 50 },
  { id: 'b10', icon: '👑', name: 'Radiant Crown', desc: 'Earn 1,000 points', cur: () => state.stats.points, req: 1000 },
  { id: 'b11', icon: '🗺️', name: 'Canon Explorer', desc: 'Find 15 Bible books on the map', cur: () => (state.booksFound || []).length, req: 15 },
- { id: 'b12', icon: '📜', name: '66-Book Master', desc: 'Find all 66 Bible books', cur: () => (state.booksFound || []).length, req: 66 }
+ { id: 'b12', icon: '📜', name: '66-Book Master', desc: 'Find all 66 Bible books', cur: () => (state.booksFound || []).length, req: 66 },
+ { id: 'b13', icon: '🔀', name: 'Order Master', desc: 'Complete 1 Books Scramble', cur: () => state.stats.scramblesWon || 0, req: 1 }
  ];
  function renderBadges() {
  const grid = $('badge-grid');
@@ -3366,7 +3814,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
  $(`tab-${tab}`).classList.add('active');
  if (tab === 'play' && puzzle) requestAnimationFrame(renderWheel);
- if (tab === 'books') renderBooksMap();
+ if (tab === 'books') switchBooksSubtab(state.settings.booksSubtab || 'map');
  if (tab === 'library') renderLibrary();
  if (tab === 'cards') renderFlashcards();
  if (tab === 'badges') renderBadges();
