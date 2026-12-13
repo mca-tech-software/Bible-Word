@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="7">
+<meta name="app-version" content="8">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -132,14 +132,14 @@ html, body {
 .tab-panel.active { display: block; }
 
 .bottom-nav {
- display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px;
- padding: 6px 6px 8px; background: var(--surface); border-top: 1px solid var(--border);
+ display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
+ padding: 6px 4px 8px; background: var(--surface); border-top: 1px solid var(--border);
  backdrop-filter: blur(12px); flex-shrink: 0;
 }
 .nav-btn {
  display: flex; flex-direction: column; align-items: center; gap: 2px;
- padding: 6px 2px; border: none; background: transparent; color: var(--muted);
- font-size: 0.67rem; font-weight: 700; border-radius: 10px; cursor: pointer;
+ padding: 6px 1px; border: none; background: transparent; color: var(--muted);
+ font-size: 0.62rem; font-weight: 700; border-radius: 10px; cursor: pointer;
 }
 .nav-btn .ico { font-size: 1.15rem; line-height: 1; }
 .nav-btn.active { color: var(--primary); background: rgba(99,102,241,0.12); }
@@ -552,6 +552,109 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  .update-banner { padding: 10px 24px; }
  .update-banner-btn { font-size: 0.96rem; }
 }
+
+/* ===== 66 Books Word Search Map ===== */
+.bm-testament-bar {
+ display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px;
+}
+.bm-testament-bar button {
+ border: 1.5px solid var(--border); background: var(--surface-strong); color: var(--text);
+ border-radius: 12px; padding: 9px 10px; font-weight: 800; font-size: 0.84rem; cursor: pointer;
+ display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.bm-testament-bar button.active {
+ background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff; border-color: transparent;
+ box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+}
+.bm-controls-row {
+ display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+ margin-bottom: 8px;
+}
+.bm-stage { display: flex; flex-direction: column; gap: 10px; }
+.bm-grid-card {
+ background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+ padding: 10px; box-shadow: var(--shadow);
+ display: flex; flex-direction: column; align-items: center;
+}
+.bm-preview-pill {
+ min-height: 28px; display: inline-flex; align-items: center; justify-content: center;
+ padding: 4px 14px; border-radius: 999px; margin-bottom: 8px;
+ font-size: 0.85rem; font-weight: 900; letter-spacing: 0.08em;
+ background: var(--surface-strong); border: 1px solid var(--border); color: var(--primary);
+}
+.bm-grid {
+ display: grid; width: 100%; max-width: 440px; aspect-ratio: 1 / 1;
+ gap: 2px; touch-action: none; user-select: none; -webkit-user-select: none;
+ background: rgba(99,102,241,0.08); padding: 4px; border-radius: 12px;
+ border: 1.5px solid var(--border);
+}
+.bm-cell {
+ display: grid; place-items: center; border-radius: 6px;
+ background: var(--surface-strong); color: var(--text);
+ font-weight: 800; line-height: 1; cursor: pointer;
+ border: 1px solid rgba(99,102,241,0.10);
+ transition: transform 0.08s, background 0.14s, color 0.14s;
+}
+.bm-cell.bm-found-0 { background: var(--c1); color: #fff; border-color: transparent; }
+.bm-cell.bm-found-1 { background: var(--c2); color: #fff; border-color: transparent; }
+.bm-cell.bm-found-2 { background: var(--c3); color: #fff; border-color: transparent; }
+.bm-cell.bm-found-3 { background: var(--c4); color: #fff; border-color: transparent; }
+.bm-cell.bm-found-4 { background: var(--c5); color: #fff; border-color: transparent; }
+.bm-cell.bm-selecting {
+ background: #fde047 !important; color: #1e1b4b !important;
+ transform: scale(1.08); border-color: #f59e0b !important; z-index: 2;
+ box-shadow: 0 2px 8px rgba(245,158,11,0.45);
+}
+.bm-cell.bm-anchor {
+ outline: 2.5px solid var(--gold); outline-offset: -1px;
+}
+.bm-cell.bm-hint-pulse {
+ animation: bmHintPulse 0.9s ease-in-out 3;
+}
+@keyframes bmHintPulse {
+ 0%, 100% { box-shadow: 0 0 0 0 rgba(245,158,11,0.85); transform: scale(1); }
+ 50% { box-shadow: 0 0 0 5px rgba(245,158,11,0.65); transform: scale(1.14); background: #fef08a; color: #1e1b4b; }
+}
+.bm-word-list {
+ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+}
+.bm-word-pill {
+ display: inline-flex; align-items: center; gap: 5px;
+ padding: 6px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: 700;
+ background: var(--surface-strong); border: 1.5px solid var(--border); color: var(--text);
+}
+.bm-word-pill .bm-num {
+ display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px;
+ border-radius: 999px; font-size: 0.7rem; font-weight: 900;
+ background: rgba(99,102,241,0.14); color: var(--primary);
+}
+.bm-word-pill.bm-next-target {
+ border-color: var(--gold); background: rgba(245,158,11,0.14);
+ box-shadow: 0 0 0 2px rgba(245,158,11,0.28);
+}
+.bm-word-pill.bm-next-target .bm-num {
+ background: var(--gold); color: #fff;
+}
+.bm-word-pill.bm-done {
+ background: rgba(16,185,129,0.14); border-color: #10b981; color: var(--text);
+ text-decoration: line-through; opacity: 0.85;
+}
+.bm-word-pill.bm-done .bm-num {
+ background: #10b981; color: #fff;
+}
+.bm-complete-banner {
+ display: none; margin-top: 10px; padding: 11px 12px; border-radius: 14px;
+ background: linear-gradient(135deg, var(--c1), var(--c5)); color: #fff;
+ align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.bm-complete-banner.show { display: flex; }
+@media (min-width: 700px) {
+ .bm-grid { max-width: 520px; gap: 3px; padding: 6px; }
+ .bm-word-pill { font-size: 0.92rem; padding: 7px 12px; }
+}
+@media (min-width: 960px) and (orientation: landscape) {
+ .bm-stage { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 18px; align-items: start; }
+}
 </style>
 </head>
 <body>
@@ -613,6 +716,51 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="btn btn-sm" id="btn-hint">💡 Hint</button>
  <button class="btn btn-sm" id="btn-peek">👁 Peek</button>
  <button class="btn btn-sm btn-accent" id="btn-spin">🌀 Memory Spin</button>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- BOOKS MAP TAB -->
+ <section id="tab-books" class="tab-panel">
+ <div class="card" style="margin-bottom:8px;">
+ <div class="bm-testament-bar">
+ <button id="bm-btn-ot" class="active" type="button">📜 Old Testament (39)</button>
+ <button id="bm-btn-nt" type="button">✝️ New Testament (27)</button>
+ </div>
+ <div class="bm-controls-row">
+ <div class="mode-toggle">
+ <button id="bm-mode-order" class="active" type="button">🔢 In Order</button>
+ <button id="bm-mode-free" type="button">🧭 Free Find</button>
+ </div>
+ <div class="row" style="gap:5px;">
+ <button class="chip" id="bm-hide-names" type="button">🙈 Hide Names</button>
+ <span class="pill" id="bm-progress-pill">OT: 0/39</span>
+ </div>
+ </div>
+ <div class="chip-row" id="bm-section-chips" style="margin:4px 0 0;"></div>
+ </div>
+
+ <div class="bm-stage">
+ <div class="bm-grid-card">
+ <div class="bm-preview-pill" id="bm-preview">Drag across letters (row, column, or diagonal)</div>
+ <div class="bm-grid" id="bm-grid"></div>
+ <div class="row" style="margin-top:10px; justify-content:center; width:100%;">
+ <button class="btn btn-sm" id="bm-btn-hint" type="button">💡 Hint</button>
+ <button class="btn btn-sm" id="bm-btn-new" type="button">🔀 New Map</button>
+ </div>
+ </div>
+
+ <div class="card" style="margin-bottom:0;">
+ <h3>
+ <span id="bm-section-title">Law (Books 1–5)</span>
+ <span class="pill" id="bm-round-count">0 / 5</span>
+ </h3>
+ <p class="small-note" id="bm-order-tip" style="margin:0 0 6px;">Find each book in canonical order. Drag or tap start &amp; end letters on the map.</p>
+ <div class="bm-word-list" id="bm-word-list"></div>
+ <div class="bm-complete-banner" id="bm-complete-banner">
+ <span id="bm-complete-text" style="font-weight:800; font-size:0.88rem;">🎉 Section Complete!</span>
+ <button class="btn btn-sm" id="bm-btn-next-sec" type="button" style="background:#fff; color:#1e1b4b; border:none;">Next Section ▶</button>
  </div>
  </div>
  </div>
@@ -855,9 +1003,9 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v7</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v7</span> • <strong>Build:</strong> Dec 11, 2026</p>
- <p class="small-note" style="margin:0 0 10px;">Includes automatic GitHub update detection, in-library verse editing, scrollable flashcards with hidden-word summary pill, adjustable letter wheel size, 10-word verse chunking, 66-book autocomplete, nature/instrumental soundscapes, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v8</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v8</span> • <strong>Build:</strong> Dec 13, 2026</p>
+ <p class="small-note" style="margin:0 0 10px;">Includes the 66-Book Bible Map word search (Old &amp; New Testament in canonical order), automatic GitHub update detection, in-library verse editing, scrollable flashcards with hidden-word summary pill, adjustable letter wheel size, 10-word verse chunking, 66-book autocomplete, nature/instrumental soundscapes, and offline PWA support.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
  <span class="small-note" id="update-check-status"></span>
@@ -868,6 +1016,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
  <nav class="bottom-nav">
  <button class="nav-btn active" data-tab="play"><span class="ico">🎯</span>Play</button>
+ <button class="nav-btn" data-tab="books"><span class="ico">🗺️</span>Books</button>
  <button class="nav-btn" data-tab="add"><span class="ico">➕</span>Add</button>
  <button class="nav-btn" data-tab="library"><span class="ico">📚</span>Library</button>
  <button class="nav-btn" data-tab="cards"><span class="ico">🃏</span>Cards</button>
@@ -965,7 +1114,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
 <script>
 (() => {
- const APP_VERSION_NUM = 7;
+ const APP_VERSION_NUM = 8;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -1007,11 +1156,13 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  verses: DEMO_VERSES.map(v => ({ ...v })),
  categories: ['Peace', 'Strength', 'Survival Verses', 'Promises', 'Wisdom'],
  currentVerseId: 'demo-1',
+ booksFound: [],
  stats: { points: 0, stars: 0, wordsSolved: 0, versesSolved: 0, tokensFound: 0, flashcardsMastered: 0, spinsUsed: 0, customAdded: 0 },
  settings: {
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
  hintRef: true, hintVerse: false, chunkLongVerses: true, fcRevealMode: 'all',
  decoys: 3, wheelScale: 100, spinSec: 11.5, playMode: 'word',
+ booksTestament: 'ot', booksSectionId: 'ot-1', booksOrderMode: 'order', booksHideNames: false,
  esvKey: '', apiBibleKey: ''
  }
  };
@@ -1033,6 +1184,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  ...parsed,
  stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
  settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
+ booksFound: Array.isArray(parsed.booksFound) ? parsed.booksFound : [],
  verses: Array.isArray(parsed.verses) && parsed.verses.length ? parsed.verses : DEFAULT_STATE.verses.map(v => ({...v})),
  categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_STATE.categories]
  };
@@ -2296,6 +2448,450 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  showToast(d[fcIdx].mastered ? '⭐ Marked Mastered!' : 'Moved back to Learning');
  };
 
+ // ===== 66 BOOKS WORD SEARCH MAP (OLD & NEW TESTAMENT IN ORDER) =====
+ const BOOK_SECTIONS = {
+ ot: [
+ { id: 'ot-1', name: 'Law', range: '1–5', books: BIBLE_BOOKS.slice(0, 5) },
+ { id: 'ot-2', name: 'History I', range: '6–12', books: BIBLE_BOOKS.slice(5, 12) },
+ { id: 'ot-3', name: 'History II', range: '13–17', books: BIBLE_BOOKS.slice(12, 17) },
+ { id: 'ot-4', name: 'Poetry', range: '18–22', books: BIBLE_BOOKS.slice(17, 22) },
+ { id: 'ot-5', name: 'Major Prophets', range: '23–27', books: BIBLE_BOOKS.slice(22, 27) },
+ { id: 'ot-6', name: 'Minor I', range: '28–33', books: BIBLE_BOOKS.slice(27, 33) },
+ { id: 'ot-7', name: 'Minor II', range: '34–39', books: BIBLE_BOOKS.slice(33, 39) }
+ ],
+ nt: [
+ { id: 'nt-1', name: 'Gospels & Acts', range: '1–5', books: BIBLE_BOOKS.slice(39, 44) },
+ { id: 'nt-2', name: 'Paul I', range: '6–12', books: BIBLE_BOOKS.slice(44, 51) },
+ { id: 'nt-3', name: 'Paul II', range: '13–18', books: BIBLE_BOOKS.slice(51, 57) },
+ { id: 'nt-4', name: 'General I', range: '19–23', books: BIBLE_BOOKS.slice(57, 62) },
+ { id: 'nt-5', name: 'General II', range: '24–27', books: BIBLE_BOOKS.slice(62, 66) }
+ ]
+ };
+
+ let bmState = null; // { testament, section, size, grid, placements, foundNames, sectionRewarded }
+ let bmDragging = false;
+ let bmDraggedMoved = false;
+ let bmStartCell = null;
+ let bmAnchorCell = null;
+ let bmActivePath = [];
+
+ function normalizeBookGridWord(name) {
+ return name.replace(/\s+/g, '').toUpperCase();
+ }
+
+ function getBookNumberInTestament(testament, bookName) {
+ const list = testament === 'ot' ? BIBLE_BOOKS.slice(0, 39) : BIBLE_BOOKS.slice(39, 66);
+ return list.indexOf(bookName) + 1;
+ }
+
+ function getBmSection(testament, secId) {
+ const list = BOOK_SECTIONS[testament] || BOOK_SECTIONS.ot;
+ return list.find(s => s.id === secId) || list[0];
+ }
+
+ function generateBooksMap(testament, secId) {
+ const test = testament === 'nt' ? 'nt' : 'ot';
+ const section = getBmSection(test, secId);
+ state.settings.booksTestament = test;
+ state.settings.booksSectionId = section.id;
+
+ const words = section.books.map((name, idx) => ({
+ name,
+ clean: normalizeBookGridWord(name),
+ orderIdx: idx,
+ num: getBookNumberInTestament(test, name)
+ }));
+ const maxLen = Math.max(...words.map(w => w.clean.length));
+ const size = Math.max(10, maxLen);
+
+ // Directions: Horizontal (→), Vertical (↓), Diagonal Down-Right (↘), Diagonal Up-Right (↗)
+ const DIRS = [
+ { dr: 0, dc: 1, label: 'across' },
+ { dr: 1, dc: 0, label: 'down' },
+ { dr: 1, dc: 1, label: 'diagonally' },
+ { dr: -1, dc: 1, label: 'diagonally' }
+ ];
+
+ let bestGrid = null;
+ let bestPlacements = null;
+
+ for (let attempt = 0; attempt < 40; attempt++) {
+ const grid = Array.from({ length: size }, () => Array(size).fill(''));
+ const placements = [];
+ const sorted = [...words].sort((a, b) => b.clean.length - a.clean.length);
+ let allPlaced = true;
+
+ for (let wi = 0; wi < sorted.length; wi++) {
+ const w = sorted[wi];
+ const len = w.clean.length;
+ const candidates = [];
+ // Encourage a mix of row, column, and diagonal directions
+ const dirOrder = [...DIRS].sort(() => Math.random() - 0.5);
+ for (const dir of dirOrder) {
+ for (let r = 0; r < size; r++) {
+ for (let c = 0; c < size; c++) {
+ const endR = r + dir.dr * (len - 1);
+ const endC = c + dir.dc * (len - 1);
+ if (endR < 0 || endR >= size || endC < 0 || endC >= size) continue;
+ let ok = true, overlaps = 0;
+ for (let k = 0; k < len; k++) {
+ const rr = r + dir.dr * k, cc = c + dir.dc * k;
+ const cur = grid[rr][cc];
+ if (cur && cur !== w.clean[k]) { ok = false; break; }
+ if (cur === w.clean[k]) overlaps++;
+ }
+ if (ok) {
+ // Score favors varied directions & occasional clean crossings
+ const dirAlreadyUsed = placements.filter(p => p.dirLabel === dir.label).length;
+ const score = Math.random() * 4 + (overlaps > 0 ? 2.2 : 0) - dirAlreadyUsed * 0.9;
+ candidates.push({ r, c, dir, score });
+ }
+ }
+ }
+ }
+ if (!candidates.length) { allPlaced = false; break; }
+ candidates.sort((a, b) => b.score - a.score);
+ const pick = candidates[Math.floor(Math.random() * Math.min(5, candidates.length))];
+ const cells = [];
+ for (let k = 0; k < len; k++) {
+ const rr = pick.r + pick.dir.dr * k;
+ const cc = pick.c + pick.dir.dc * k;
+ grid[rr][cc] = w.clean[k];
+ cells.push({ r: rr, c: cc });
+ }
+ placements.push({
+ name: w.name,
+ clean: w.clean,
+ orderIdx: w.orderIdx,
+ num: w.num,
+ dirLabel: pick.dir.label,
+ colorIdx: w.orderIdx % 5,
+ cells
+ });
+ }
+
+ if (allPlaced) {
+ bestGrid = grid;
+ bestPlacements = placements.sort((a, b) => a.orderIdx - b.orderIdx);
+ break;
+ }
+ }
+
+ // Fill empty cells with weighted letters (and digits if round has numbered books)
+ const hasNumbers = words.some(w => /[123]/.test(w.clean));
+ const alpha = 'AAABCDEEEFGHIIJKLMNOOPQRSTUVWY';
+ for (let r = 0; r < size; r++) {
+ for (let c = 0; c < size; c++) {
+ if (!bestGrid[r][c]) {
+ if (hasNumbers && Math.random() < 0.05) {
+ bestGrid[r][c] = ['1', '2', '3'][Math.floor(Math.random() * 3)];
+ } else {
+ bestGrid[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
+ }
+ }
+ }
+ }
+
+ bmState = {
+ testament: test,
+ section,
+ size,
+ grid: bestGrid,
+ placements: bestPlacements,
+ foundNames: new Set(),
+ sectionRewarded: false
+ };
+ bmAnchorCell = null;
+ bmActivePath = [];
+ saveState();
+ renderBooksMap();
+ }
+
+ function getNextExpectedBook() {
+ if (!bmState) return null;
+ return bmState.placements.find(p => !bmState.foundNames.has(p.name)) || null;
+ }
+
+ function maskBookName(name) {
+ return name.split(' ').map(part => {
+ if (/^\d+$/.test(part)) return part;
+ return part[0] + ' ' + '_'.repeat(Math.max(1, part.length - 1));
+ }).join('  ');
+ }
+
+ function renderBooksMap() {
+ if (!bmState) {
+ generateBooksMap(state.settings.booksTestament || 'ot', state.settings.booksSectionId || 'ot-1');
+ return;
+ }
+ const { testament, section, size, grid, placements, foundNames } = bmState;
+ $('bm-btn-ot').classList.toggle('active', testament === 'ot');
+ $('bm-btn-nt').classList.toggle('active', testament === 'nt');
+ const orderMode = state.settings.booksOrderMode !== 'free';
+ $('bm-mode-order').classList.toggle('active', orderMode);
+ $('bm-mode-free').classList.toggle('active', !orderMode);
+ const hideNames = !!state.settings.booksHideNames;
+ $('bm-hide-names').classList.toggle('active', hideNames);
+ $('bm-hide-names').textContent = hideNames ? '👁 Show Names' : '🙈 Hide Names';
+
+ // Testament progress pill
+ const foundGlobal = new Set(state.booksFound || []);
+ const testBooks = testament === 'ot' ? BIBLE_BOOKS.slice(0, 39) : BIBLE_BOOKS.slice(39, 66);
+ const testCount = testBooks.filter(b => foundGlobal.has(b)).length;
+ $('bm-progress-pill').textContent = `${testament.toUpperCase()}: ${testCount}/${testBooks.length}`;
+
+ // Section chips
+ const chipsEl = $('bm-section-chips');
+ chipsEl.innerHTML = '';
+ BOOK_SECTIONS[testament].forEach(sec => {
+ const doneAll = sec.books.every(b => foundGlobal.has(b));
+ const b = document.createElement('button');
+ b.type = 'button';
+ b.className = 'chip' + (sec.id === section.id ? ' active' : '');
+ b.textContent = `${doneAll ? '✓ ' : ''}${sec.name} (${sec.range})`;
+ b.onclick = () => generateBooksMap(testament, sec.id);
+ chipsEl.appendChild(b);
+ });
+
+ $('bm-section-title').textContent = `${section.name} (${testament === 'ot' ? 'OT' : 'NT'} ${section.range})`;
+ $('bm-round-count').textContent = `${foundNames.size} / ${placements.length}`;
+
+ const nextBook = getNextExpectedBook();
+ $('bm-order-tip').textContent = orderMode
+ ? (nextBook
+ ? `Find #${nextBook.num} next (${hideNames ? 'from memory!' : nextBook.name}). Drag across a row, column, or diagonal.`
+ : 'All books in this section found in order!')
+ : 'Free Find: drag across any book in this section (row, column, or diagonal).';
+
+ // Build cell -> found color map
+ const cellColor = new Map();
+ placements.forEach(p => {
+ if (foundNames.has(p.name)) {
+ p.cells.forEach(pt => cellColor.set(`${pt.r},${pt.c}`, p.colorIdx));
+ }
+ });
+
+ const gridEl = $('bm-grid');
+ gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+ gridEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+ const isTablet = window.innerWidth >= 700;
+ const fontPx = size >= 14 ? (isTablet ? 17 : 12) : (size >= 12 ? (isTablet ? 19 : 13.5) : (isTablet ? 22 : 15.5));
+ gridEl.innerHTML = '';
+
+ for (let r = 0; r < size; r++) {
+ for (let c = 0; c < size; c++) {
+ const cell = document.createElement('div');
+ cell.className = 'bm-cell';
+ cell.dataset.r = r;
+ cell.dataset.c = c;
+ cell.style.fontSize = `${fontPx}px`;
+ cell.textContent = grid[r][c];
+ const key = `${r},${c}`;
+ if (cellColor.has(key)) cell.classList.add(`bm-found-${cellColor.get(key)}`);
+ if (bmAnchorCell && bmAnchorCell.r === r && bmAnchorCell.c === c) cell.classList.add('bm-anchor');
+ gridEl.appendChild(cell);
+ }
+ }
+
+ // Render ordered book checklist
+ const listEl = $('bm-word-list');
+ listEl.innerHTML = '';
+ placements.forEach(p => {
+ const isDone = foundNames.has(p.name);
+ const isNext = orderMode && nextBook && nextBook.name === p.name;
+ const pill = document.createElement('div');
+ pill.className = 'bm-word-pill' + (isDone ? ' bm-done' : (isNext ? ' bm-next-target' : ''));
+ const label = (hideNames && !isDone) ? maskBookName(p.name) : p.name;
+ pill.innerHTML = `<span class="bm-num">${p.num}</span><span>${label}</span>`;
+ listEl.appendChild(pill);
+ });
+
+ // Completion banner
+ const allDone = foundNames.size === placements.length;
+ const banner = $('bm-complete-banner');
+ banner.classList.toggle('show', allDone);
+ if (allDone) {
+ const secs = BOOK_SECTIONS[testament];
+ const curIdx = secs.findIndex(s => s.id === section.id);
+ const hasNext = curIdx < secs.length - 1;
+ $('bm-complete-text').textContent = `🎉 ${section.name} complete!`;
+ $('bm-btn-next-sec').textContent = hasNext
+ ? `Next: ${secs[curIdx + 1].name} ▶`
+ : (testament === 'ot' ? 'Start New Testament ▶' : 'Replay Old Testament ▶');
+ }
+ if (!bmActivePath.length) {
+ $('bm-preview').textContent = bmAnchorCell
+ ? `Start: ${grid[bmAnchorCell.r][bmAnchorCell.c]} — now tap the end letter`
+ : 'Drag across letters (row, column, or diagonal)';
+ }
+ }
+
+ function getCellFromPoint(clientX, clientY) {
+ const el = document.elementFromPoint(clientX, clientY);
+ if (!el || !el.classList.contains('bm-cell')) return null;
+ return { r: parseInt(el.dataset.r, 10), c: parseInt(el.dataset.c, 10) };
+ }
+
+ function computeStraightLine(start, end) {
+ const dr = end.r - start.r;
+ const dc = end.c - start.c;
+ if (dr === 0 && dc === 0) return [start];
+ const absR = Math.abs(dr), absC = Math.abs(dc);
+ let stepR = 0, stepC = 0, steps = 0;
+ // Snap cleanly to horizontal, vertical, or 45-degree diagonal
+ if (absR === 0 || absC >= absR * 2) {
+ stepR = 0; stepC = Math.sign(dc); steps = absC;
+ } else if (absC === 0 || absR >= absC * 2) {
+ stepR = Math.sign(dr); stepC = 0; steps = absR;
+ } else {
+ stepR = Math.sign(dr); stepC = Math.sign(dc); steps = Math.max(absR, absC);
+ }
+ const path = [];
+ for (let k = 0; k <= steps; k++) {
+ const rr = start.r + stepR * k;
+ const cc = start.c + stepC * k;
+ if (rr < 0 || rr >= bmState.size || cc < 0 || cc >= bmState.size) break;
+ path.push({ r: rr, c: cc });
+ }
+ return path;
+ }
+
+ function highlightBmSelection(path) {
+ bmActivePath = path;
+ const gridEl = $('bm-grid');
+ gridEl.querySelectorAll('.bm-cell.bm-selecting').forEach(el => el.classList.remove('bm-selecting'));
+ const letters = [];
+ path.forEach(pt => {
+ const el = gridEl.querySelector(`.bm-cell[data-r="${pt.r}"][data-c="${pt.c}"]`);
+ if (el) el.classList.add('bm-selecting');
+ letters.push(bmState.grid[pt.r][pt.c]);
+ });
+ $('bm-preview').textContent = letters.length ? letters.join('') : 'Drag across letters (row, column, or diagonal)';
+ }
+
+ function evaluateBmSelection(path) {
+ if (!bmState || path.length < 2) return false;
+ const forward = path.map(pt => bmState.grid[pt.r][pt.c]).join('');
+ const backward = [...forward].reverse().join('');
+ const match = bmState.placements.find(p => !bmState.foundNames.has(p.name) && (p.clean === forward || p.clean === backward));
+ if (!match) {
+ playChime('err');
+ return false;
+ }
+ const orderMode = state.settings.booksOrderMode !== 'free';
+ const expected = getNextExpectedBook();
+ if (orderMode && expected && match.name !== expected.name) {
+ playChime('err');
+ showToast(`That's ${match.name} (#${match.num}) — find #${expected.num} first!`);
+ return false;
+ }
+
+ bmState.foundNames.add(match.name);
+ if (!Array.isArray(state.booksFound)) state.booksFound = [];
+ if (!state.booksFound.includes(match.name)) state.booksFound.push(match.name);
+ state.stats.points += 15;
+ state.stats.wordsSolved++;
+
+ if (bmState.foundNames.size === bmState.placements.length && !bmState.sectionRewarded) {
+ bmState.sectionRewarded = true;
+ state.stats.points += 35;
+ state.stats.stars += 1;
+ playChime('win');
+ showToast(`🎉 ${bmState.section.name} complete! +50 pts • +1 ★`);
+ } else {
+ playChime('word');
+ showToast(`✅ #${match.num} ${match.name}! (+15 pts)`);
+ }
+ saveState();
+ renderBooksMap();
+ return true;
+ }
+
+ const bmGridEl = $('bm-grid');
+ bmGridEl.addEventListener('pointerdown', (e) => {
+ if (!bmState) return;
+ const cell = getCellFromPoint(e.clientX, e.clientY);
+ if (!cell) return;
+ e.preventDefault();
+ bmGridEl.setPointerCapture(e.pointerId);
+ bmDragging = true;
+ bmDraggedMoved = false;
+ bmStartCell = cell;
+ highlightBmSelection([cell]);
+ });
+
+ bmGridEl.addEventListener('pointermove', (e) => {
+ if (!bmDragging || !bmStartCell) return;
+ e.preventDefault();
+ const cell = getCellFromPoint(e.clientX, e.clientY);
+ if (!cell) return;
+ if (cell.r !== bmStartCell.r || cell.c !== bmStartCell.c) bmDraggedMoved = true;
+ const path = computeStraightLine(bmStartCell, cell);
+ highlightBmSelection(path);
+ });
+
+ function endBmPointer() {
+ if (!bmDragging) return;
+ bmDragging = false;
+ const path = [...bmActivePath];
+ bmGridEl.querySelectorAll('.bm-cell.bm-selecting').forEach(el => el.classList.remove('bm-selecting'));
+ bmActivePath = [];
+
+ if (bmDraggedMoved && path.length >= 2) {
+ bmAnchorCell = null;
+ evaluateBmSelection(path);
+ } else if (bmStartCell) {
+ // Tap-start, tap-end support for extra precision
+ if (!bmAnchorCell) {
+ bmAnchorCell = bmStartCell;
+ playChime('tap');
+ } else if (bmAnchorCell.r === bmStartCell.r && bmAnchorCell.c === bmStartCell.c) {
+ bmAnchorCell = null;
+ } else {
+ const tapPath = computeStraightLine(bmAnchorCell, bmStartCell);
+ bmAnchorCell = null;
+ evaluateBmSelection(tapPath);
+ }
+ }
+ bmStartCell = null;
+ bmDraggedMoved = false;
+ renderBooksMap();
+ }
+ bmGridEl.addEventListener('pointerup', endBmPointer);
+ bmGridEl.addEventListener('pointercancel', endBmPointer);
+
+ $('bm-btn-ot').onclick = () => generateBooksMap('ot', BOOK_SECTIONS.ot[0].id);
+ $('bm-btn-nt').onclick = () => generateBooksMap('nt', BOOK_SECTIONS.nt[0].id);
+ $('bm-mode-order').onclick = () => { state.settings.booksOrderMode = 'order'; saveState(); renderBooksMap(); };
+ $('bm-mode-free').onclick = () => { state.settings.booksOrderMode = 'free'; saveState(); renderBooksMap(); };
+ $('bm-hide-names').onclick = () => { state.settings.booksHideNames = !state.settings.booksHideNames; saveState(); renderBooksMap(); };
+ $('bm-btn-new').onclick = () => { if (bmState) generateBooksMap(bmState.testament, bmState.section.id); };
+ $('bm-btn-hint').onclick = () => {
+ const next = getNextExpectedBook();
+ if (!next) return showToast('All books in this section are already found!');
+ const first = next.cells[0];
+ const el = $('bm-grid').querySelector(`.bm-cell[data-r="${first.r}"][data-c="${first.c}"]`);
+ if (el) {
+ el.classList.remove('bm-hint-pulse');
+ void el.offsetWidth;
+ el.classList.add('bm-hint-pulse');
+ }
+ playChime('tap');
+ showToast(`💡 #${next.num} starts with "${next.clean[0]}" and runs ${next.dirLabel}`);
+ };
+ $('bm-btn-next-sec').onclick = () => {
+ if (!bmState) return;
+ const secs = BOOK_SECTIONS[bmState.testament];
+ const idx = secs.findIndex(s => s.id === bmState.section.id);
+ if (idx < secs.length - 1) {
+ generateBooksMap(bmState.testament, secs[idx + 1].id);
+ } else if (bmState.testament === 'ot') {
+ generateBooksMap('nt', BOOK_SECTIONS.nt[0].id);
+ } else {
+ generateBooksMap('ot', BOOK_SECTIONS.ot[0].id);
+ }
+ };
+
  // ===== BADGES =====
  const BADGES = [
  { id: 'b1', icon: '🌱', name: 'First Word', desc: 'Solve 1 word', cur: () => state.stats.wordsSolved, req: 1 },
@@ -2307,7 +2903,9 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  { id: 'b7', icon: '🃏', name: 'Card Scholar', desc: 'Master 3 flashcards', cur: () => state.stats.flashcardsMastered, req: 3 },
  { id: 'b8', icon: '🌀', name: 'Memory Spinner', desc: 'Use Memory Spin 3 times', cur: () => state.stats.spinsUsed, req: 3 },
  { id: 'b9', icon: '🔥', name: 'Word Master', desc: 'Solve 50 words', cur: () => state.stats.wordsSolved, req: 50 },
- { id: 'b10', icon: '👑', name: 'Radiant Crown', desc: 'Earn 1,000 points', cur: () => state.stats.points, req: 1000 }
+ { id: 'b10', icon: '👑', name: 'Radiant Crown', desc: 'Earn 1,000 points', cur: () => state.stats.points, req: 1000 },
+ { id: 'b11', icon: '🗺️', name: 'Canon Explorer', desc: 'Find 15 Bible books on the map', cur: () => (state.booksFound || []).length, req: 15 },
+ { id: 'b12', icon: '📜', name: '66-Book Master', desc: 'Find all 66 Bible books', cur: () => (state.booksFound || []).length, req: 66 }
  ];
  function renderBadges() {
  const grid = $('badge-grid');
@@ -2448,6 +3046,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  state = {
  ...DEFAULT_STATE,
  ...payload,
+ booksFound: Array.isArray(payload.booksFound) ? payload.booksFound : [],
  stats: { ...DEFAULT_STATE.stats, ...(payload.stats || {}) },
  settings: { ...DEFAULT_STATE.settings, ...(payload.settings || {}) }
  };
@@ -2501,6 +3100,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
  $(`tab-${tab}`).classList.add('active');
  if (tab === 'play' && puzzle) requestAnimationFrame(renderWheel);
+ if (tab === 'books') renderBooksMap();
  if (tab === 'library') renderLibrary();
  if (tab === 'cards') renderFlashcards();
  if (tab === 'badges') renderBadges();
