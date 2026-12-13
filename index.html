@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="10">
+<meta name="app-version" content="11">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -775,6 +775,30 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  .bs-placed-box { max-height: 260px; }
  .bs-bank-box { max-height: 400px; }
 }
+
+/* ===== Verse Word Search Map ===== */
+.vm-verse-header {
+ display: flex; align-items: center; justify-content: space-between; gap: 6px;
+ flex-wrap: wrap; margin-bottom: 6px;
+}
+.vm-word-pill {
+ display: inline-flex; align-items: center; gap: 3px;
+ padding: 5px 8px; border-radius: 9px; font-size: 0.82rem; font-weight: 700;
+ background: var(--surface-strong); border: 1.5px solid var(--border); color: var(--text);
+}
+.vm-word-pill.vm-next {
+ border-color: var(--gold); background: rgba(245,158,11,0.16);
+ box-shadow: 0 0 0 2px rgba(245,158,11,0.28);
+}
+.vm-word-pill.vm-found {
+ background: rgba(16,185,129,0.15); border-color: #10b981; color: var(--text);
+}
+.vm-word-pill.vm-auto {
+ background: rgba(99,102,241,0.10); border-color: var(--border); color: var(--muted);
+}
+@media (min-width: 700px) {
+ .vm-word-pill { font-size: 0.94rem; padding: 6px 11px; }
+}
 </style>
 </head>
 <body>
@@ -800,8 +824,14 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 
  <main class="main-area">
- <!-- PLAY TAB -->
+ <!-- VERSES TAB -->
  <section id="tab-play" class="tab-panel active">
+ <div class="bm-subtabs">
+ <button id="verses-sub-wheel" class="active" type="button">🎡 Letter Wheel</button>
+ <button id="verses-sub-map" type="button">🗺️ Word Search Map</button>
+ </div>
+
+ <div id="verses-panel-wheel">
  <div class="play-header">
  <div class="mode-toggle">
  <button id="mode-word" class="active">Word Focus</button>
@@ -836,6 +866,60 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="btn btn-sm" id="btn-hint">💡 Hint</button>
  <button class="btn btn-sm" id="btn-peek">👁 Peek</button>
  <button class="btn btn-sm btn-accent" id="btn-spin">🌀 Memory Spin</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div id="verses-panel-map" style="display:none;">
+ <div class="card" style="margin-bottom:8px;">
+ <div class="vm-verse-header">
+ <strong id="vm-top-ref" style="font-size:0.95rem;">Demo 1:1</strong>
+ <div class="row" style="gap:5px;">
+ <span class="chunk-pill" id="vm-chunk-pill">Part 1/1</span>
+ <span class="pill" id="vm-meta-pill">DEMO</span>
+ <button class="btn btn-sm" id="vm-btn-next-verse" type="button">Next Verse ▶</button>
+ </div>
+ </div>
+ <div class="bm-controls-row">
+ <div class="mode-toggle">
+ <button id="vm-mode-order" class="active" type="button">🔢 In Order</button>
+ <button id="vm-mode-free" type="button">🧭 Free Find</button>
+ </div>
+ <button class="chip" id="vm-hide-words" type="button">🙈 Hide Words</button>
+ </div>
+ <div class="bm-diff-row">
+ <div class="mode-toggle">
+ <button id="vm-diff-easy" type="button">Easy</button>
+ <button id="vm-diff-medium" class="active" type="button">Medium</button>
+ <button id="vm-diff-hard" type="button">Hard</button>
+ </div>
+ <span class="bm-size-badge" id="vm-size-badge">Medium • 10×10</span>
+ </div>
+ </div>
+
+ <div class="bm-stage">
+ <div class="bm-grid-card">
+ <div class="bm-preview-pill" id="vm-preview">Drag across letters (row, column, or diagonal)</div>
+ <div class="bm-grid" id="vm-grid"></div>
+ <div class="row" style="margin-top:10px; justify-content:center; width:100%;">
+ <button class="btn btn-sm" id="vm-btn-hint" type="button">💡 Hint</button>
+ <button class="btn btn-sm" id="vm-btn-new" type="button">🔀 New Map</button>
+ <button class="btn btn-sm btn-accent" id="vm-btn-spin" type="button">🌀 Memory Spin</button>
+ </div>
+ </div>
+
+ <div class="card" style="margin-bottom:0;">
+ <h3>
+ <span id="vm-list-title">Verse Words</span>
+ <span class="pill" id="vm-round-count">0 / 0</span>
+ </h3>
+ <p class="small-note" id="vm-order-tip" style="margin:0 0 6px;">Find each word of the verse in order. Drag or tap start &amp; end letters on the map.</p>
+ <div class="bm-word-list" id="vm-word-list"></div>
+ <div class="bm-complete-banner" id="vm-complete-banner">
+ <span id="vm-complete-text" style="font-weight:800; font-size:0.88rem;">🎉 Verse Complete!</span>
+ <button class="btn btn-sm" id="vm-btn-advance" type="button" style="background:#fff; color:#1e1b4b; border:none;">Next Verse ▶</button>
+ </div>
  </div>
  </div>
  </div>
@@ -917,6 +1001,10 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="chip bm-viewall-chip" id="bs-btn-viewall" type="button">📖 View All</button>
  <span class="pill" id="bs-progress-pill">0 / 39</span>
  </div>
+ </div>
+ <div id="bs-divisions-wrap" style="margin-top:6px; padding-top:6px; border-top:1px dashed var(--border);">
+ <p class="small-note" id="bs-div-note" style="margin:0 0 3px;">Tap one or more divisions to scramble, or tap <strong>All</strong> for the full Testament:</p>
+ <div class="chip-row" id="bs-section-chips" style="margin:2px 0 0;"></div>
  </div>
  </div>
 
@@ -1191,9 +1279,9 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v10</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v10</span> • <strong>Build:</strong> Dec 13, 2026</p>
- <p class="small-note" style="margin:0 0 10px;">Includes Books Scramble (order OT, NT, or all 66 books), multi-section Books Map with Easy/Medium/Hard difficulties and OT/NT viewer, automatic GitHub update detection, in-library verse editing, scrollable flashcards, adjustable letter wheel size, 10-word verse chunking, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v11</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v11</span> • <strong>Build:</strong> Dec 13, 2026</p>
+ <p class="small-note" style="margin:0 0 10px;">Includes the Verses tab with both Letter Wheel and Word Search Map modes, unified Minor Prophets section, multi-division Books Scramble, Easy/Medium/Hard map difficulties, OT/NT study viewer, automatic GitHub update detection, in-library verse editing, scrollable flashcards, and offline PWA support.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
  <span class="small-note" id="update-check-status"></span>
@@ -1203,7 +1291,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </main>
 
  <nav class="bottom-nav">
- <button class="nav-btn active" data-tab="play"><span class="ico">🎯</span>Play</button>
+ <button class="nav-btn active" data-tab="play"><span class="ico">🎯</span>Verses</button>
  <button class="nav-btn" data-tab="books"><span class="ico">🗺️</span>Books</button>
  <button class="nav-btn" data-tab="add"><span class="ico">➕</span>Add</button>
  <button class="nav-btn" data-tab="library"><span class="ico">📚</span>Library</button>
@@ -1318,7 +1406,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
 <script>
 (() => {
- const APP_VERSION_NUM = 10;
+ const APP_VERSION_NUM = 11;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -1366,7 +1454,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
  hintRef: true, hintVerse: false, chunkLongVerses: true, fcRevealMode: 'all',
  decoys: 3, wheelScale: 100, spinSec: 11.5, playMode: 'word',
- booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleMode: 'instant',
+ versesSubtab: 'wheel', verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
  esvKey: '', apiBibleKey: ''
  }
  };
@@ -1752,6 +1840,10 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  buildWheelForCurrentStep();
  renderBoard();
  renderPreview();
+ vmState = null;
+ if (state.settings.versesSubtab === 'map') {
+ generateVerseMap(0);
+ }
  saveState();
  }
 
@@ -2660,8 +2752,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  { id: 'ot-3', name: 'History II', range: '13–17', books: BIBLE_BOOKS.slice(12, 17) },
  { id: 'ot-4', name: 'Poetry', range: '18–22', books: BIBLE_BOOKS.slice(17, 22) },
  { id: 'ot-5', name: 'Major Prophets', range: '23–27', books: BIBLE_BOOKS.slice(22, 27) },
- { id: 'ot-6', name: 'Minor I', range: '28–33', books: BIBLE_BOOKS.slice(27, 33) },
- { id: 'ot-7', name: 'Minor II', range: '34–39', books: BIBLE_BOOKS.slice(33, 39) }
+ { id: 'ot-6', name: 'Minor Prophets', range: '28–39', books: BIBLE_BOOKS.slice(27, 39) }
  ],
  nt: [
  { id: 'nt-1', name: 'Gospels & Acts', range: '1–5', books: BIBLE_BOOKS.slice(39, 44) },
@@ -2689,20 +2780,29 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  return list.indexOf(bookName) + 1;
  }
 
+ function sanitizeSectionIds(testament, rawArr, fallbackAll = false) {
+ const test = testament === 'nt' ? 'nt' : 'ot';
+ const validIds = BOOK_SECTIONS[test].map(s => s.id);
+ const mapped = Array.isArray(rawArr)
+ ? rawArr.map(id => (test === 'ot' && id === 'ot-7') ? 'ot-6' : id)
+ : [];
+ let arr = [...new Set(mapped)].filter(id => validIds.includes(id));
+ if (!arr.length) {
+ if (fallbackAll) {
+ arr = [...validIds];
+ } else {
+ const fb = (test === 'ot' && state.settings.booksSectionId === 'ot-7') ? 'ot-6' : state.settings.booksSectionId;
+ arr = (fb && validIds.includes(fb)) ? [fb] : [validIds[0]];
+ }
+ }
+ arr.sort((a, b) => validIds.indexOf(a) - validIds.indexOf(b));
+ return arr;
+ }
+
  function getSelectedSectionIds(testament) {
  const test = testament === 'nt' ? 'nt' : 'ot';
  const key = test === 'nt' ? 'booksSelectedNt' : 'booksSelectedOt';
- const validIds = BOOK_SECTIONS[test].map(s => s.id);
- let arr = Array.isArray(state.settings[key]) ? state.settings[key].filter(id => validIds.includes(id)) : [];
- if (!arr.length) {
- if (state.settings.booksSectionId && validIds.includes(state.settings.booksSectionId)) {
- arr = [state.settings.booksSectionId];
- } else {
- arr = [validIds[0]];
- }
- }
- // Always keep in canonical section order
- arr.sort((a, b) => validIds.indexOf(a) - validIds.indexOf(b));
+ const arr = sanitizeSectionIds(test, state.settings[key], false);
  state.settings[key] = arr;
  return arr;
  }
@@ -3297,13 +3397,30 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  }
  };
 
- // ===== BOOKS SCRAMBLE (PUT OT, NT, OR ALL 66 BOOKS IN ORDER) =====
- let bsState = null; // { scope, targetBooks, placed, bank, mistakes, swapIdx, checked, won }
+ // ===== BOOKS SCRAMBLE (PUT OT, NT, DIVISIONS, OR ALL 66 BOOKS IN ORDER) =====
+ let bsState = null; // { scope, sectionIds, sections, targetEntries, placed, bank, mistakes, swapIdx, checked, won }
 
- function getScrambleTargetBooks(scope) {
- if (scope === 'nt') return BIBLE_BOOKS.slice(39, 66);
- if (scope === 'all') return BIBLE_BOOKS.slice(0, 66);
- return BIBLE_BOOKS.slice(0, 39);
+ function getScrambleSelectedSectionIds(scope) {
+ const test = scope === 'nt' ? 'nt' : 'ot';
+ const key = test === 'nt' ? 'booksScrambleSelectedNt' : 'booksScrambleSelectedOt';
+ const arr = sanitizeSectionIds(test, state.settings[key], true);
+ state.settings[key] = arr;
+ return arr;
+ }
+
+ function getScrambleTargetEntries(scope, sectionIds) {
+ if (scope === 'all') {
+ return BIBLE_BOOKS.map((name, i) => ({ name, num: i + 1 }));
+ }
+ const test = scope === 'nt' ? 'nt' : 'ot';
+ const sections = sectionIds.map(id => BOOK_SECTIONS[test].find(s => s.id === id)).filter(Boolean);
+ const entries = [];
+ sections.forEach(sec => {
+ sec.books.forEach(name => {
+ entries.push({ name, num: getBookNumberInTestament(test, name) });
+ });
+ });
+ return entries;
  }
 
  function shuffleCopy(arr) {
@@ -3312,24 +3429,41 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  const j = Math.floor(Math.random() * (i + 1));
  [a[i], a[j]] = [a[j], a[i]];
  }
- // Guarantee it isn't already in order
  if (a.length > 2 && a.every((v, idx) => v === arr[idx])) {
  [a[0], a[1]] = [a[1], a[0]];
  }
  return a;
  }
 
- function initBooksScramble(scopeArg) {
+ function initBooksScramble(scopeArg, secIdsArg) {
  const scope = (scopeArg === 'nt' || scopeArg === 'all' || scopeArg === 'ot')
  ? scopeArg
  : (state.settings.booksScrambleScope || 'ot');
  state.settings.booksScrambleScope = scope;
- const targetBooks = getScrambleTargetBooks(scope);
+
+ let sectionIds = [];
+ let sections = [];
+ if (scope !== 'all') {
+ const key = scope === 'nt' ? 'booksScrambleSelectedNt' : 'booksScrambleSelectedOt';
+ if (Array.isArray(secIdsArg) && secIdsArg.length) {
+ sectionIds = sanitizeSectionIds(scope, secIdsArg, true);
+ state.settings[key] = sectionIds;
+ } else {
+ sectionIds = getScrambleSelectedSectionIds(scope);
+ }
+ sections = sectionIds.map(id => BOOK_SECTIONS[scope].find(s => s.id === id)).filter(Boolean);
+ }
+
+ const targetEntries = getScrambleTargetEntries(scope, sectionIds);
+ const targetNames = targetEntries.map(e => e.name);
  bsState = {
  scope,
- targetBooks,
+ sectionIds,
+ sections,
+ targetEntries,
+ targetBooks: targetNames,
  placed: [],
- bank: shuffleCopy(targetBooks),
+ bank: shuffleCopy(targetNames),
  mistakes: 0,
  swapIdx: null,
  checked: false,
@@ -3337,6 +3471,29 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  };
  saveState();
  renderBooksScramble();
+ }
+
+ function toggleBsSection(secId) {
+ if (!bsState || bsState.scope === 'all') return;
+ const scope = bsState.scope;
+ const allIds = BOOK_SECTIONS[scope].map(s => s.id);
+ const cur = [...getScrambleSelectedSectionIds(scope)];
+ // If every division is currently selected (full Testament), tapping a single division focuses directly on that division
+ if (cur.length === allIds.length) {
+ initBooksScramble(scope, [secId]);
+ return;
+ }
+ const idx = cur.indexOf(secId);
+ if (idx !== -1) {
+ if (cur.length <= 1) {
+ showToast('Keep at least 1 division selected.');
+ return;
+ }
+ cur.splice(idx, 1);
+ } else {
+ cur.push(secId);
+ }
+ initBooksScramble(scope, cur);
  }
 
  function switchBooksSubtab(sub) {
@@ -3356,8 +3513,9 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  bsState.won = true;
  bsState.checked = true;
  bsState.swapIdx = null;
- const pts = bsState.scope === 'all' ? 125 : (bsState.scope === 'ot' ? 75 : 50);
- const stars = bsState.scope === 'all' ? 2 : 1;
+ const count = bsState.targetBooks.length;
+ const pts = count >= 66 ? 125 : (count >= 39 ? 75 : (count >= 20 ? 50 : Math.max(25, count * 3)));
+ const stars = count >= 66 ? 2 : 1;
  state.stats.points += pts;
  state.stats.stars += stars;
  state.stats.scramblesWon = (state.stats.scramblesWon || 0) + 1;
@@ -3376,7 +3534,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  initBooksScramble(state.settings.booksScrambleScope || 'ot');
  return;
  }
- const { scope, targetBooks, placed, bank, mistakes, swapIdx, checked, won } = bsState;
+ const { scope, sectionIds, sections, targetEntries, targetBooks, placed, bank, mistakes, swapIdx, checked, won } = bsState;
  const mode = state.settings.booksScrambleMode === 'check' ? 'check' : 'instant';
 
  $('bs-scope-ot').classList.toggle('active', scope === 'ot');
@@ -3385,7 +3543,38 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('bs-mode-instant').classList.toggle('active', mode === 'instant');
  $('bs-mode-check').classList.toggle('active', mode === 'check');
 
- const scopeLabel = scope === 'all' ? 'All 66 Books' : (scope === 'nt' ? 'New Testament' : 'Old Testament');
+ // Division pills for OT and NT
+ const divWrap = $('bs-divisions-wrap');
+ const divChips = $('bs-section-chips');
+ if (scope === 'all') {
+ divWrap.style.display = 'none';
+ } else {
+ divWrap.style.display = 'block';
+ divChips.innerHTML = '';
+ const allSecs = BOOK_SECTIONS[scope];
+ const allSelected = sectionIds.length === allSecs.length;
+
+ const allBtn = document.createElement('button');
+ allBtn.type = 'button';
+ allBtn.className = 'chip' + (allSelected ? ' active' : '');
+ allBtn.textContent = scope === 'ot' ? 'All OT (39)' : 'All NT (27)';
+ allBtn.onclick = () => initBooksScramble(scope, allSecs.map(s => s.id));
+ divChips.appendChild(allBtn);
+
+ allSecs.forEach(sec => {
+ const isSel = !allSelected && sectionIds.includes(sec.id);
+ const b = document.createElement('button');
+ b.type = 'button';
+ b.className = 'chip' + (isSel ? ' active' : '');
+ b.textContent = `${sec.name} (${sec.range})`;
+ b.onclick = () => toggleBsSection(sec.id);
+ divChips.appendChild(b);
+ });
+ }
+
+ const scopeLabel = scope === 'all'
+ ? 'All 66 Books'
+ : formatSelectedTitle(scope, sections, targetBooks.length);
  $('bs-placed-title').textContent = `Your Order — ${scopeLabel}`;
  $('bs-progress-pill').textContent = `${placed.length} / ${targetBooks.length}`;
  $('bs-mistakes-pill').textContent = `Mistakes: ${mistakes}`;
@@ -3394,13 +3583,14 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('bs-btn-check').style.display = mode === 'check' ? 'inline-flex' : 'none';
  $('bs-btn-undo').disabled = placed.length === 0 || won;
 
+ const nextEntry = targetEntries[placed.length] || null;
  if (won) {
  $('bs-tip').textContent = `All ${targetBooks.length} books are in their exact canonical order!`;
  } else if (mode === 'instant') {
- $('bs-tip').textContent = `One-by-One: tap book #${placed.length + 1} from the scrambled list below.`;
+ $('bs-tip').textContent = `One-by-One: tap book #${nextEntry ? nextEntry.num : placed.length + 1} from the scrambled list below.`;
  } else {
  $('bs-tip').textContent = swapIdx !== null
- ? `Selected #${swapIdx + 1} (${placed[swapIdx]}) — tap another placed book to swap, or tap it again to return to bank.`
+ ? `Selected #${targetEntries[swapIdx].num} (${placed[swapIdx]}) — tap another placed book to swap, or tap it again to return to bank.`
  : 'Build & Check: tap scrambled books to add them in order. Tap any two placed books to swap, then tap Check Order.';
  }
 
@@ -3419,11 +3609,11 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  }
  if (swapIdx === idx) cls += ' bs-selected-swap';
  chip.className = cls;
- chip.innerHTML = `<span class="bs-num">${idx + 1}</span><span>${bookName}</span>`;
+ const slotNum = targetEntries[idx] ? targetEntries[idx].num : (idx + 1);
+ chip.innerHTML = `<span class="bs-num">${slotNum}</span><span>${bookName}</span>`;
  chip.onclick = () => {
  if (won) return;
  if (mode === 'instant') {
- // Allow undoing the very last placed book if desired
  if (idx === placed.length - 1) {
  const removed = placed.pop();
  bank.push(removed);
@@ -3432,7 +3622,6 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  }
  return;
  }
- // Build & Check mode: tap once to select for swap, tap same again to send back to bank, tap another to swap
  if (swapIdx === null) {
  bsState.swapIdx = idx;
  playChime('tap');
@@ -3453,14 +3642,13 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  placedEl.appendChild(chip);
  });
 
- if (!won) {
+ if (!won && nextEntry) {
  const slot = document.createElement('span');
  slot.className = 'bs-next-slot';
- slot.textContent = `Next: #${placed.length + 1}`;
+ slot.textContent = `Next: #${nextEntry.num}`;
  placedEl.appendChild(slot);
  }
 
- // Auto-scroll placed box to keep the newest slot visible
  const placedBox = $('bs-placed-box');
  placedBox.scrollTop = placedBox.scrollHeight;
 
@@ -3501,7 +3689,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  void chip.offsetWidth;
  chip.classList.add('bs-shake');
  $('bs-mistakes-pill').textContent = `Mistakes: ${bsState.mistakes}`;
- showToast(`Not ${bookName} — look for book #${placed.length + 1}`);
+ showToast(`Not ${bookName} — look for book #${targetEntries[placed.length].num}`);
  }
  } else {
  bank.splice(bIdx, 1);
@@ -3516,7 +3704,6 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  });
  }
 
- // Completion banner
  $('bs-complete-banner').classList.toggle('show', won);
  if (won) {
  $('bs-complete-text').textContent = `🎉 ${scopeLabel} complete! (${mistakes} mistake${mistakes === 1 ? '' : 's'})`;
@@ -3583,7 +3770,8 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  if (!bsState || bsState.won) return;
  const mode = state.settings.booksScrambleMode === 'check' ? 'check' : 'instant';
  if (mode === 'instant') {
- const nextBook = bsState.targetBooks[bsState.placed.length];
+ const nextEntry = bsState.targetEntries[bsState.placed.length];
+ const nextBook = nextEntry.name;
  const el = $('bs-bank-list').querySelector(`.bs-chip[data-book="${CSS.escape(nextBook)}"]`);
  if (el) {
  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3592,16 +3780,466 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  el.classList.add('bs-hint-glow');
  }
  playChime('tap');
- showToast(`💡 Book #${bsState.placed.length + 1} is ${nextBook}`);
+ showToast(`💡 Book #${nextEntry.num} is ${nextBook}`);
  } else {
- // In Build & Check mode, tell them the first misplaced or next unplaced book
  for (let i = 0; i < bsState.targetBooks.length; i++) {
  if (bsState.placed[i] !== bsState.targetBooks[i]) {
  playChime('tap');
- showToast(`💡 Position #${i + 1} should be ${bsState.targetBooks[i]}`);
+ showToast(`💡 Position #${bsState.targetEntries[i].num} should be ${bsState.targetBooks[i]}`);
  return;
  }
  }
+ }
+ };
+
+ // ===== VERSE WORD SEARCH MAP (ON VERSES TAB) =====
+ let vmState = null; // { verse, chunks, currentChunk, chunkWords, difficulty, size, grid, placements, rewarded }
+ let vmDragging = false;
+ let vmDraggedMoved = false;
+ let vmStartCell = null;
+ let vmAnchorCell = null;
+ let vmActivePath = [];
+
+ function getVmDifficulty() {
+ const d = state.settings.verseMapDifficulty;
+ return (d === 'easy' || d === 'hard') ? d : 'medium';
+ }
+
+ function buildVerseChunks(bodyWords) {
+ const chunks = [];
+ const totalBody = bodyWords.length;
+ if (!state.settings.chunkLongVerses || totalBody <= 10) {
+ chunks.push({ start: 0, end: totalBody });
+ } else {
+ let pos = 0;
+ while (pos < totalBody) {
+ let maxEnd = Math.min(pos + 10, totalBody);
+ let chosenEnd = maxEnd;
+ if (maxEnd < totalBody) {
+ for (let k = maxEnd - 1; k >= pos + 4; k--) {
+ if (/[.!?]/.test(bodyWords[k].punct || '')) {
+ chosenEnd = k + 1;
+ break;
+ }
+ }
+ }
+ chunks.push({ start: pos, end: chosenEnd });
+ pos = chosenEnd;
+ }
+ }
+ return chunks;
+ }
+
+ function generateVerseMap(chunkIdx = 0) {
+ const v = getActiveVerse();
+ if (!v) return;
+ const bodyWords = tokenizeVerse(v.text);
+ const chunks = buildVerseChunks(bodyWords);
+ const cIdx = Math.max(0, Math.min(chunkIdx, chunks.length - 1));
+ const ch = chunks[cIdx];
+
+ // Prepare word slots for this chunk (1-letter words like "I" or "a" are auto-shown)
+ const chunkWords = bodyWords.slice(ch.start, ch.end).map((w, idx) => ({
+ raw: w.raw,
+ clean: w.target,
+ punct: w.punct || '',
+ idx,
+ auto: w.target.length < 2,
+ found: w.target.length < 2
+ }));
+
+ // Build unique searchable words (length >= 2) to hide on the map
+ const uniqueMap = new Map();
+ chunkWords.forEach((w, idx) => {
+ if (!w.auto && !uniqueMap.has(w.clean)) {
+ uniqueMap.set(w.clean, {
+ name: w.clean,
+ clean: w.clean,
+ orderIdx: uniqueMap.size,
+ num: idx + 1
+ });
+ }
+ });
+ const wordsToPlace = [...uniqueMap.values()];
+
+ const difficulty = getVmDifficulty();
+ const dirs = getBmDirections(difficulty);
+ const maxLen = wordsToPlace.length ? Math.max(...wordsToPlace.map(w => w.clean.length)) : 6;
+ const totalLetters = wordsToPlace.reduce((acc, w) => acc + w.clean.length, 0);
+
+ const minFitSize = Math.max(6, maxLen, Math.ceil(Math.sqrt(totalLetters * 1.15)));
+ let startSize = minFitSize;
+ if (difficulty === 'medium') startSize = Math.max(9, minFitSize + 1);
+ else if (difficulty === 'hard') startSize = Math.max(11, minFitSize + 3);
+
+ let result = null;
+ let finalSize = startSize;
+ if (wordsToPlace.length) {
+ for (let s = startSize; s <= Math.max(22, startSize + 6); s++) {
+ result = tryPlaceWordsOnGrid(wordsToPlace, s, dirs, s === startSize ? 28 : 16);
+ if (result) { finalSize = s; break; }
+ }
+ if (!result) {
+ finalSize = Math.max(startSize + 4, maxLen + 2);
+ result = tryPlaceWordsOnGrid(wordsToPlace, finalSize, getBmDirections('medium'), 40);
+ }
+ } else {
+ finalSize = 8;
+ result = { grid: Array.from({ length: 8 }, () => Array(8).fill('')), placements: [] };
+ }
+
+ const grid = result.grid;
+ const alpha = 'AAABCDEEEFGHIIJKLMNOOPQRSTUVWY';
+ for (let r = 0; r < finalSize; r++) {
+ for (let c = 0; c < finalSize; c++) {
+ if (!grid[r][c]) grid[r][c] = alpha[Math.floor(Math.random() * alpha.length)];
+ }
+ }
+
+ vmState = {
+ verse: v,
+ chunks,
+ currentChunk: cIdx,
+ chunkWords,
+ difficulty,
+ size: finalSize,
+ grid,
+ placements: result.placements,
+ rewarded: false
+ };
+ vmAnchorCell = null;
+ vmActivePath = [];
+ renderVerseMap();
+ }
+
+ function getNextExpectedVerseWord() {
+ if (!vmState) return null;
+ return vmState.chunkWords.find(w => !w.found) || null;
+ }
+
+ function maskVerseWord(raw) {
+ if (!raw) return '';
+ return raw[0] + '_'.repeat(Math.max(1, raw.length - 1));
+ }
+
+ function renderVerseMap() {
+ if (!vmState) {
+ generateVerseMap(0);
+ return;
+ }
+ const { verse, chunks, currentChunk, chunkWords, difficulty, size, grid, placements } = vmState;
+ $('vm-top-ref').textContent = `📖 ${verse.ref}`;
+ $('vm-meta-pill').textContent = `${verse.trans || 'CUSTOM'} • ${verse.category || 'General'}`;
+
+ const chunkPill = $('vm-chunk-pill');
+ if (chunks.length > 1) {
+ chunkPill.classList.add('show');
+ chunkPill.textContent = `Part ${currentChunk + 1} of ${chunks.length}`;
+ } else {
+ chunkPill.classList.remove('show');
+ }
+
+ const orderMode = state.settings.verseMapOrderMode !== 'free';
+ $('vm-mode-order').classList.toggle('active', orderMode);
+ $('vm-mode-free').classList.toggle('active', !orderMode);
+ const hideWords = !!state.settings.verseMapHideWords;
+ $('vm-hide-words').classList.toggle('active', hideWords);
+ $('vm-hide-words').textContent = hideWords ? '👁 Show Words' : '🙈 Hide Words';
+
+ $('vm-diff-easy').classList.toggle('active', difficulty === 'easy');
+ $('vm-diff-medium').classList.toggle('active', difficulty === 'medium');
+ $('vm-diff-hard').classList.toggle('active', difficulty === 'hard');
+ const diffLabel = difficulty === 'easy' ? 'Easy' : (difficulty === 'hard' ? 'Hard' : 'Medium');
+ $('vm-size-badge').textContent = `${diffLabel} • ${size}×${size}`;
+
+ const searchableTotal = chunkWords.filter(w => !w.auto).length;
+ const searchableFound = chunkWords.filter(w => !w.auto && w.found).length;
+ $('vm-list-title').textContent = chunks.length > 1
+ ? `${verse.ref} — Part ${currentChunk + 1}/${chunks.length}`
+ : `${verse.ref}`;
+ $('vm-round-count').textContent = `${searchableFound} / ${searchableTotal}`;
+
+ const dirDesc = difficulty === 'easy'
+ ? 'across or down'
+ : (difficulty === 'hard' ? 'any direction (including backwards)' : 'row, column, or diagonal');
+ const nextWord = getNextExpectedVerseWord();
+ $('vm-order-tip').textContent = orderMode
+ ? (nextWord
+ ? `Find "${hideWords ? maskVerseWord(nextWord.raw) : nextWord.raw}" next. Drag ${dirDesc}.`
+ : 'All words in this part found!')
+ : `Free Find: drag across any word from the verse (${dirDesc}).`;
+
+ // Color placed words on grid once at least one instance of that word is found
+ const foundCleanSet = new Set(chunkWords.filter(w => !w.auto && w.found).map(w => w.clean));
+ const cellColor = new Map();
+ placements.forEach(p => {
+ if (foundCleanSet.has(p.clean)) {
+ p.cells.forEach(pt => cellColor.set(`${pt.r},${pt.c}`, p.colorIdx));
+ }
+ });
+
+ const gridEl = $('vm-grid');
+ gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
+ gridEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
+ const isTablet = window.innerWidth >= 700;
+ let fontPx;
+ if (size >= 18) fontPx = isTablet ? 13.5 : 9.8;
+ else if (size >= 14) fontPx = isTablet ? 16.5 : 11.8;
+ else if (size >= 12) fontPx = isTablet ? 19 : 13.5;
+ else fontPx = isTablet ? 22 : 15.5;
+ gridEl.innerHTML = '';
+
+ for (let r = 0; r < size; r++) {
+ for (let c = 0; c < size; c++) {
+ const cell = document.createElement('div');
+ cell.className = 'bm-cell';
+ cell.dataset.r = r;
+ cell.dataset.c = c;
+ cell.style.fontSize = `${fontPx}px`;
+ cell.textContent = grid[r][c];
+ const key = `${r},${c}`;
+ if (cellColor.has(key)) cell.classList.add(`bm-found-${cellColor.get(key)}`);
+ if (vmAnchorCell && vmAnchorCell.r === r && vmAnchorCell.c === c) cell.classList.add('bm-anchor');
+ gridEl.appendChild(cell);
+ }
+ }
+
+ // Render verse words strip
+ const listEl = $('vm-word-list');
+ listEl.innerHTML = '';
+ chunkWords.forEach(w => {
+ const isNext = orderMode && nextWord && nextWord.idx === w.idx;
+ const pill = document.createElement('span');
+ pill.className = 'vm-word-pill' + (w.auto ? ' vm-auto' : (w.found ? ' vm-found' : (isNext ? ' vm-next' : '')));
+ const shownText = (hideWords && !w.found && !w.auto) ? maskVerseWord(w.raw) : w.raw;
+ pill.textContent = shownText + (w.punct || '');
+ listEl.appendChild(pill);
+ });
+
+ // Completion banner
+ const allDone = chunkWords.every(w => w.found);
+ const banner = $('vm-complete-banner');
+ banner.classList.toggle('show', allDone);
+ if (allDone) {
+ const hasMoreParts = currentChunk < chunks.length - 1;
+ $('vm-complete-text').textContent = hasMoreParts
+ ? `✨ Part ${currentChunk + 1} of ${chunks.length} complete!`
+ : `🎉 ${verse.ref} complete!`;
+ $('vm-btn-advance').textContent = hasMoreParts
+ ? `Next: Part ${currentChunk + 2} ▶`
+ : 'Next Verse ▶';
+ }
+ if (!vmActivePath.length) {
+ $('vm-preview').textContent = vmAnchorCell
+ ? `Start: ${grid[vmAnchorCell.r][vmAnchorCell.c]} — now tap the end letter`
+ : `Drag across letters (${dirDesc})`;
+ }
+ }
+
+ function highlightVmSelection(path) {
+ vmActivePath = path;
+ const gridEl = $('vm-grid');
+ gridEl.querySelectorAll('.bm-cell.bm-selecting').forEach(el => el.classList.remove('bm-selecting'));
+ const letters = [];
+ path.forEach(pt => {
+ const el = gridEl.querySelector(`.bm-cell[data-r="${pt.r}"][data-c="${pt.c}"]`);
+ if (el) el.classList.add('bm-selecting');
+ letters.push(vmState.grid[pt.r][pt.c]);
+ });
+ $('vm-preview').textContent = letters.length ? letters.join('') : 'Drag across letters';
+ }
+
+ function evaluateVmSelection(path) {
+ if (!vmState || path.length < 2) return false;
+ const forward = path.map(pt => vmState.grid[pt.r][pt.c]).join('');
+ const backward = [...forward].reverse().join('');
+ const orderMode = state.settings.verseMapOrderMode !== 'free';
+
+ if (orderMode) {
+ const expected = getNextExpectedVerseWord();
+ if (!expected) return false;
+ if (expected.clean === forward || expected.clean === backward) {
+ expected.found = true;
+ state.stats.points += 10;
+ state.stats.wordsSolved++;
+ checkVmCompletion(expected.raw);
+ return true;
+ }
+ // Check if they found a different unfound word out of order
+ const other = vmState.chunkWords.find(w => !w.found && (w.clean === forward || w.clean === backward));
+ playChime('err');
+ if (other) {
+ showToast(`That's "${other.raw}" — find "${state.settings.verseMapHideWords ? maskVerseWord(expected.raw) : expected.raw}" next!`);
+ }
+ return false;
+ } else {
+ const matches = vmState.chunkWords.filter(w => !w.found && (w.clean === forward || w.clean === backward));
+ if (!matches.length) {
+ playChime('err');
+ return false;
+ }
+ matches.forEach(w => { w.found = true; });
+ state.stats.points += 10 * matches.length;
+ state.stats.wordsSolved += matches.length;
+ checkVmCompletion(matches[0].raw);
+ return true;
+ }
+ }
+
+ function checkVmCompletion(foundWordRaw) {
+ const allDone = vmState.chunkWords.every(w => w.found);
+ if (allDone && !vmState.rewarded) {
+ vmState.rewarded = true;
+ const hasMoreParts = vmState.currentChunk < vmState.chunks.length - 1;
+ if (!hasMoreParts) {
+ state.stats.points += 50;
+ state.stats.stars += 1;
+ state.stats.versesSolved++;
+ playChime('win');
+ showToast(`🎉 ${vmState.verse.ref} complete! +50 pts • +1 ★`);
+ } else {
+ playChime('token');
+ showToast(`✨ Part ${vmState.currentChunk + 1} complete! Tap Next Part ▶`);
+ }
+ } else {
+ playChime('word');
+ showToast(`✅ "${foundWordRaw}" (+10 pts)`);
+ }
+ saveState();
+ renderVerseMap();
+ }
+
+ const vmGridEl = $('vm-grid');
+ vmGridEl.addEventListener('pointerdown', (e) => {
+ if (!vmState) return;
+ const cell = getCellFromPoint(e.clientX, e.clientY);
+ if (!cell) return;
+ e.preventDefault();
+ vmGridEl.setPointerCapture(e.pointerId);
+ vmDragging = true;
+ vmDraggedMoved = false;
+ vmStartCell = cell;
+ highlightVmSelection([cell]);
+ });
+
+ vmGridEl.addEventListener('pointermove', (e) => {
+ if (!vmDragging || !vmStartCell) return;
+ e.preventDefault();
+ const cell = getCellFromPoint(e.clientX, e.clientY);
+ if (!cell) return;
+ if (cell.r !== vmStartCell.r || cell.c !== vmStartCell.c) vmDraggedMoved = true;
+ const path = computeStraightLineForSize(vmStartCell, cell, vmState.size);
+ highlightVmSelection(path);
+ });
+
+ function computeStraightLineForSize(start, end, gridSize) {
+ const dr = end.r - start.r;
+ const dc = end.c - start.c;
+ if (dr === 0 && dc === 0) return [start];
+ const absR = Math.abs(dr), absC = Math.abs(dc);
+ let stepR = 0, stepC = 0, steps = 0;
+ if (absR === 0 || absC >= absR * 2) {
+ stepR = 0; stepC = Math.sign(dc); steps = absC;
+ } else if (absC === 0 || absR >= absC * 2) {
+ stepR = Math.sign(dr); stepC = 0; steps = absR;
+ } else {
+ stepR = Math.sign(dr); stepC = Math.sign(dc); steps = Math.max(absR, absC);
+ }
+ const path = [];
+ for (let k = 0; k <= steps; k++) {
+ const rr = start.r + stepR * k;
+ const cc = start.c + stepC * k;
+ if (rr < 0 || rr >= gridSize || cc < 0 || cc >= gridSize) break;
+ path.push({ r: rr, c: cc });
+ }
+ return path;
+ }
+
+ function endVmPointer() {
+ if (!vmDragging) return;
+ vmDragging = false;
+ const path = [...vmActivePath];
+ vmGridEl.querySelectorAll('.bm-cell.bm-selecting').forEach(el => el.classList.remove('bm-selecting'));
+ vmActivePath = [];
+
+ if (vmDraggedMoved && path.length >= 2) {
+ vmAnchorCell = null;
+ evaluateVmSelection(path);
+ } else if (vmStartCell) {
+ if (!vmAnchorCell) {
+ vmAnchorCell = vmStartCell;
+ playChime('tap');
+ } else if (vmAnchorCell.r === vmStartCell.r && vmAnchorCell.c === vmStartCell.c) {
+ vmAnchorCell = null;
+ } else {
+ const tapPath = computeStraightLineForSize(vmAnchorCell, vmStartCell, vmState.size);
+ vmAnchorCell = null;
+ evaluateVmSelection(tapPath);
+ }
+ }
+ vmStartCell = null;
+ vmDraggedMoved = false;
+ renderVerseMap();
+ }
+ vmGridEl.addEventListener('pointerup', endVmPointer);
+ vmGridEl.addEventListener('pointercancel', endVmPointer);
+
+ function switchVersesSubtab(sub) {
+ const mode = sub === 'map' ? 'map' : 'wheel';
+ state.settings.versesSubtab = mode;
+ $('verses-sub-wheel').classList.toggle('active', mode === 'wheel');
+ $('verses-sub-map').classList.toggle('active', mode === 'map');
+ $('verses-panel-wheel').style.display = mode === 'wheel' ? 'block' : 'none';
+ $('verses-panel-map').style.display = mode === 'map' ? 'block' : 'none';
+ saveState();
+ if (mode === 'wheel' && puzzle) requestAnimationFrame(renderWheel);
+ else if (mode === 'map') renderVerseMap();
+ }
+
+ $('verses-sub-wheel').onclick = () => switchVersesSubtab('wheel');
+ $('verses-sub-map').onclick = () => switchVersesSubtab('map');
+ $('vm-mode-order').onclick = () => { state.settings.verseMapOrderMode = 'order'; saveState(); renderVerseMap(); };
+ $('vm-mode-free').onclick = () => { state.settings.verseMapOrderMode = 'free'; saveState(); renderVerseMap(); };
+ $('vm-hide-words').onclick = () => { state.settings.verseMapHideWords = !state.settings.verseMapHideWords; saveState(); renderVerseMap(); };
+ function setVmDifficulty(diff) {
+ state.settings.verseMapDifficulty = diff;
+ saveState();
+ generateVerseMap(vmState ? vmState.currentChunk : 0);
+ }
+ $('vm-diff-easy').onclick = () => setVmDifficulty('easy');
+ $('vm-diff-medium').onclick = () => setVmDifficulty('medium');
+ $('vm-diff-hard').onclick = () => setVmDifficulty('hard');
+ $('vm-btn-new').onclick = () => generateVerseMap(vmState ? vmState.currentChunk : 0);
+ $('vm-btn-spin').onclick = openMemorySpin;
+ $('vm-btn-hint').onclick = () => {
+ const next = getNextExpectedVerseWord();
+ if (!next) return showToast('All words in this map are already found!');
+ const pl = vmState.placements.find(p => p.clean === next.clean);
+ if (pl && pl.cells.length) {
+ const first = pl.cells[0];
+ const el = $('vm-grid').querySelector(`.bm-cell[data-r="${first.r}"][data-c="${first.c}"]`);
+ if (el) {
+ el.classList.remove('bm-hint-pulse');
+ void el.offsetWidth;
+ el.classList.add('bm-hint-pulse');
+ }
+ playChime('tap');
+ showToast(`💡 "${state.settings.verseMapHideWords ? maskVerseWord(next.raw) : next.raw}" starts with "${next.clean[0]}" and runs ${pl.dirLabel}`);
+ }
+ };
+ function goNextVerseFromMap() {
+ const cur = getActiveVerse();
+ const idx = state.verses.findIndex(v => v.id === (cur ? cur.id : ''));
+ const next = state.verses[(idx + 1) % state.verses.length];
+ startPuzzle(next.id);
+ }
+ $('vm-btn-next-verse').onclick = goNextVerseFromMap;
+ $('vm-btn-advance').onclick = () => {
+ if (!vmState) return;
+ if (vmState.currentChunk < vmState.chunks.length - 1) {
+ generateVerseMap(vmState.currentChunk + 1);
+ } else {
+ goNextVerseFromMap();
  }
  };
 
@@ -3813,7 +4451,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
  $(`tab-${tab}`).classList.add('active');
- if (tab === 'play' && puzzle) requestAnimationFrame(renderWheel);
+ if (tab === 'play') switchVersesSubtab(state.settings.versesSubtab || 'wheel');
  if (tab === 'books') switchBooksSubtab(state.settings.booksSubtab || 'map');
  if (tab === 'library') renderLibrary();
  if (tab === 'cards') renderFlashcards();
@@ -3965,6 +4603,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  renderFlashcards();
  renderBadges();
  startPuzzle(state.currentVerseId);
+ switchVersesSubtab(state.settings.versesSubtab || 'wheel');
  initPWA();
  try {
  const updatedFlag = localStorage.getItem(UPDATE_FLAG_KEY);
