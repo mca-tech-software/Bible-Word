@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="11">
+<meta name="app-version" content="12">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -538,19 +538,28 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  from { opacity: 0; transform: translateY(-8px); }
  to { opacity: 1; transform: translateY(0); }
 }
-.update-banner-btn {
- flex: 1; border: none; background: transparent; color: #fff;
- font-weight: 800; font-size: 0.84rem; text-align: left; cursor: pointer;
- padding: 2px 0; display: flex; align-items: center; gap: 6px;
+.update-banner-msg {
+ flex: 1; font-weight: 800; font-size: 0.84rem; line-height: 1.25;
+ display: flex; align-items: center; gap: 6px; min-width: 0;
 }
+.update-banner-actions {
+ display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.update-banner-btn {
+ border: none; background: #fff; color: #1e1b4b;
+ font-weight: 800; font-size: 0.78rem; padding: 6px 12px; border-radius: 999px;
+ cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+}
+.update-banner-btn:disabled { opacity: 0.7; cursor: default; }
 .update-banner-close {
- border: none; background: rgba(255,255,255,0.2); color: #fff;
- width: 26px; height: 26px; border-radius: 50%; font-weight: 800;
- font-size: 0.78rem; cursor: pointer; display: grid; place-items: center; flex-shrink: 0;
+ border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.16); color: #fff;
+ font-weight: 700; font-size: 0.78rem; padding: 6px 10px; border-radius: 999px;
+ cursor: pointer;
 }
 @media (min-width: 700px) {
  .update-banner { padding: 10px 24px; }
- .update-banner-btn { font-size: 0.96rem; }
+ .update-banner-msg { font-size: 0.95rem; }
+ .update-banner-btn, .update-banner-close { font-size: 0.86rem; padding: 7px 14px; }
 }
 
 /* ===== 66 Books Word Search Map ===== */
@@ -799,6 +808,102 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 @media (min-width: 700px) {
  .vm-word-pill { font-size: 0.94rem; padding: 6px 11px; }
 }
+
+/* ===== Compact Expandable Library Pills ===== */
+.lib-pill-list {
+ display: flex; flex-direction: column; gap: 8px;
+}
+.lib-pill-item {
+ background: var(--surface); border: 1.5px solid var(--border);
+ border-radius: 18px; box-shadow: var(--shadow); overflow: hidden;
+ transition: border-color 0.16s, box-shadow 0.16s;
+}
+.lib-pill-item.open {
+ border-color: var(--primary);
+ border-radius: 16px;
+}
+.lib-pill-head {
+ width: 100%; border: none; background: transparent; color: var(--text);
+ text-align: left; padding: 11px 14px; cursor: pointer;
+ display: flex; align-items: center; gap: 10px;
+}
+.lib-pill-head:active { background: rgba(99,102,241,0.06); }
+.lib-pill-main {
+ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px;
+}
+.lib-pill-top {
+ display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.lib-pill-ref {
+ font-weight: 800; font-size: 0.92rem; color: var(--text);
+}
+.lib-pill-trans {
+ font-size: 0.72rem; font-weight: 800; color: var(--primary);
+}
+.lib-pill-cat {
+ font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+ background: rgba(99,102,241,0.12); color: var(--primary);
+}
+.lib-pill-preview {
+ font-size: 0.8rem; color: var(--muted);
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lib-pill-preview.is-hint {
+ color: var(--primary); font-weight: 600;
+}
+.lib-pill-chev {
+ font-size: 0.85rem; color: var(--muted); flex-shrink: 0;
+ transition: transform 0.18s ease;
+}
+.lib-pill-item.open .lib-pill-chev {
+ transform: rotate(90deg); color: var(--primary);
+}
+.lib-pill-body {
+ display: none; padding: 0 14px 12px;
+ border-top: 1px dashed var(--border);
+}
+.lib-pill-item.open .lib-pill-body {
+ display: block;
+}
+.lib-pill-hint-box {
+ margin-top: 9px; padding: 6px 10px; border-radius: 10px;
+ background: rgba(99,102,241,0.09); border: 1px solid var(--border);
+ font-size: 0.8rem; font-weight: 600; color: var(--primary);
+}
+.lib-pill-fulltext {
+ font-size: 0.88rem; line-height: 1.5; color: var(--text);
+ margin: 9px 0 10px;
+}
+@media (min-width: 700px) {
+ .lib-pill-ref { font-size: 1rem; }
+ .lib-pill-preview { font-size: 0.88rem; }
+ .lib-pill-fulltext { font-size: 0.96rem; }
+}
+
+/* ===== Verses Tab Group Dropdown & Prev/Next Bar ===== */
+.verses-nav-bar {
+ display: flex; align-items: center; justify-content: space-between; gap: 6px;
+ flex-wrap: wrap; margin-bottom: 8px;
+ padding: 6px 10px; border-radius: 12px;
+ background: var(--surface); border: 1px solid var(--border);
+ box-shadow: var(--shadow);
+}
+.verses-group-select {
+ flex: 1; min-width: 120px; max-width: 220px;
+ padding: 5px 10px; border-radius: 999px;
+ border: 1.5px solid var(--border); background: var(--surface-strong);
+ color: var(--text); font-weight: 800; font-size: 0.82rem; cursor: pointer;
+}
+.verses-nav-btns {
+ display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+}
+.verses-pos-pill {
+ font-size: 0.74rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+ background: rgba(99,102,241,0.12); color: var(--primary); border: 1px solid var(--border);
+}
+@media (min-width: 700px) {
+ .verses-group-select { font-size: 0.9rem; padding: 6px 12px; max-width: 260px; }
+}
 </style>
 </head>
 <body>
@@ -819,8 +924,11 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </header>
 
  <div class="update-banner" id="update-banner" role="alert">
- <button class="update-banner-btn" id="btn-apply-update" type="button">✨ Update available — Tap to update</button>
- <button class="update-banner-close" id="btn-dismiss-update" type="button" title="Dismiss">✕</button>
+ <span class="update-banner-msg" id="update-banner-msg">✨ Update available</span>
+ <div class="update-banner-actions">
+ <button class="update-banner-btn" id="btn-apply-update" type="button">Update</button>
+ <button class="update-banner-close" id="btn-dismiss-update" type="button">Dismiss</button>
+ </div>
  </div>
 
  <main class="main-area">
@@ -829,6 +937,15 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <div class="bm-subtabs">
  <button id="verses-sub-wheel" class="active" type="button">🎡 Letter Wheel</button>
  <button id="verses-sub-map" type="button">🗺️ Word Search Map</button>
+ </div>
+
+ <div class="verses-nav-bar" id="verses-nav-bar">
+ <select class="verses-group-select" id="verses-group-select" aria-label="Verse Group"></select>
+ <div class="verses-nav-btns">
+ <button class="btn btn-sm" id="btn-verse-prev" type="button">◀ Prev</button>
+ <span class="verses-pos-pill" id="verses-pos-pill">1 / 1</span>
+ <button class="btn btn-sm" id="btn-verse-next" type="button">Next ▶</button>
+ </div>
  </div>
 
  <div id="verses-panel-wheel">
@@ -1075,6 +1192,8 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <input type="text" id="fetch-cat" list="cat-datalist" value="Peace">
  </div>
  </div>
+ <label class="field-lbl">Summary / Hint (optional — shown on Library pill)</label>
+ <input type="text" id="fetch-summary" placeholder="e.g., God's peace guards your heart &amp; mind">
  <div class="row" style="margin-top:10px;">
  <button class="btn btn-primary" id="btn-do-fetch" style="flex:1;">🔍 Fetch Verse</button>
  <button class="btn" id="btn-random-fetch">🎲 Random</button>
@@ -1102,6 +1221,8 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <input type="text" id="paste-trans" value="NKJV" placeholder="NKJV, ESV, NLT, NASB...">
  <label class="field-lbl">Category (automatically creates a Flashcard Deck)</label>
  <input type="text" id="paste-cat" list="cat-datalist" value="Strength" placeholder="Peace, Strength, Survival Verses...">
+ <label class="field-lbl">Summary / Hint (optional — shown on Library pill)</label>
+ <input type="text" id="paste-summary" placeholder="e.g., Strength through Christ in every situation">
  <label class="field-lbl">Paste Verse Text</label>
  <textarea id="paste-text" placeholder="Paste any verse from your Bible app or website here..."></textarea>
  <div class="row" style="margin-top:10px;">
@@ -1118,7 +1239,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <section id="tab-library" class="tab-panel">
  <div class="card">
  <h3>📚 My Verse Library <span class="pill" id="lib-count">0</span></h3>
- <input type="text" id="lib-search" placeholder="Search verses, references, or translations...">
+ <input type="text" id="lib-search" placeholder="Search verses, references, hints, or translations...">
  <div class="chip-row" id="lib-cat-chips" style="margin-top:8px;"></div>
  </div>
  <div id="lib-list"></div>
@@ -1174,6 +1295,15 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
+ <div class="card" id="updates-card">
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v12</span></h3>
+ <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
+ <div class="row" style="align-items:center;">
+ <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
+ <span class="small-note" id="update-check-status"></span>
+ </div>
+ </div>
+
  <div class="card">
  <h3>🎨 Themes & Atmosphere</h3>
  <div class="chip-row" id="settings-themes"></div>
@@ -1272,20 +1402,10 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <input type="text" id="set-apibible-key" placeholder="Optional personal API.Bible key">
  </div>
 
- <div class="card">
- <h3>📱 Offline & App Status</h3>
- <p class="small-note" id="pwa-status">Checking offline storage...</p>
- <button class="btn btn-primary btn-sm" id="btn-install-settings" style="display:none; margin-top:6px;">⬇ Install Bible Word to Home Screen</button>
- </div>
-
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v11</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v11</span> • <strong>Build:</strong> Dec 13, 2026</p>
- <p class="small-note" style="margin:0 0 10px;">Includes the Verses tab with both Letter Wheel and Word Search Map modes, unified Minor Prophets section, multi-division Books Scramble, Easy/Medium/Hard map difficulties, OT/NT study viewer, automatic GitHub update detection, in-library verse editing, scrollable flashcards, and offline PWA support.</p>
- <div class="row" style="align-items:center;">
- <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
- <span class="small-note" id="update-check-status"></span>
- </div>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v12</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v12</span> • <strong>Build:</strong> Dec 19, 2026</p>
+ <p class="small-note" style="margin:0;">Includes Verses group dropdown with Prev/Next navigation, compact expandable Library verse pills with optional summaries/hints, direct Study Verse flashcard navigation, top-of-Settings update checker with Update/Dismiss banner, Verses Word Search Map, multi-division Books Map &amp; Scramble, in-library verse editing, and offline PWA support.</p>
  </div>
  </section>
  </main>
@@ -1392,6 +1512,8 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <input type="text" id="edit-trans" placeholder="NKJV, ESV, NLT, NASB...">
  <label class="field-lbl">Category (updates its Flashcard Deck)</label>
  <input type="text" id="edit-cat" list="cat-datalist" placeholder="Peace, Strength, Survival Verses...">
+ <label class="field-lbl">Summary / Hint (optional — shown on Library pill)</label>
+ <input type="text" id="edit-summary" placeholder="Brief summary or memory hint for this verse...">
  <label class="field-lbl">Verse Text</label>
  <textarea id="edit-text" style="min-height:110px;" placeholder="Edit verse text..."></textarea>
  <div class="row" style="margin-top:12px;">
@@ -1406,7 +1528,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
 <script>
 (() => {
- const APP_VERSION_NUM = 11;
+ const APP_VERSION_NUM = 12;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -1454,7 +1576,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
  hintRef: true, hintVerse: false, chunkLongVerses: true, fcRevealMode: 'all',
  decoys: 3, wheelScale: 100, spinSec: 11.5, playMode: 'word',
- versesSubtab: 'wheel', verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
+ versesSubtab: 'wheel', versesGroup: 'All', verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
  esvKey: '', apiBibleKey: ''
  }
  };
@@ -1781,6 +1903,51 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  return state.verses.find(v => v.id === state.currentVerseId) || state.verses[0];
  }
 
+ function getVersesInSelectedGroup() {
+ const grp = state.settings.versesGroup || 'All';
+ if (grp === 'All') return state.verses;
+ const filtered = state.verses.filter(v => v.category === grp);
+ return filtered.length ? filtered : state.verses;
+ }
+
+ function refreshVersesNavBar() {
+ const sel = $('verses-group-select');
+ if (!sel) return;
+ let grp = state.settings.versesGroup || 'All';
+ const validCats = ['All', ...state.categories];
+ if (!validCats.includes(grp)) {
+ grp = 'All';
+ state.settings.versesGroup = 'All';
+ }
+ sel.innerHTML = '';
+ validCats.forEach(cat => {
+ const cnt = cat === 'All' ? state.verses.length : state.verses.filter(v => v.category === cat).length;
+ if (cat !== 'All' && cnt === 0) return;
+ const opt = document.createElement('option');
+ opt.value = cat;
+ opt.textContent = `${cat} (${cnt})`;
+ if (cat === grp) opt.selected = true;
+ sel.appendChild(opt);
+ });
+ const groupVerses = getVersesInSelectedGroup();
+ const active = getActiveVerse();
+ const idx = groupVerses.findIndex(v => v.id === (active ? active.id : ''));
+ const shownPos = idx >= 0 ? idx + 1 : 1;
+ $('verses-pos-pill').textContent = `${shownPos} / ${groupVerses.length}`;
+ $('btn-verse-prev').disabled = groupVerses.length <= 1;
+ $('btn-verse-next').disabled = groupVerses.length <= 1;
+ }
+
+ function stepVerseInGroup(delta) {
+ const groupVerses = getVersesInSelectedGroup();
+ if (!groupVerses.length) return;
+ const active = getActiveVerse();
+ let idx = groupVerses.findIndex(v => v.id === (active ? active.id : ''));
+ if (idx < 0) idx = 0;
+ const nextIdx = (idx + delta + groupVerses.length) % groupVerses.length;
+ startPuzzle(groupVerses[nextIdx].id);
+ }
+
  function startPuzzle(verseId) {
  if (verseId) state.currentVerseId = verseId;
  const v = getActiveVerse();
@@ -1844,6 +2011,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  if (state.settings.versesSubtab === 'map') {
  generateVerseMap(0);
  }
+ refreshVersesNavBar();
  saveState();
  }
 
@@ -2462,10 +2630,11 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  };
  $('btn-random-fetch').onclick = () => fetchVerseFromApi('RANDOM');
 
- function addVerseToLibrary(ref, text, trans, category, playNow) {
+ function addVerseToLibrary(ref, text, trans, category, playNow, summary = '') {
  const cat = (category || 'General').trim() || 'General';
  if (!state.categories.includes(cat)) state.categories.push(cat);
- const v = { id: 'v-' + Date.now(), ref: ref.trim(), text: text.replace(/\s+/g, ' ').trim(), trans: (trans || 'CUSTOM').trim().toUpperCase(), category: cat, mastered: false };
+ const cleanSum = (summary || '').replace(/\s+/g, ' ').trim();
+ const v = { id: 'v-' + Date.now(), ref: ref.trim(), text: text.replace(/\s+/g, ' ').trim(), trans: (trans || 'CUSTOM').trim().toUpperCase(), category: cat, summary: cleanSum, mastered: false };
  state.verses.unshift(v);
  state.stats.customAdded++;
  saveState();
@@ -2478,23 +2647,25 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
  $('btn-fetch-save').onclick = () => {
  if (!fetchedDraft) return;
- addVerseToLibrary(fetchedDraft.ref, fetchedDraft.text, fetchedDraft.trans, $('fetch-cat').value, false);
+ addVerseToLibrary(fetchedDraft.ref, fetchedDraft.text, fetchedDraft.trans, $('fetch-cat').value, false, $('fetch-summary').value);
+ $('fetch-summary').value = '';
  };
  $('btn-fetch-save-play').onclick = () => {
  if (!fetchedDraft) return;
- addVerseToLibrary(fetchedDraft.ref, fetchedDraft.text, fetchedDraft.trans, $('fetch-cat').value, true);
+ addVerseToLibrary(fetchedDraft.ref, fetchedDraft.text, fetchedDraft.trans, $('fetch-cat').value, true, $('fetch-summary').value);
+ $('fetch-summary').value = '';
  };
  $('btn-paste-save').onclick = () => {
  const r = $('paste-ref').value.trim(), t = $('paste-text').value.trim();
  if (!r || !t) return showToast('Please enter both Reference and Verse Text.');
- addVerseToLibrary(r, t, $('paste-trans').value, $('paste-cat').value, false);
- $('paste-ref').value = ''; $('paste-text').value = '';
+ addVerseToLibrary(r, t, $('paste-trans').value, $('paste-cat').value, false, $('paste-summary').value);
+ $('paste-ref').value = ''; $('paste-text').value = ''; $('paste-summary').value = '';
  };
  $('btn-paste-save-play').onclick = () => {
  const r = $('paste-ref').value.trim(), t = $('paste-text').value.trim();
  if (!r || !t) return showToast('Please enter both Reference and Verse Text.');
- addVerseToLibrary(r, t, $('paste-trans').value, $('paste-cat').value, true);
- $('paste-ref').value = ''; $('paste-text').value = '';
+ addVerseToLibrary(r, t, $('paste-trans').value, $('paste-cat').value, true, $('paste-summary').value);
+ $('paste-ref').value = ''; $('paste-text').value = ''; $('paste-summary').value = '';
  };
 
  function refreshCategoriesDatalist() {
@@ -2505,15 +2676,45 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
  // ===== LIBRARY =====
  let libFilterCat = 'All';
+ let libExpandedId = null;
+
+ function escHtml(str) {
+ return String(str || '')
+ .replace(/&/g, '&amp;')
+ .replace(/</g, '&lt;')
+ .replace(/>/g, '&gt;')
+ .replace(/"/g, '&quot;');
+ }
+
+ function studySpecificVerse(verse) {
+ if (!verse) return;
+ fcDeck = verse.category || 'All';
+ const deck = getDeckVerses();
+ const idx = deck.findIndex(x => x.id === verse.id);
+ if (idx >= 0) {
+ fcIdx = idx;
+ } else {
+ fcDeck = 'All';
+ const allIdx = state.verses.findIndex(x => x.id === verse.id);
+ fcIdx = allIdx >= 0 ? allIdx : 0;
+ }
+ fcPeek = false;
+ resetFcReveal();
+ $('fc-card').classList.remove('flipped');
+ switchTab('cards');
+ renderFlashcards();
+ }
+
  function renderLibrary() {
  $('lib-count').textContent = state.verses.length;
  const chips = $('lib-cat-chips');
  chips.innerHTML = '';
  ['All', ...state.categories].forEach(cat => {
  const b = document.createElement('button');
+ b.type = 'button';
  b.className = 'chip' + (libFilterCat === cat ? ' active' : '');
  b.textContent = cat;
- b.onclick = () => { libFilterCat = cat; renderLibrary(); };
+ b.onclick = () => { libFilterCat = cat; libExpandedId = null; renderLibrary(); };
  chips.appendChild(b);
  });
  const q = $('lib-search').value.trim().toLowerCase();
@@ -2521,35 +2722,64 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  list.innerHTML = '';
  const filtered = state.verses.filter(v =>
  (libFilterCat === 'All' || v.category === libFilterCat) &&
- (!q || v.ref.toLowerCase().includes(q) || v.text.toLowerCase().includes(q) || (v.trans || '').toLowerCase().includes(q))
+ (!q || v.ref.toLowerCase().includes(q) || v.text.toLowerCase().includes(q) || (v.trans || '').toLowerCase().includes(q) || (v.summary || '').toLowerCase().includes(q))
  );
- if (!filtered.length) { list.innerHTML = '<div class="card small-note">No verses match this filter yet.</div>'; return; }
+ if (!filtered.length) {
+ list.innerHTML = '<div class="card small-note">No verses match this filter yet.</div>';
+ return;
+ }
+ const wrap = document.createElement('div');
+ wrap.className = 'lib-pill-list';
+
  filtered.forEach(v => {
- const div = document.createElement('div');
- div.className = 'card';
- div.innerHTML = `
- <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
- <strong>${v.ref} <span style="font-size:0.75rem;color:var(--primary);">(${v.trans})</span></strong>
- <span class="pill" style="font-size:0.7rem;">${v.category}</span>
+ const isOpen = libExpandedId === v.id;
+ const hasHint = !!(v.summary && v.summary.trim());
+ const previewText = hasHint
+ ? `💡 ${v.summary.trim()}`
+ : v.text;
+
+ const item = document.createElement('div');
+ item.className = 'lib-pill-item' + (isOpen ? ' open' : '');
+ item.innerHTML = `
+ <button type="button" class="lib-pill-head" aria-expanded="${isOpen ? 'true' : 'false'}">
+ <div class="lib-pill-main">
+ <div class="lib-pill-top">
+ <span class="lib-pill-ref">${escHtml(v.ref)}</span>
+ <span class="lib-pill-trans">(${escHtml(v.trans || 'CUSTOM')})</span>
+ ${libFilterCat === 'All' ? `<span class="lib-pill-cat">${escHtml(v.category)}</span>` : ''}
  </div>
- <div style="font-size:0.86rem;line-height:1.45;color:var(--muted);margin-bottom:8px;">${v.text}</div>
+ <div class="lib-pill-preview${hasHint ? ' is-hint' : ''}">${escHtml(previewText)}</div>
+ </div>
+ <span class="lib-pill-chev">▸</span>
+ </button>
+ <div class="lib-pill-body">
+ ${hasHint ? `<div class="lib-pill-hint-box">💡 ${escHtml(v.summary.trim())}</div>` : ''}
+ <div class="lib-pill-fulltext">${escHtml(v.text)}</div>
  <div class="row">
- <button class="btn btn-primary btn-sm" data-play="${v.id}">▶ Play</button>
- <button class="btn btn-sm" data-deck="${v.category}">🃏 Study Deck</button>
- <button class="btn btn-sm" data-edit="${v.id}">✏️ Edit</button>
- <button class="btn btn-sm" data-del="${v.id}" style="margin-left:auto;">🗑</button>
+ <button type="button" class="btn btn-primary btn-sm" data-play="${v.id}">▶ Play</button>
+ <button type="button" class="btn btn-sm" data-study="${v.id}">🃏 Study Verse</button>
+ <button type="button" class="btn btn-sm" data-edit="${v.id}">✏️ Edit</button>
+ <button type="button" class="btn btn-sm" data-del="${v.id}" style="margin-left:auto;">🗑</button>
+ </div>
  </div>`;
- div.querySelector('[data-play]').onclick = () => { switchTab('play'); startPuzzle(v.id); };
- div.querySelector('[data-deck]').onclick = () => { fcDeck = v.category; fcIdx = 0; switchTab('cards'); renderFlashcards(); };
- div.querySelector('[data-edit]').onclick = () => openEditModal(v.id);
- div.querySelector('[data-del]').onclick = () => {
+
+ item.querySelector('.lib-pill-head').onclick = () => {
+ libExpandedId = (libExpandedId === v.id) ? null : v.id;
+ renderLibrary();
+ };
+ item.querySelector('[data-play]').onclick = () => { state.settings.versesGroup = v.category || 'All'; switchTab('play'); startPuzzle(v.id); };
+ item.querySelector('[data-study]').onclick = () => studySpecificVerse(v);
+ item.querySelector('[data-edit]').onclick = () => openEditModal(v.id);
+ item.querySelector('[data-del]').onclick = () => {
  if (state.verses.length <= 1) return showToast('Keep at least 1 verse in your library.');
  state.verses = state.verses.filter(x => x.id !== v.id);
+ if (libExpandedId === v.id) libExpandedId = null;
  if (state.currentVerseId === v.id) startPuzzle(state.verses[0].id);
- saveState(); renderLibrary(); renderFlashcards();
+ saveState(); renderLibrary(); renderFlashcards(); showToast('Verse removed.');
  };
- list.appendChild(div);
+ wrap.appendChild(item);
  });
+ list.appendChild(wrap);
  }
  $('lib-search').oninput = renderLibrary;
 
@@ -2581,6 +2811,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('edit-ref').value = v.ref || '';
  $('edit-trans').value = v.trans || '';
  $('edit-cat').value = v.category || 'General';
+ $('edit-summary').value = v.summary || '';
  $('edit-text').value = v.text || '';
  $('edit-ac-hint').textContent = '';
  $('edit-ac').classList.remove('open');
@@ -2601,11 +2832,13 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  if (!ref || !text) return showToast('Please enter both Reference and Verse Text.');
  const trans = ($('edit-trans').value || 'CUSTOM').trim().toUpperCase() || 'CUSTOM';
  const cat = ($('edit-cat').value || 'General').trim() || 'General';
+ const summary = ($('edit-summary').value || '').replace(/\s+/g, ' ').trim();
  if (!state.categories.includes(cat)) state.categories.push(cat);
  v.ref = ref;
  v.text = text;
  v.trans = trans;
  v.category = cat;
+ v.summary = summary;
  saveState();
  refreshCategoriesDatalist();
  renderLibrary();
@@ -2674,7 +2907,8 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('fc-progress').textContent = `Card ${fcIdx + 1} / ${deck.length} • ${v.mastered ? '⭐ Mastered' : 'Learning'}`;
  const peekStr = v.text.split(/\s+/).map(w => w[0] + '…').join(' ');
  const formatted = formatFlashcardVerse(v.text);
- const refHtml = `<div class="fc-ref">${v.ref}</div><div class="pill">${v.trans} • ${v.category}</div>${fcPeek ? `<div style="margin-top:10px;font-size:0.84rem;opacity:0.8;">${peekStr}</div>` : '<div class="small-note" style="margin-top:12px;">Tap card to flip</div>'}`;
+ const sumHtml = (v.summary && v.summary.trim()) ? `<div style="margin-top:8px;font-size:0.84rem;color:var(--primary);font-weight:600;">💡 ${escHtml(v.summary.trim())}</div>` : '';
+ const refHtml = `<div class="fc-ref">${escHtml(v.ref)}</div><div class="pill">${escHtml(v.trans)} • ${escHtml(v.category)}</div>${sumHtml}${fcPeek ? `<div style="margin-top:10px;font-size:0.84rem;opacity:0.8;">${escHtml(peekStr)}</div>` : '<div class="small-note" style="margin-top:12px;">Tap card to flip</div>'}`;
  const hintStatus = formatted.partial ? `<div class="fc-hint-status">Showing ${formatted.shown} of ${formatted.total} words • Use +1 / +10 / Show All above</div>` : '';
  const txtHtml = `<div class="fc-text">${formatted.html}</div>${hintStatus}<div style="margin-top:10px;font-size:0.8rem;opacity:0.85;">— ${v.ref} (${v.trans})</div>`;
  $('fc-front').innerHTML = `<div class="fc-inner">${fcRefFirst ? refHtml : txtHtml}</div>`;
@@ -4228,10 +4462,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  }
  };
  function goNextVerseFromMap() {
- const cur = getActiveVerse();
- const idx = state.verses.findIndex(v => v.id === (cur ? cur.id : ''));
- const next = state.verses[(idx + 1) % state.verses.length];
- startPuzzle(next.id);
+ stepVerseInGroup(1);
  }
  $('vm-btn-next-verse').onclick = goNextVerseFromMap;
  $('vm-btn-advance').onclick = () => {
@@ -4451,7 +4682,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
  $(`tab-${tab}`).classList.add('active');
- if (tab === 'play') switchVersesSubtab(state.settings.versesSubtab || 'wheel');
+ if (tab === 'play') { refreshVersesNavBar(); switchVersesSubtab(state.settings.versesSubtab || 'wheel'); }
  if (tab === 'books') switchBooksSubtab(state.settings.booksSubtab || 'map');
  if (tab === 'library') renderLibrary();
  if (tab === 'cards') renderFlashcards();
@@ -4474,7 +4705,6 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  e.preventDefault();
  deferredInstallPrompt = e;
  $('btn-install-top').classList.add('show');
- $('btn-install-settings').style.display = 'inline-flex';
  });
  async function triggerInstall() {
  if (!deferredInstallPrompt) return;
@@ -4482,33 +4712,27 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  const { outcome } = await deferredInstallPrompt.userChoice;
  if (outcome === 'accepted') {
  $('btn-install-top').classList.remove('show');
- $('btn-install-settings').style.display = 'none';
  showToast('Bible Word installed!');
  }
  deferredInstallPrompt = null;
  }
  $('btn-install-top').onclick = triggerInstall;
- $('btn-install-settings').onclick = triggerInstall;
 
  let swRegistration = null;
  let pendingUpdateVer = null;
  let lastUpdateCheckTs = 0;
 
  async function initPWA() {
- const notes = [];
  if ('serviceWorker' in navigator) {
  try {
  swRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
- notes.push('Offline mode: Active');
- } catch (e) { notes.push('Offline mode: Waiting for HTTPS host'); }
+ } catch (e) {}
  }
  if (navigator.storage && navigator.storage.persist) {
  try {
- const persisted = await navigator.storage.persist();
- notes.push(persisted ? 'Device storage: Protected' : 'Device storage: Standard');
+ await navigator.storage.persist();
  } catch (e) {}
  }
- $('pwa-status').textContent = notes.join(' • ') || 'Ready';
  }
 
  function parseRemoteVersion(htmlText) {
@@ -4523,10 +4747,11 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
  function showUpdateBanner(newVer) {
  pendingUpdateVer = newVer;
- $('btn-apply-update').textContent = `✨ Update available (v${newVer}) — Tap to update`;
+ $('update-banner-msg').textContent = `✨ Update available: Bible Word v${newVer}`;
+ $('btn-apply-update').textContent = 'Update';
  $('btn-apply-update').disabled = false;
  $('update-banner').classList.add('show');
- $('update-check-status').textContent = `New update ready: Bible Word v${newVer}! Tap the banner above to update.`;
+ $('update-check-status').textContent = `New update ready: Bible Word v${newVer}! Choose Update or Dismiss in the banner above.`;
  }
 
  async function checkForGitHubUpdate(manual = false) {
@@ -4569,7 +4794,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  async function applyAppUpdate() {
  const btn = $('btn-apply-update');
  btn.disabled = true;
- btn.textContent = '⏳ Installing new update...';
+ btn.textContent = '⏳ Updating...';
  try {
  localStorage.setItem(UPDATE_FLAG_KEY, String(pendingUpdateVer || (APP_VERSION_NUM + 1)));
  } catch (e) {}
@@ -4602,7 +4827,21 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  renderLibrary();
  renderFlashcards();
  renderBadges();
+ $('verses-group-select').onchange = (e) => {
+ state.settings.versesGroup = e.target.value;
+ const groupVerses = getVersesInSelectedGroup();
+ const active = getActiveVerse();
+ if (groupVerses.length && (!active || !groupVerses.some(v => v.id === active.id))) {
+ startPuzzle(groupVerses[0].id);
+ } else {
+ refreshVersesNavBar();
+ saveState();
+ }
+ };
+ $('btn-verse-prev').onclick = () => stepVerseInGroup(-1);
+ $('btn-verse-next').onclick = () => stepVerseInGroup(1);
  startPuzzle(state.currentVerseId);
+ refreshVersesNavBar();
  switchVersesSubtab(state.settings.versesSubtab || 'wheel');
  initPWA();
  try {
@@ -4612,7 +4851,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  setTimeout(() => showToast(`✨ New update applied! Running Bible Word ${APP_VERSION}`), 500);
  }
  } catch (e) {}
- setTimeout(() => checkForGitHubUpdate(false), 1500);
+ setTimeout(() => checkForGitHubUpdate(false), 600);
 })();
 </script>
 </body>
