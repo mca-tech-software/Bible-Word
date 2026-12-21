@@ -1,6 +1,6 @@
-# Bible Word (v12)
+# Bible Word (v14)
 
-**Bible Word** is an offline-capable Progressive Web App (PWA) for Android and iPad designed to help you memorize Scripture and master all 66 books of the Bible through interactive word puzzles, word-search maps, book scrambles, and flashcards.
+**Bible Word** is an offline-capable Progressive Web App (PWA) for Android and iPad designed to help you memorize Scripture and master all 66 books of the Bible through interactive word puzzles, word-search maps, rotating Sweep & Memory Spin drills, book scrambles, and voice-checked flashcards.
 
 ---
 
@@ -8,60 +8,61 @@
 
 | File | Purpose |
 | :--- | :--- |
-| `index.html` | Complete single-file web application (HTML, CSS, and JavaScript) for **Bible Word v12** |
+| `index.html` | Complete single-file web application (HTML, CSS, and JavaScript) for **Bible Word v14** |
 | `manifest.json` | Web App Manifest for installing Bible Word to Android and iPad Home Screens |
-| `sw.js` | Network-first service worker (`bible-word-v12-cache`) with offline caching and `?vcheck=` live update bypass |
+| `sw.js` | Network-first service worker (`bible-word-v14-cache`) with offline caching and `?vcheck=` live update bypass |
 | `icon-192.png` | Standard 192×192 app icon |
 | `icon-512.png` | High-resolution 512×512 app icon |
 | `icon-maskable-512.png` | Android adaptive maskable 512×512 app icon (safe-zone padded) |
 | `apple-touch-icon.png` | iPad / iOS 180×180 Home Screen icon |
-| `README.md` | Documentation, feature overview, and deployment guide for v12 |
+| `README.md` | Documentation, feature overview, and deployment guide for v14 |
 
 ---
 
 ## Features Overview
 
+### Streamlined Navigation
+* **4-Tab Bottom Bar:** **🎯 Verses**, **🗺️ Books**, **📚 Library**, and **🃏 Cards**.
+* **Top-Right `⚙️` Settings:** Tap the gear icon in the top-right header to open **Settings** (including **App Updates**, collapsible **🏆 Achievements & Badges**, **🎨 Themes & Atmosphere**, **🎵 Audio & Soundscapes**, Gameplay/Sweep options, and **💾 Backup & Restore**). Tap `⚙️` again—or any bottom tab—to return right to your study tab.
+
 ### Verses Tab
-* **Group Dropdown & Prev/Next Bar:** Choose **All** or any verse category (e.g., *Peace*, *Strength*, *Survival Verses*) from a compact dropdown at the top of the tab, and step forward or backward through that group with **◀ Prev** and **Next ▶**.
-* **Letter Wheel Mode:** Solve verses in **Word Focus** or **Phrase** mode with adjustable wheel sizing, decoy letter controls, 10-word verse chunking for longer passages, hints, peek, and **Memory Spin**.
-* **Word Search Map Mode:** Practice the active verse as an interactive word-search grid with **Easy / Medium / Hard** difficulties, **In Order / Free Find** modes, **Hide Words** memory masking, hints, and drag or tap-start/tap-end selection.
+* **Group Dropdown & Prev/Next Bar:** Choose **All** or any verse category from a compact dropdown at the top of the tab and step forward or backward through that group with **◀ Prev** and **Next ▶**.
+* **Letter Wheel & Word Search Map:** Practice in **Word Focus** or **Phrase** mode, or switch to the interactive **Word Search Map** with **Easy / Medium / Hard**, **In Order / Free Find**, and **Hide Words** masking.
+* **🌀 Memory Spin & ◔ Sweep:** Use the glowing spotlight or the solid rotating disk with a pie-slice cutout (**Narrow / Medium / Wide** in Settings) that reveals each **whole word** intact as it sweeps past.
 
 ### Books Tab (All 66 Books)
-* **Word Search Map:** Switch between **Old Testament (39)** and **New Testament (27)**, tap one or more division pills (including the unified **Minor Prophets 28–39**) to combine them into a single map, choose **Easy / Medium / Hard**, and open **View All OT / NT** anytime without affecting your active game.
-* **Books Scramble:** Scramble the **Old Testament (39)**, **New Testament (27)**, **All 66 Books**, or any combination of canonical divisions. Reassemble them in **One-by-One** mode or **Build & Check** mode with swap support, undo, hints, and mistake tracking.
+* **Word Search Map & Books Scramble:** Study Old Testament (39), New Testament (27), All 66 Books, or any combination of canonical divisions (including the unified **Minor Prophets 28–39**) in **One-by-One** or **Build & Check** scramble modes.
 
-### Add & Library Tabs
-* **Fetch Live & Paste Custom:** Look up verses via open translations with 66-book autocomplete or paste from any translation (`NKJV`, `ESV`, `NLT`, `NASB`, `NIV`, `CSB`, `AMP`, or custom).
-* **Optional Summary / Hint:** Attach a brief summary or memory hint to any verse when adding or editing.
-* **Compact Expandable Verse Pills:** Filter by category or search by reference, text, translation, or hint. Verses display as compact pills showing the reference and a one-line preview; tap any pill to expand the full verse with **▶ Play**, **🃏 Study Verse**, **✏️ Edit**, and **🗑 Delete**.
+### Library Tab (With Built-In `➕ Add Verse`)
+* **Collapsible `➕ Add Verse` Panel:** Tap **➕ Add Verse** right at the top of **Library** to **Fetch Live** (with 66-book autocomplete) or **Paste Custom** from any translation, complete with category tags and optional **Summary / Hint**.
+* **Compact Expandable Verse Pills:** Filter by category or search by reference, text, translation, or hint. Tap any pill to expand with **▶ Play**, **🃏 Study Verse**, **✏️ Edit**, and **🗑 Delete**.
 
-### Cards, Badges & Settings
-* **Cards Tab:** Scrollable category flashcard decks with hidden-word summary pills, configurable reveal modes, and subtle summary/hint display. Tapping **🃏 Study Verse** from the Library jumps straight to that exact verse's card.
-* **Badges & Atmosphere:** Track points, stars, 66-book mastery, and unlockable badges alongside seasonal themes, weather animations, and soothing nature or instrumental soundscapes.
-* **App Updates & Backup/Restore:** Automatic GitHub version check on launch and via the **App Updates** tile at the top of **Settings**, displaying an **Update / Dismiss** banner whenever a newer version is live. Export/import `.json` backups anytime to sync verses and settings between Android and iPad.
+### Cards Tab (Hidden-Reference Flip + Voice Reference & Verse Check)
+* **Hidden Reference on Verse Side:** Flipping a card—or switching **🔁 Ref ↔ Verse**—shows only the verse text so the Bible reference stays hidden until you flip back.
+* **Adaptive `🎤 Voice` & `✅ Compare` Tile:**
+  * **Reference side showing:** Dictate the **verse text** from memory and check it word-by-word.
+  * **Verse side showing:** Automatically switches to **🎤 Voice Reference** so you can dictate the **Bible reference** from memory. Spoken forms like *"First / Second / Third"*, *"chapter / verse / through"*, spoken numbers, and *"Psalm / Psalms"* are normalized automatically.
+  * Includes cursor-aware insertion, auto-pause on manual edits, and Android duplicate-phrase filtering.
 
 ---
 
-## What's New in v12
-* Added a **Verses** tab group dropdown menu with **◀ Prev / Next ▶** buttons and position indicator.
-* Reorganized the **Library** tab into compact, touch-to-open verse pills with optional **Summary / Hint** previews.
-* Renamed **Study Deck** to **Study Verse** to jump directly to that verse's flashcard.
-* Moved **App Updates** into its own card at the top of **Settings** with explicit **Update** and **Dismiss** buttons in the top banner.
-* Removed the redundant **Offline & App Status** diagnostic card from Settings while keeping offline caching, persistent storage, and the top-bar **Install** pill active.
+## What's New in v14
+* Streamlined the bottom navigation bar to **4 tabs** (**Verses**, **Books**, **Library**, **Cards**).
+* Moved **⚙️ Settings** to the top-right header and removed the top-bar speaker (`🔊`) and palette (`🎨`) buttons (Audio and Themes remain in Settings).
+* Moved **➕ Add Verse** into a collapsible panel at the top of the **📚 Library** tab.
+* Moved **🏆 Achievements & Badges** into a collapsible card inside **⚙️ Settings** with a live earned count (`earned / total`).
+* Removed the Bible reference from the verse-text side of flashcards so it stays hidden when flipped.
+* Upgraded **Cards → 🎤 Voice & ✅ Compare** to automatically switch into **Voice Reference** mode when viewing the verse side, with natural spoken-reference matching.
 
 ---
 
 ## Deploying to GitHub Pages
 
-1. Unzip `Bible-Word-v12.zip`.
+1. Unzip `Bible-Word-v14.zip`.
 2. Open your **Bible Word** GitHub repository on the `main` branch.
 3. Click **Add file → Upload files**, select all 8 extracted files (`index.html`, `manifest.json`, `sw.js`, `README.md`, and all 4 `.png` icons), and click **Commit changes**.
 4. Wait 1–2 minutes for the **Actions** tab to finish deploying GitHub Pages.
-5. Open Bible Word on your Android phone or iPad and tap **Update** in the top banner (or run **Settings → App Updates → Check for Updates**).
-
-### Installing as a Home Screen App
-* **Android (Chrome):** Open your `github.io` link and tap the **⬇ Install** button in the top bar (or **⋮ → Install app**).
-* **iPad (Safari):** Open your `github.io` link, tap the **Share** button, and choose **Add to Home Screen**.
+5. Open Bible Word on your Android phone or iPad and tap **Update** in the top banner (or run **⚙️ Settings → App Updates → Check for Updates**).
 
 ### Data & Syncing
-All verses, categories, progress, and settings are saved automatically to each device's local browser storage (`bible_word_v1`). App updates do not erase your data. To copy your library between your Android phone and iPad, use **Settings → Backup & Restore → Export .json File** on one device and **Import File** on the other.
+All verses, categories, progress, and settings are saved automatically to each device's local browser storage (`bible_word_v1`). App updates do not erase your data. To copy your library between your Android phone and iPad, use **⚙️ Settings → Backup & Restore → Export .json File** on one device and **Import File** on the other.

@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="12">
+<meta name="app-version" content="14">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -904,6 +904,136 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 @media (min-width: 700px) {
  .verses-group-select { font-size: 0.9rem; padding: 6px 12px; max-width: 260px; }
 }
+
+/* ===== Sweep Mode (Solid Rotating Disk with Pie Cutout) ===== */
+.sweep-stage {
+ position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1;
+ margin: 10px auto; border-radius: 50%; overflow: hidden;
+ background: radial-gradient(circle at center, #1e293b 0%, #0f172a 72%, #020617 100%);
+ border: 2px solid rgba(253, 224, 71, 0.35);
+ box-shadow: 0 12px 30px rgba(2, 6, 23, 0.55), inset 0 0 28px rgba(99, 102, 241, 0.22);
+ display: flex; align-items: center; justify-content: center;
+ padding: 26px 22px;
+}
+.sweep-disk {
+ position: absolute; inset: -4px; border-radius: 50%; z-index: 2;
+ pointer-events: none; will-change: transform;
+}
+.sweep-hub {
+ position: absolute; width: 14px; height: 14px; border-radius: 50%;
+ background: #fde047; border: 2px solid #0f172a;
+ box-shadow: 0 0 12px rgba(253, 224, 71, 0.8);
+ z-index: 4; pointer-events: none; opacity: 0.85;
+}
+.sweep-words {
+ position: relative; z-index: 3; width: 100%; max-height: 100%;
+ display: flex; flex-wrap: wrap; gap: 5px 7px;
+ justify-content: center; align-content: center; text-align: center;
+ pointer-events: none;
+}
+.sweep-word {
+ display: inline-block; font-weight: 800; font-size: 0.94rem; line-height: 1.3;
+ padding: 2px 5px; border-radius: 6px;
+ color: #fde047; background: rgba(253, 224, 71, 0.14);
+ opacity: 0; transform: scale(0.95);
+ transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.sweep-word.lit {
+ opacity: 1; transform: scale(1.03);
+ text-shadow: 0 0 10px rgba(253, 224, 71, 0.45);
+}
+@media (min-width: 700px) {
+ .sweep-stage { max-width: 400px; padding: 34px 28px; }
+ .sweep-word { font-size: 1.06rem; }
+}
+
+/* ===== Cards Voice Dictation & Compare Tile ===== */
+.fc-voice-card {
+ display: none; margin-top: 10px;
+}
+.fc-voice-card.open { display: block; }
+.fc-voice-status {
+ font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+ background: rgba(99, 102, 241, 0.12); color: var(--primary); border: 1px solid var(--border);
+}
+.fc-voice-status.live {
+ background: rgba(239, 68, 68, 0.16); color: #ef4444; border-color: #ef4444;
+ animation: voicePulse 1.2s ease-in-out infinite;
+}
+@keyframes voicePulse {
+ 0%, 100% { opacity: 1; }
+ 50% { opacity: 0.55; }
+}
+.fc-voice-textarea {
+ width: 100%; min-height: 92px; margin-top: 6px; padding: 10px 12px;
+ border-radius: 12px; border: 1.5px solid var(--border);
+ background: var(--surface-strong); color: var(--text);
+ font-family: inherit; font-size: 0.94rem; line-height: 1.48; resize: vertical;
+}
+.fc-voice-textarea:focus {
+ outline: none; border-color: var(--primary);
+ box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+}
+.fc-voice-result {
+ display: none; margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+ background: var(--surface-strong); border: 1.5px solid var(--border);
+}
+.fc-voice-result.show { display: block; }
+.fc-voice-score-row {
+ display: flex; align-items: center; justify-content: space-between; gap: 6px;
+ flex-wrap: wrap; margin-bottom: 8px;
+}
+.fc-voice-legend {
+ display: flex; flex-wrap: wrap; gap: 8px; font-size: 0.74rem; color: var(--muted);
+ margin-bottom: 8px;
+}
+.fc-diff-wrap {
+ display: flex; flex-wrap: wrap; gap: 5px; line-height: 1.5;
+}
+.fc-diff-tok {
+ display: inline-block; padding: 3px 7px; border-radius: 7px;
+ font-size: 0.86rem; font-weight: 700;
+}
+.fc-diff-ok {
+ background: rgba(16, 185, 129, 0.16); color: #059669; border: 1px solid rgba(16, 185, 129, 0.45);
+}
+.fc-diff-miss {
+ background: rgba(245, 158, 11, 0.18); color: #b45309; border: 1px dashed #f59e0b;
+}
+.fc-diff-extra {
+ background: rgba(239, 68, 68, 0.15); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.42);
+ text-decoration: line-through;
+}
+body[data-theme="midnight"] .fc-diff-ok,
+body[data-theme="aurora"] .fc-diff-ok { color: #34d399; }
+body[data-theme="midnight"] .fc-diff-miss,
+body[data-theme="aurora"] .fc-diff-miss { color: #fbbf24; }
+body[data-theme="midnight"] .fc-diff-extra,
+body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
+
+/* ===== v14 Collapsible Library Add & Settings Badges ===== */
+.lib-header-row {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ flex-wrap: wrap; margin-bottom: 8px;
+}
+.lib-header-row h3 { margin: 0; }
+.lib-add-panel {
+ display: none; margin-bottom: 10px;
+}
+.lib-add-panel.open { display: block; }
+.settings-collapse-btn {
+ width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ background: none; border: none; padding: 0; color: var(--text);
+ font-family: inherit; font-size: 1rem; font-weight: 800; cursor: pointer; text-align: left;
+}
+.settings-collapse-body {
+ display: none; margin-top: 10px;
+}
+.settings-collapse-body.open { display: block; }
+.settings-chev {
+ font-size: 0.85rem; color: var(--muted); transition: transform 0.2s ease;
+}
+.settings-collapse-btn.open .settings-chev { transform: rotate(180deg); }
 </style>
 </head>
 <body>
@@ -918,8 +1048,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="install-pill" id="btn-install-top" title="Install App">⬇ Install</button>
  <span class="pill" id="stat-pts">⭐ 0</span>
  <span class="pill" id="stat-stars">✨ 0</span>
- <button class="icon-btn" id="btn-audio-pop" title="Soundscapes">🔊</button>
- <button class="icon-btn" id="btn-theme-pop" title="Themes">🎨</button>
+ <button class="icon-btn" id="btn-settings-top" title="Settings" aria-label="Settings">⚙️</button>
  </div>
  </header>
 
@@ -983,6 +1112,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="btn btn-sm" id="btn-hint">💡 Hint</button>
  <button class="btn btn-sm" id="btn-peek">👁 Peek</button>
  <button class="btn btn-sm btn-accent" id="btn-spin">🌀 Memory Spin</button>
+ <button class="btn btn-sm btn-accent" id="btn-sweep">◔ Sweep</button>
  </div>
  </div>
  </div>
@@ -1023,6 +1153,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="btn btn-sm" id="vm-btn-hint" type="button">💡 Hint</button>
  <button class="btn btn-sm" id="vm-btn-new" type="button">🔀 New Map</button>
  <button class="btn btn-sm btn-accent" id="vm-btn-spin" type="button">🌀 Memory Spin</button>
+ <button class="btn btn-sm btn-accent" id="vm-btn-sweep" type="button">◔ Sweep</button>
  </div>
  </div>
 
@@ -1160,7 +1291,19 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </section>
 
  <!-- ADD / FETCH TAB -->
- <section id="tab-add" class="tab-panel">
+ 
+
+ <!-- LIBRARY TAB -->
+ <section id="tab-library" class="tab-panel">
+ <div class="card">
+ <div class="lib-header-row">
+ <h3>📚 My Verse Library <span class="pill" id="lib-count">0</span></h3>
+ <button class="btn btn-primary btn-sm" id="btn-lib-add-toggle" type="button">➕ Add Verse</button>
+ </div>
+ <input type="text" id="lib-search" placeholder="Search verses, references, hints, or translations...">
+ <div class="chip-row" id="lib-cat-chips" style="margin-top:8px;"></div>
+ </div>
+ <div class="lib-add-panel" id="lib-add-panel">
  <div class="card">
  <div class="subtabs">
  <button class="btn active" id="subtab-fetch">🌐 Fetch Live</button>
@@ -1233,14 +1376,6 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
  <datalist id="cat-datalist"></datalist>
  </div>
- </section>
-
- <!-- LIBRARY TAB -->
- <section id="tab-library" class="tab-panel">
- <div class="card">
- <h3>📚 My Verse Library <span class="pill" id="lib-count">0</span></h3>
- <input type="text" id="lib-search" placeholder="Search verses, references, hints, or translations...">
- <div class="chip-row" id="lib-cat-chips" style="margin-top:8px;"></div>
  </div>
  <div id="lib-list"></div>
  </section>
@@ -1253,6 +1388,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <div class="row" style="justify-content:space-between; margin-top:6px;">
  <span class="small-note" id="fc-progress">0 / 0</span>
  <div class="row">
+ <button class="btn btn-sm" id="fc-voice-toggle" type="button">🎤 Voice</button>
  <button class="btn btn-sm" id="fc-flip-side">🔁 Ref ↔ Verse</button>
  <button class="btn btn-sm" id="fc-peek-first">🔤 Peek 1st</button>
  </div>
@@ -1283,24 +1419,54 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="btn btn-sm btn-primary" id="fc-next">Next ▶</button>
  </div>
  </div>
- </section>
 
- <!-- BADGES TAB -->
- <section id="tab-badges" class="tab-panel">
- <div class="card">
- <h3>🏆 Achievements & Badges</h3>
- <div class="badge-grid" id="badge-grid"></div>
+ <div class="card fc-voice-card" id="fc-voice-panel">
+ <h3>
+ <span id="fc-voice-title">🎤 Voice Recitation</span>
+ <span class="fc-voice-status" id="fc-voice-status">Ready</span>
+ </h3>
+ <p class="small-note" id="fc-voice-tip" style="margin:0;">Tap anywhere in the box to place your cursor, then press <strong>Start Dictating</strong> to insert words right at that spot. Manual edits pause dictation automatically.</p>
+ <textarea class="fc-voice-textarea" id="fc-voice-input" placeholder="Press Start Dictating and recite the verse from memory, or tap anywhere to edit..."></textarea>
+ <div class="row" style="margin-top:8px;">
+ <button class="btn btn-primary btn-sm" id="fc-voice-rec" type="button">🎤 Start Dictating</button>
+ <button class="btn btn-accent btn-sm" id="fc-voice-compare" type="button">✅ Compare</button>
+ <button class="btn btn-sm" id="fc-voice-clear" type="button" style="margin-left:auto;">🗑 Clear</button>
+ </div>
+ <div class="fc-voice-result" id="fc-voice-result">
+ <div class="fc-voice-score-row">
+ <strong id="fc-voice-score-title">Comparison</strong>
+ <span class="pill" id="fc-voice-score-pill">0% Match</span>
+ </div>
+ <div class="fc-voice-legend">
+ <span>🟢 Matched</span>
+ <span>🟠 Missed word</span>
+ <span>🔴 Extra / wrong word</span>
+ </div>
+ <div class="fc-diff-wrap" id="fc-voice-diff"></div>
+ </div>
  </div>
  </section>
+
+ 
 
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v12</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v14</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
  <span class="small-note" id="update-check-status"></span>
+ </div>
+ </div>
+
+ <div class="card" id="settings-badges-card">
+ <button class="settings-collapse-btn" id="btn-badges-collapse" type="button" aria-expanded="false">
+ <span>🏆 Achievements &amp; Badges <span class="pill" id="badges-earned-pill">0 / 0</span></span>
+ <span class="settings-chev" aria-hidden="true">▾</span>
+ </button>
+ <div class="settings-collapse-body" id="settings-badges-body">
+ <div class="badge-grid" id="badge-grid"></div>
  </div>
  </div>
 
@@ -1341,7 +1507,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 
  <div class="card">
- <h3>🧩 Gameplay, Clues & Memory Spin</h3>
+ <h3>🧩 Gameplay, Clues, Memory Spin & Sweep</h3>
  <div class="switch-row">
  <span>Show 1st Letter/Number in Reference Row</span>
  <input type="checkbox" id="set-hint-ref" checked>
@@ -1375,6 +1541,19 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <button class="chip" data-spin="8.5">Brisk (8.5s)</button>
  </div>
  <input type="range" id="set-spin-sec" min="3.5" max="20" step="0.5" value="11.5" style="width:100%;">
+ <label class="field-lbl">Sweep Speed: <span id="sweep-speed-val">11.5s</span></label>
+ <div class="chip-row">
+ <button class="chip" data-sweep="13.5" type="button">Gentle (13.5s)</button>
+ <button class="chip" data-sweep="11.5" type="button">Normal (11.5s)</button>
+ <button class="chip" data-sweep="8.5" type="button">Brisk (8.5s)</button>
+ </div>
+ <input type="range" id="set-sweep-sec" min="3.5" max="20" step="0.5" value="11.5" style="width:100%;">
+ <label class="field-lbl">Sweep Pie Cutout Size: <span id="sweep-pie-val">Medium</span></label>
+ <div class="chip-row">
+ <button class="chip" data-sweep-pie="narrow" type="button">Narrow</button>
+ <button class="chip active" data-sweep-pie="medium" type="button">Medium</button>
+ <button class="chip" data-sweep-pie="wide" type="button">Wide</button>
+ </div>
  </div>
 
  <div class="card">
@@ -1403,9 +1582,9 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v12</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v12</span> • <strong>Build:</strong> Dec 19, 2026</p>
- <p class="small-note" style="margin:0;">Includes Verses group dropdown with Prev/Next navigation, compact expandable Library verse pills with optional summaries/hints, direct Study Verse flashcard navigation, top-of-Settings update checker with Update/Dismiss banner, Verses Word Search Map, multi-division Books Map &amp; Scramble, in-library verse editing, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v14</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v14</span> • <strong>Build:</strong> Dec 21, 2026</p>
+ <p class="small-note" style="margin:0;">Streamlined 4-tab layout with top-right Settings, in-Library Add Verse panel, collapsible Settings Badges, hidden-reference flashcards with spoken Voice Reference &amp; Verse Text Compare, rotating-disk Sweep mode, Verses group dropdown, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </section>
  </main>
@@ -1413,32 +1592,12 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <nav class="bottom-nav">
  <button class="nav-btn active" data-tab="play"><span class="ico">🎯</span>Verses</button>
  <button class="nav-btn" data-tab="books"><span class="ico">🗺️</span>Books</button>
- <button class="nav-btn" data-tab="add"><span class="ico">➕</span>Add</button>
  <button class="nav-btn" data-tab="library"><span class="ico">📚</span>Library</button>
  <button class="nav-btn" data-tab="cards"><span class="ico">🃏</span>Cards</button>
- <button class="nav-btn" data-tab="badges"><span class="ico">🏆</span>Badges</button>
- <button class="nav-btn" data-tab="settings"><span class="ico">⚙️</span>Settings</button>
  </nav>
 </div>
 
-<!-- Popovers -->
-<div class="popover" id="pop-themes">
- <div style="font-weight:800; margin-bottom:6px;">🎨 Choose Theme</div>
- <div class="chip-row" id="pop-theme-chips"></div>
-</div>
 
-<div class="popover" id="pop-audio">
- <div style="font-weight:800; margin-bottom:6px;">🔊 Quick Audio</div>
- <div class="switch-row"><span>Background Audio</span><input type="checkbox" id="pop-bgm-toggle"></div>
- <select id="pop-bgm-track" style="margin:6px 0;">
- <option value="rain">🌧 Droplet Rain</option>
- <option value="brook">🏞 Bubbling Brook</option>
- <option value="piano">🎹 Soft Classical Piano</option>
- <option value="harp">🎼 Gentle Harp</option>
- <option value="custom">🎧 My Own Audio</option>
- </select>
- <input type="range" id="pop-bgm-vol" min="0" max="100" value="35" style="width:100%;">
-</div>
 
 <!-- Memory Spin Overlay -->
 <div class="overlay" id="spin-overlay">
@@ -1458,6 +1617,32 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  <input type="range" id="spin-ov-slider" min="3.5" max="20" step="0.5" value="11.5" style="width:100%;">
  <div class="row" style="margin-top:10px; justify-content:center;">
  <button class="btn btn-primary" id="btn-spin-pause">⏸ Pause</button>
+ </div>
+ </div>
+</div>
+
+<!-- Sweep Overlay (Rotating Solid Disk with Pie Cutout) -->
+<div class="overlay" id="sweep-overlay">
+ <div class="modal">
+ <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+ <h3 style="margin:0;">◔ Sweep <span class="pill" id="sweep-pie-badge">Pie: Medium</span></h3>
+ <button class="btn btn-sm" id="btn-sweep-close" type="button">✕ Close</button>
+ </div>
+ <p class="small-note" style="margin:6px 0;">A rotating solid disk reveals each complete word inside the pie cutout. Change pie size anytime in Settings.</p>
+ <div class="sweep-stage" id="sweep-stage">
+ <div class="sweep-disk" id="sweep-disk"></div>
+ <div class="sweep-words" id="sweep-words"></div>
+ <div class="sweep-hub"></div>
+ </div>
+ <div class="chip-row" style="justify-content:center;">
+ <button class="chip" data-sweep-ov="13.5" type="button">Gentle 13.5s</button>
+ <button class="chip" data-sweep-ov="11.5" type="button">Normal 11.5s</button>
+ <button class="chip" data-sweep-ov="8.5" type="button">Brisk 8.5s</button>
+ </div>
+ <label class="field-lbl">Sweep Speed: <span id="sweep-ov-val">11.5s</span></label>
+ <input type="range" id="sweep-ov-slider" min="3.5" max="20" step="0.5" value="11.5" style="width:100%;">
+ <div class="row" style="margin-top:10px; justify-content:center;">
+ <button class="btn btn-primary" id="btn-sweep-pause" type="button">⏸ Pause</button>
  </div>
  </div>
 </div>
@@ -1528,7 +1713,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 
 <script>
 (() => {
- const APP_VERSION_NUM = 12;
+ const APP_VERSION_NUM = 14;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -1575,7 +1760,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  settings: {
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
  hintRef: true, hintVerse: false, chunkLongVerses: true, fcRevealMode: 'all',
- decoys: 3, wheelScale: 100, spinSec: 11.5, playMode: 'word',
+ decoys: 3, wheelScale: 100, spinSec: 11.5, sweepSec: 11.5, sweepPieSize: 'medium', playMode: 'word',
  versesSubtab: 'wheel', versesGroup: 'All', verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
  esvKey: '', apiBibleKey: ''
  }
@@ -2531,6 +2716,128 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  saveState();
  });
 
+ // ===== SWEEP MODE (SOLID ROTATING DISK WITH PIE CUTOUT + WHOLE-WORD REVEAL) =====
+ let sweepRAF = null, sweepPaused = false, sweepAngle = 0, sweepLastTs = 0;
+
+ function getSweepPieDeg() {
+ const sz = state.settings.sweepPieSize || 'medium';
+ if (sz === 'narrow') return 52;
+ if (sz === 'wide') return 126;
+ return 84;
+ }
+
+ function getSweepPieLabel() {
+ const sz = state.settings.sweepPieSize || 'medium';
+ return sz === 'narrow' ? 'Narrow' : (sz === 'wide' ? 'Wide' : 'Medium');
+ }
+
+ function applySweepDiskGradient() {
+ const deg = getSweepPieDeg();
+ const half = deg / 2;
+ const disk = $('sweep-disk');
+ if (!disk) return;
+ disk.style.background = `conic-gradient(from -${half}deg, rgba(253,224,71,0.16) 0deg ${deg}deg, rgba(253,224,71,0.55) ${deg}deg ${deg + 1.5}deg, #0b1120 ${deg + 1.5}deg ${360 - 1.5}deg, rgba(253,224,71,0.55) ${360 - 1.5}deg 360deg)`;
+ $('sweep-pie-badge').textContent = `Pie: ${getSweepPieLabel()}`;
+ }
+
+ function openSweepMode() {
+ const v = getActiveVerse();
+ if (!v) return;
+ state.stats.spinsUsed++;
+ saveState();
+ const container = $('sweep-words');
+ container.innerHTML = '';
+
+ const fullTokens = `${v.ref} — ${v.text}`.trim().split(/\s+/);
+ fullTokens.forEach(tok => {
+ const sp = document.createElement('span');
+ sp.className = 'sweep-word';
+ sp.textContent = tok;
+ container.appendChild(sp);
+ });
+
+ const charCount = v.text.length;
+ const baseFont = charCount > 220 ? '0.72rem' : (charCount > 150 ? '0.82rem' : (charCount > 95 ? '0.88rem' : '0.96rem'));
+ container.querySelectorAll('.sweep-word').forEach(el => { el.style.fontSize = baseFont; });
+
+ sweepPaused = false;
+ sweepAngle = 0;
+ sweepLastTs = performance.now();
+ $('btn-sweep-pause').textContent = '⏸ Pause';
+ const curSec = parseFloat(state.settings.sweepSec) || 11.5;
+ $('sweep-ov-slider').value = curSec;
+ $('sweep-ov-val').textContent = `${curSec}s`;
+ applySweepDiskGradient();
+ $('sweep-overlay').classList.add('open');
+
+ if (sweepRAF) cancelAnimationFrame(sweepRAF);
+ const loop = (ts) => {
+ if (!$('sweep-overlay').classList.contains('open')) return;
+ const dt = (ts - sweepLastTs) / 1000;
+ sweepLastTs = ts;
+ const sec = parseFloat(state.settings.sweepSec) || 11.5;
+ if (!sweepPaused) {
+ sweepAngle = (sweepAngle + (dt / sec) * Math.PI * 2) % (Math.PI * 2);
+ }
+ $('sweep-disk').style.transform = `rotate(${sweepAngle}rad)`;
+
+ const halfWedgeRad = ((getSweepPieDeg() / 2) * Math.PI) / 180;
+ const stageRect = $('sweep-stage').getBoundingClientRect();
+ const cx = stageRect.left + stageRect.width / 2;
+ const cy = stageRect.top + stageRect.height / 2;
+ const words = container.querySelectorAll('.sweep-word');
+ words.forEach(sp => {
+ const r = sp.getBoundingClientRect();
+ const wx = r.left + r.width / 2;
+ const wy = r.top + r.height / 2;
+ let a = Math.atan2(wy - cy, wx - cx) + Math.PI / 2;
+ if (a < 0) a += Math.PI * 2;
+ let diff = Math.abs(a - sweepAngle);
+ if (diff > Math.PI) diff = Math.PI * 2 - diff;
+ sp.classList.toggle('lit', diff <= halfWedgeRad);
+ });
+ sweepRAF = requestAnimationFrame(loop);
+ };
+ sweepRAF = requestAnimationFrame(loop);
+ }
+
+ function updateSweepSpeed(val) {
+ const sec = parseFloat(val) || 11.5;
+ state.settings.sweepSec = sec;
+ $('sweep-ov-slider').value = sec;
+ $('sweep-ov-val').textContent = `${sec}s`;
+ $('set-sweep-sec').value = sec;
+ $('sweep-speed-val').textContent = `${sec}s`;
+ saveState();
+ }
+
+ function updateSweepPieSize(size) {
+ const clean = (size === 'narrow' || size === 'wide') ? size : 'medium';
+ state.settings.sweepPieSize = clean;
+ $('sweep-pie-val').textContent = getSweepPieLabel();
+ document.querySelectorAll('[data-sweep-pie]').forEach(b => {
+ b.classList.toggle('active', b.dataset.sweepPie === clean);
+ });
+ applySweepDiskGradient();
+ saveState();
+ }
+
+ $('btn-sweep').onclick = openSweepMode;
+ $('vm-btn-sweep').onclick = openSweepMode;
+ $('btn-sweep-close').onclick = () => {
+ $('sweep-overlay').classList.remove('open');
+ if (sweepRAF) cancelAnimationFrame(sweepRAF);
+ };
+ $('btn-sweep-pause').onclick = () => {
+ sweepPaused = !sweepPaused;
+ $('btn-sweep-pause').textContent = sweepPaused ? '▶ Resume' : '⏸ Pause';
+ };
+ $('sweep-ov-slider').oninput = (e) => updateSweepSpeed(e.target.value);
+ document.querySelectorAll('[data-sweep-ov]').forEach(b => b.onclick = () => updateSweepSpeed(b.dataset.sweepOv));
+ $('set-sweep-sec').oninput = (e) => updateSweepSpeed(e.target.value);
+ document.querySelectorAll('[data-sweep]').forEach(b => b.onclick = () => updateSweepSpeed(b.dataset.sweep));
+ document.querySelectorAll('[data-sweep-pie]').forEach(b => b.onclick = () => updateSweepPieSize(b.dataset.sweepPie));
+
  // ===== 66-BOOK AUTOCOMPLETE =====
  function setupAutocomplete(inputId, listId, hintId) {
  const inp = $(inputId), list = $(listId), hint = $(hintId);
@@ -2700,6 +3007,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  }
  fcPeek = false;
  resetFcReveal();
+ resetVoicePanelForCard();
  $('fc-card').classList.remove('flipped');
  switchTab('cards');
  renderFlashcards();
@@ -2893,7 +3201,7 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  const b = document.createElement('button');
  b.className = 'chip' + (fcDeck === cat ? ' active' : '');
  b.textContent = `${cat} (${cnt})`;
- b.onclick = () => { fcDeck = cat; fcIdx = 0; fcPeek = false; resetFcReveal(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
+ b.onclick = () => { fcDeck = cat; fcIdx = 0; fcPeek = false; resetFcReveal(); resetVoicePanelForCard(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
  chips.appendChild(b);
  });
  const mode = state.settings.fcRevealMode || 'all';
@@ -2910,11 +3218,12 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  const sumHtml = (v.summary && v.summary.trim()) ? `<div style="margin-top:8px;font-size:0.84rem;color:var(--primary);font-weight:600;">💡 ${escHtml(v.summary.trim())}</div>` : '';
  const refHtml = `<div class="fc-ref">${escHtml(v.ref)}</div><div class="pill">${escHtml(v.trans)} • ${escHtml(v.category)}</div>${sumHtml}${fcPeek ? `<div style="margin-top:10px;font-size:0.84rem;opacity:0.8;">${escHtml(peekStr)}</div>` : '<div class="small-note" style="margin-top:12px;">Tap card to flip</div>'}`;
  const hintStatus = formatted.partial ? `<div class="fc-hint-status">Showing ${formatted.shown} of ${formatted.total} words • Use +1 / +10 / Show All above</div>` : '';
- const txtHtml = `<div class="fc-text">${formatted.html}</div>${hintStatus}<div style="margin-top:10px;font-size:0.8rem;opacity:0.85;">— ${v.ref} (${v.trans})</div>`;
+ const txtHtml = `<div class="fc-text">${formatted.html}</div>${hintStatus}<div class="small-note" style="margin-top:10px;">Tap card to reveal reference</div>`;
  $('fc-front').innerHTML = `<div class="fc-inner">${fcRefFirst ? refHtml : txtHtml}</div>`;
  $('fc-back').innerHTML = `<div class="fc-inner">${fcRefFirst ? txtHtml : refHtml}</div>`;
  $('fc-front').scrollTop = 0;
  $('fc-back').scrollTop = 0;
+ if (typeof syncVoiceModeUI === 'function') syncVoiceModeUI();
  }
  function ensureVerseSideVisible() {
  if (fcRefFirst && !$('fc-card').classList.contains('flipped')) {
@@ -2964,12 +3273,14 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('fc-card').classList.toggle('flipped');
  $('fc-front').scrollTop = 0;
  $('fc-back').scrollTop = 0;
+ resetVoicePanelForCard();
+ syncVoiceModeUI();
  };
- $('fc-prev').onclick = () => { const d = getDeckVerses(); if (!d.length) return; fcIdx = (fcIdx - 1 + d.length) % d.length; fcPeek = false; resetFcReveal(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
- $('fc-next').onclick = () => { const d = getDeckVerses(); if (!d.length) return; fcIdx = (fcIdx + 1) % d.length; fcPeek = false; resetFcReveal(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
- $('fc-flip-side').onclick = () => { fcRefFirst = !fcRefFirst; $('fc-card').classList.remove('flipped'); renderFlashcards(); };
+ $('fc-prev').onclick = () => { const d = getDeckVerses(); if (!d.length) return; fcIdx = (fcIdx - 1 + d.length) % d.length; fcPeek = false; resetFcReveal(); resetVoicePanelForCard(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
+ $('fc-next').onclick = () => { const d = getDeckVerses(); if (!d.length) return; fcIdx = (fcIdx + 1) % d.length; fcPeek = false; resetFcReveal(); resetVoicePanelForCard(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
+ $('fc-flip-side').onclick = () => { fcRefFirst = !fcRefFirst; $('fc-card').classList.remove('flipped'); resetVoicePanelForCard(); renderFlashcards(); };
  $('fc-peek-first').onclick = () => { fcPeek = !fcPeek; renderFlashcards(); };
- $('fc-shuffle').onclick = () => { const d = getDeckVerses(); if (d.length > 1) { fcIdx = Math.floor(Math.random() * d.length); resetFcReveal(); $('fc-card').classList.remove('flipped'); renderFlashcards(); } };
+ $('fc-shuffle').onclick = () => { const d = getDeckVerses(); if (d.length > 1) { fcIdx = Math.floor(Math.random() * d.length); resetFcReveal(); resetVoicePanelForCard(); $('fc-card').classList.remove('flipped'); renderFlashcards(); } };
  $('fc-master').onclick = () => {
  const d = getDeckVerses(); if (!d.length) return;
  d[fcIdx].mastered = !d[fcIdx].mastered;
@@ -2977,6 +3288,449 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  saveState(); renderFlashcards();
  showToast(d[fcIdx].mastered ? '⭐ Marked Mastered!' : 'Moved back to Learning');
  };
+
+ // ===== CARDS VOICE DICTATION (CURSOR-AWARE) & VERSE TEXT COMPARE =====
+ const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+ let voiceRec = null;
+ let voiceListening = false;
+ let voiceCursor = { start: 0, end: 0, userPlaced: false };
+ let voicePrefix = '';
+ let voiceSuffix = '';
+ let voiceSessionFinal = '';
+
+ function updateVoiceCursorFromInput() {
+ const ta = $('fc-voice-input');
+ if (!ta) return;
+ voiceCursor = {
+ start: typeof ta.selectionStart === 'number' ? ta.selectionStart : ta.value.length,
+ end: typeof ta.selectionEnd === 'number' ? ta.selectionEnd : ta.value.length,
+ userPlaced: true
+ };
+ }
+
+ function smartJoinDictation(prefix, inserted, suffix) {
+ let left = prefix;
+ let mid = inserted.trim();
+ let right = suffix;
+
+ if (mid) {
+ if (left.length > 0 && !/\s$/.test(left)) left += ' ';
+ if (right.length > 0 && !/^\s/.test(right)) right = ' ' + right;
+ }
+ const combined = left + mid + right;
+ const caretPos = left.length + mid.length;
+ return { text: combined, caretPos };
+ }
+
+ function normalizeCompareWord(w) {
+ return String(w || '')
+ .toLowerCase()
+ .replace(/[\u2018\u2019\u0060]/g, "\x27")
+ .replace(/[^a-z0-9\x27]/g, '')
+ .replace(/^\x27+|\x27+$/g, '');
+ }
+
+ function appendDeduplicatedChunk(existing, incoming) {
+ const inc = (incoming || '').replace(/\s+/g, ' ').trim();
+ if (!inc) return existing;
+ const ex = (existing || '').replace(/\s+/g, ' ').trim();
+ if (!ex) return inc;
+
+ const exWords = ex.split(' ');
+ const incWords = inc.split(' ');
+
+ if (incWords.length <= exWords.length) {
+ const tail = exWords.slice(exWords.length - incWords.length).map(normalizeCompareWord).join(' ');
+ const incNorm = incWords.map(normalizeCompareWord).join(' ');
+ if (tail === incNorm) return ex;
+ }
+ if (incWords.length > exWords.length) {
+ const head = incWords.slice(0, exWords.length).map(normalizeCompareWord).join(' ');
+ const exNorm = exWords.map(normalizeCompareWord).join(' ');
+ if (head === exNorm) return inc;
+ }
+ const maxOverlap = Math.min(6, exWords.length, incWords.length);
+ for (let k = maxOverlap; k >= 1; k--) {
+ const exTail = exWords.slice(exWords.length - k).map(normalizeCompareWord).join(' ');
+ const incHead = incWords.slice(0, k).map(normalizeCompareWord).join(' ');
+ if (exTail && exTail === incHead) {
+ const rest = incWords.slice(k).join(' ');
+ return rest ? `${ex} ${rest}` : ex;
+ }
+ }
+ return `${ex} ${inc}`;
+ }
+
+ function setVoiceStatusUI(listening, label) {
+ voiceListening = listening;
+ const st = $('fc-voice-status');
+ const btn = $('fc-voice-rec');
+ if (st) {
+ st.textContent = label || (listening ? '🔴 Listening...' : 'Ready');
+ st.classList.toggle('live', listening);
+ }
+ if (btn) {
+ btn.textContent = listening ? '⏹ Stop Dictating' : '🎤 Start Dictating';
+ btn.classList.toggle('btn-primary', !listening);
+ btn.classList.toggle('btn-accent', listening);
+ }
+ }
+
+ function stopVoiceRecognition(statusLabel = 'Ready') {
+ const oldRec = voiceRec;
+ voiceRec = null;
+ voiceListening = false;
+ if (oldRec) {
+ try { oldRec.onresult = null; oldRec.onerror = null; oldRec.onend = null; oldRec.stop(); } catch (e) {}
+ }
+ setVoiceStatusUI(false, statusLabel);
+ }
+
+ function startVoiceRecognition() {
+ if (!SpeechRecClass) {
+ showToast('Browser voice dictation is unavailable here — tap the box and use your keyboard mic.');
+ return;
+ }
+ stopVoiceRecognition('Ready');
+
+ const ta = $('fc-voice-input');
+ const curVal = ta.value;
+ const startPos = voiceCursor.userPlaced
+ ? Math.max(0, Math.min(voiceCursor.start, curVal.length))
+ : (typeof ta.selectionStart === 'number' ? ta.selectionStart : curVal.length);
+ const endPos = voiceCursor.userPlaced
+ ? Math.max(startPos, Math.min(voiceCursor.end, curVal.length))
+ : (typeof ta.selectionEnd === 'number' ? ta.selectionEnd : curVal.length);
+
+ voicePrefix = curVal.slice(0, startPos);
+ voiceSuffix = curVal.slice(endPos);
+ voiceSessionFinal = '';
+
+ const rec = new SpeechRecClass();
+ rec.continuous = true;
+ rec.interimResults = true;
+ rec.lang = 'en-US';
+ voiceRec = rec;
+
+ rec.onstart = () => {
+ if (voiceRec !== rec) return;
+ setVoiceStatusUI(true, '🔴 Listening...');
+ };
+
+ rec.onresult = (event) => {
+ if (voiceRec !== rec) return;
+ let interim = '';
+ for (let i = event.resultIndex; i < event.results.length; i++) {
+ const res = event.results[i];
+ const tr = (res[0] && res[0].transcript) ? res[0].transcript : '';
+ if (res.isFinal) {
+ voiceSessionFinal = appendDeduplicatedChunk(voiceSessionFinal, tr);
+ } else {
+ interim += (interim ? ' ' : '') + tr.trim();
+ }
+ }
+ const combinedInsert = interim
+ ? appendDeduplicatedChunk(voiceSessionFinal, interim)
+ : voiceSessionFinal;
+ const joined = smartJoinDictation(voicePrefix, combinedInsert, voiceSuffix);
+ ta.value = joined.text;
+ voiceCursor = { start: joined.caretPos, end: joined.caretPos, userPlaced: true };
+ try { ta.setSelectionRange(joined.caretPos, joined.caretPos); } catch (e) {}
+ };
+
+ rec.onerror = (event) => {
+ if (voiceRec !== rec) return;
+ const msg = event.error === 'not-allowed'
+ ? 'Microphone permission blocked'
+ : (event.error === 'no-speech' ? 'No speech heard' : 'Dictation paused');
+ stopVoiceRecognition(msg);
+ if (event.error === 'not-allowed') showToast('Please allow microphone access to dictate.');
+ };
+
+ rec.onend = () => {
+ if (voiceRec !== rec) return;
+ voiceRec = null;
+ setVoiceStatusUI(false, 'Paused');
+ };
+
+ try {
+ rec.start();
+ } catch (e) {
+ stopVoiceRecognition('Ready');
+ showToast('Could not start microphone. Try again.');
+ }
+ }
+
+ function resetVoicePanelForCard() {
+ stopVoiceRecognition('Ready');
+ const ta = $('fc-voice-input');
+ if (ta) ta.value = '';
+ voiceCursor = { start: 0, end: 0, userPlaced: false };
+ voicePrefix = '';
+ voiceSuffix = '';
+ voiceSessionFinal = '';
+ const resBox = $('fc-voice-result');
+ if (resBox) resBox.classList.remove('show');
+ const diffEl = $('fc-voice-diff');
+ if (diffEl) diffEl.innerHTML = '';
+ }
+
+ function isCardShowingVerseSide() {
+ const card = $('fc-card');
+ const flipped = !!(card && card.classList.contains('flipped'));
+ return fcRefFirst ? flipped : !flipped;
+ }
+
+ function syncVoiceModeUI() {
+ const showingVerse = isCardShowingVerseSide();
+ const titleEl = $('fc-voice-title');
+ const tipEl = $('fc-voice-tip');
+ const ta = $('fc-voice-input');
+ if (titleEl) {
+ titleEl.textContent = showingVerse ? '🎤 Voice Reference' : '🎤 Voice Recitation';
+ }
+ if (tipEl) {
+ tipEl.innerHTML = showingVerse
+ ? 'The verse is showing — press <strong>Start Dictating</strong> and say the <strong>Bible reference</strong> from memory (e.g., <em>Philippians chapter 4 verses 6 through 7</em>).'
+ : 'Tap anywhere in the box to place your cursor, then press <strong>Start Dictating</strong> to insert words right at that spot. Manual edits pause dictation automatically.';
+ }
+ if (ta) {
+ ta.placeholder = showingVerse
+ ? 'Press Start Dictating and say the Bible reference (e.g., John 3:16 or First Corinthians 13:4)...'
+ : 'Press Start Dictating and recite the verse from memory, or tap anywhere to edit...';
+ }
+ }
+
+ function spokenNumbersToDigits(str) {
+ const ones = {
+ zero:0, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9,
+ ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15,
+ sixteen:16, seventeen:17, eighteen:18, nineteen:19
+ };
+ const tens = { twenty:20, thirty:30, forty:40, fifty:50, sixty:60, seventy:70, eighty:80, ninety:90 };
+ const toks = str.split(/\s+/).filter(Boolean);
+ const out = [];
+ let i = 0;
+ while (i < toks.length) {
+ const w = toks[i];
+ if ((w === 'one' || w === '1' || w === 'a') && toks[i + 1] === 'hundred') {
+ let val = 100;
+ i += 2;
+ if (toks[i] === 'and') i++;
+ if (toks[i] && tens[toks[i]] !== undefined) {
+ val += tens[toks[i]];
+ i++;
+ if (toks[i] && ones[toks[i]] !== undefined && ones[toks[i]] < 10) {
+ val += ones[toks[i]];
+ i++;
+ }
+ } else if (toks[i] && ones[toks[i]] !== undefined) {
+ val += ones[toks[i]];
+ i++;
+ } else if (toks[i] && /^\d{1,2}$/.test(toks[i])) {
+ val += parseInt(toks[i], 10);
+ i++;
+ }
+ out.push(String(val));
+ continue;
+ }
+ if (tens[w] !== undefined) {
+ let val = tens[w];
+ i++;
+ if (toks[i] && ones[toks[i]] !== undefined && ones[toks[i]] < 10) {
+ val += ones[toks[i]];
+ i++;
+ }
+ out.push(String(val));
+ continue;
+ }
+ if (ones[w] !== undefined) {
+ out.push(String(ones[w]));
+ i++;
+ continue;
+ }
+ out.push(w);
+ i++;
+ }
+ return out;
+ }
+
+ function tokenizeReferenceForCompare(rawStr) {
+ let s = String(rawStr || '')
+ .toLowerCase()
+ .replace(/[\u2013\u2014\-–—:/,.;()]/g, ' ')
+ .replace(/[\u2018\u2019\u0060\x27]/g, '');
+
+ s = s
+ .replace(/\b(first|1st)\b/g, '1')
+ .replace(/\b(second|2nd)\b/g, '2')
+ .replace(/\b(third|3rd)\b/g, '3')
+ .replace(/\bsong\s+of\s+songs\b/g, 'song of solomon')
+ .replace(/\bsongs\s+of\s+solomon\b/g, 'song of solomon')
+ .replace(/\bpsalms\b/g, 'psalm')
+ .replace(/\brevelations\b/g, 'revelation')
+ .replace(/\bproverb\b/g, 'proverbs')
+ .replace(/\bcorinthian\b/g, 'corinthians')
+ .replace(/\bthessalonian\b/g, 'thessalonians')
+ .replace(/\bphilippian\b/g, 'philippians')
+ .replace(/\bcolossian\b/g, 'colossians')
+ .replace(/\bephesian\b/g, 'ephesians')
+ .replace(/\bgalatian\b/g, 'galatians')
+ .replace(/\broman\b/g, 'romans')
+ .replace(/\bhebrew\b/g, 'hebrews');
+
+ const fillers = new Set(['book', 'of', 'the', 'chapter', 'chapters', 'verse', 'verses', 'v', 'vs', 'to', 'through', 'thru', 'and', 'dash', 'colon', 'hyphen']);
+ s = s.replace(/\bsong\s+of\s+solomon\b/g, 'song_of_solomon');
+
+ const numExpanded = spokenNumbersToDigits(s);
+ const tokens = [];
+ numExpanded.forEach(tok => {
+ const clean = tok.replace(/[^a-z0-9_]/g, '');
+ if (!clean) return;
+ if (clean === 'song_of_solomon') {
+ tokens.push({ raw: 'Song', norm: 'song' });
+ tokens.push({ raw: 'of', norm: 'of' });
+ tokens.push({ raw: 'Solomon', norm: 'solomon' });
+ return;
+ }
+ if (fillers.has(clean)) return;
+ tokens.push({ raw: tok, norm: clean });
+ });
+ return tokens;
+ }
+
+ function buildTargetReferenceTokens(refStr) {
+ const normToks = tokenizeReferenceForCompare(refStr);
+ return normToks.map(t => {
+ const disp = /^\d+$/.test(t.raw) ? t.raw : (t.raw === 'of' ? 'of' : t.raw.charAt(0).toUpperCase() + t.raw.slice(1));
+ return { raw: disp, norm: t.norm };
+ });
+ }
+
+ function runTokenLcsDiff(targetTokens, spokenTokens) {
+ const m = targetTokens.length;
+ const n = spokenTokens.length;
+ const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+ for (let i = m - 1; i >= 0; i--) {
+ for (let j = n - 1; j >= 0; j--) {
+ if (targetTokens[i].norm === spokenTokens[j].norm) {
+ dp[i][j] = 1 + dp[i + 1][j + 1];
+ } else {
+ dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+ }
+ }
+ }
+ const diffItems = [];
+ let i = 0, j = 0, matchedCount = 0;
+ while (i < m && j < n) {
+ if (targetTokens[i].norm === spokenTokens[j].norm) {
+ diffItems.push({ type: 'ok', text: targetTokens[i].raw });
+ matchedCount++;
+ i++; j++;
+ } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+ diffItems.push({ type: 'miss', text: targetTokens[i].raw });
+ i++;
+ } else {
+ diffItems.push({ type: 'extra', text: spokenTokens[j].raw });
+ j++;
+ }
+ }
+ while (i < m) { diffItems.push({ type: 'miss', text: targetTokens[i++].raw }); }
+ while (j < n) { diffItems.push({ type: 'extra', text: spokenTokens[j++].raw }); }
+ const extraCount = diffItems.filter(d => d.type === 'extra').length;
+ const denom = Math.max(1, m + extraCount);
+ const pct = Math.round((matchedCount / denom) * 100);
+ return { diffItems, matchedCount, totalTarget: m, pct };
+ }
+
+ function compareDictatedVerse() {
+ stopVoiceRecognition('Ready');
+ const deck = getDeckVerses();
+ if (!deck.length) return;
+ const v = deck[fcIdx];
+ if (!v) return;
+
+ const spokenRaw = $('fc-voice-input').value.trim();
+ const checkingRef = isCardShowingVerseSide();
+ if (!spokenRaw) {
+ showToast(checkingRef
+ ? 'Dictate or type the Bible reference first, then tap Compare.'
+ : 'Dictate or type the verse first, then tap Compare.');
+ return;
+ }
+
+ let targetTokens, spokenTokens;
+ if (checkingRef) {
+ targetTokens = buildTargetReferenceTokens(v.ref);
+ spokenTokens = tokenizeReferenceForCompare(spokenRaw);
+ } else {
+ targetTokens = v.text.trim().split(/\s+/).map(raw => ({
+ raw,
+ norm: normalizeCompareWord(raw)
+ })).filter(t => t.norm.length > 0);
+ spokenTokens = spokenRaw.split(/\s+/).map(raw => ({
+ raw,
+ norm: normalizeCompareWord(raw)
+ })).filter(t => t.norm.length > 0);
+ }
+
+ const res = runTokenLcsDiff(targetTokens, spokenTokens);
+
+ $('fc-voice-score-title').textContent = checkingRef
+ ? `Reference: ${v.ref} (${res.matchedCount} / ${res.totalTarget} parts)`
+ : `${v.ref} — ${res.matchedCount} / ${res.totalTarget} words`;
+ $('fc-voice-score-pill').textContent = `${res.pct}% Match`;
+
+ const diffEl = $('fc-voice-diff');
+ diffEl.innerHTML = '';
+ res.diffItems.forEach(item => {
+ const sp = document.createElement('span');
+ sp.className = 'fc-diff-tok ' + (item.type === 'ok' ? 'fc-diff-ok' : (item.type === 'miss' ? 'fc-diff-miss' : 'fc-diff-extra'));
+ sp.textContent = item.text;
+ diffEl.appendChild(sp);
+ });
+ $('fc-voice-result').classList.add('show');
+
+ if (res.pct === 100) {
+ playChime('win');
+ showToast(checkingRef ? '🎉 Exact Reference Match!' : '🎉 100% Exact Verse Match!');
+ } else if (res.pct >= 80) {
+ playChime('word');
+ showToast(`Nice! ${res.pct}% match.`);
+ } else {
+ playChime('tap');
+ }
+ }
+
+ $('fc-voice-toggle').onclick = () => {
+ const panel = $('fc-voice-panel');
+ const willOpen = !panel.classList.contains('open');
+ panel.classList.toggle('open', willOpen);
+ $('fc-voice-toggle').classList.toggle('btn-primary', willOpen);
+ if (!willOpen) stopVoiceRecognition('Ready');
+ else panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+ };
+
+ $('fc-voice-rec').onclick = () => {
+ if (voiceListening) stopVoiceRecognition('Paused');
+ else startVoiceRecognition();
+ };
+ $('fc-voice-compare').onclick = compareDictatedVerse;
+ $('fc-voice-clear').onclick = () => {
+ resetVoicePanelForCard();
+ showToast('Dictation cleared.');
+ };
+
+ const fcVoiceTa = $('fc-voice-input');
+ fcVoiceTa.addEventListener('pointerdown', () => {
+ if (voiceListening) stopVoiceRecognition('Paused (editing)');
+ });
+ fcVoiceTa.addEventListener('keydown', () => {
+ if (voiceListening) stopVoiceRecognition('Paused (editing)');
+ });
+ ['mouseup', 'keyup', 'touchend', 'click', 'select', 'input'].forEach(evt => {
+ fcVoiceTa.addEventListener(evt, updateVoiceCursorFromInput);
+ });
 
  // ===== 66 BOOKS WORD SEARCH MAP (OLD & NEW TESTAMENT IN ORDER) =====
  const BOOK_SECTIONS = {
@@ -4492,14 +5246,20 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  ];
  function renderBadges() {
  const grid = $('badge-grid');
+ if (!grid) return;
  grid.innerHTML = '';
+ let earned = 0;
  BADGES.forEach(b => {
  const val = b.cur(), pct = Math.min(100, Math.round((val / b.req) * 100));
+ const unlocked = val >= b.req;
+ if (unlocked) earned++;
  const div = document.createElement('div');
- div.className = 'badge-card' + (val >= b.req ? ' unlocked' : '');
+ div.className = 'badge-card' + (unlocked ? ' unlocked' : '');
  div.innerHTML = `<div style="font-size:1.7rem;">${b.icon}</div><div style="font-weight:800;font-size:0.85rem;">${b.name}</div><div class="small-note">${b.desc} (${Math.min(val,b.req)}/${b.req})</div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>`;
  grid.appendChild(div);
  });
+ const pill = $('badges-earned-pill');
+ if (pill) pill.textContent = `${earned} / ${BADGES.length}`;
  }
 
  // ===== THEMES & SETTINGS =====
@@ -4514,15 +5274,15 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  saveState();
  }
  function renderThemeButtons() {
- [$('settings-themes'), $('pop-theme-chips')].forEach(el => {
+ const el = $('settings-themes');
+ if (!el) return;
  el.innerHTML = '';
  THEMES.forEach(t => {
  const b = document.createElement('button');
  b.className = 'chip' + (state.settings.theme === t.id ? ' active' : '');
  b.textContent = t.name;
- b.onclick = () => { applyTheme(t.id); $('pop-themes').classList.remove('open'); };
+ b.onclick = () => { applyTheme(t.id); };
  el.appendChild(b);
- });
  });
  }
 
@@ -4530,11 +5290,8 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('set-ambient').checked = !!state.settings.ambient;
  $('set-sfx').checked = !!state.settings.sfx;
  $('set-bgm').checked = !!state.settings.bgm;
- $('pop-bgm-toggle').checked = !!state.settings.bgm;
  $('set-bgm-track').value = state.settings.bgmTrack;
- $('pop-bgm-track').value = state.settings.bgmTrack;
  $('set-bgm-vol').value = state.settings.bgmVol;
- $('pop-bgm-vol').value = state.settings.bgmVol;
  $('vol-val').textContent = `${state.settings.bgmVol}%`;
  $('set-hint-ref').checked = !!state.settings.hintRef;
  $('set-hint-verse').checked = !!state.settings.hintVerse;
@@ -4546,15 +5303,23 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  document.querySelectorAll('[data-wscale]').forEach(b => {
  b.classList.toggle('active', parseInt(b.dataset.wscale, 10) === ws);
  });
+ $('updates-version-pill').textContent = APP_VERSION;
  $('about-version-pill').textContent = APP_VERSION;
  $('about-version-text').textContent = `Bible Word ${APP_VERSION}`;
  $('set-spin-sec').value = state.settings.spinSec;
  $('spin-speed-val').textContent = `${state.settings.spinSec}s`;
+ const swSec = parseFloat(state.settings.sweepSec) || 11.5;
+ $('set-sweep-sec').value = swSec;
+ $('sweep-speed-val').textContent = `${swSec}s`;
+ const swPie = state.settings.sweepPieSize || 'medium';
+ $('sweep-pie-val').textContent = getSweepPieLabel();
+ document.querySelectorAll('[data-sweep-pie]').forEach(b => {
+ b.classList.toggle('active', b.dataset.sweepPie === swPie);
+ });
  $('set-esv-key').value = state.settings.esvKey || '';
  $('set-apibible-key').value = state.settings.apiBibleKey || '';
  $('mode-word').classList.toggle('active', state.settings.playMode === 'word');
  $('mode-phrase').classList.toggle('active', state.settings.playMode === 'phrase');
- $('btn-audio-pop').classList.toggle('active', !!state.settings.bgm);
  $('backup-summary').textContent = `Includes ${state.verses.length} verses, ${state.categories.length} categories, ${state.stats.points} pts, badges, and all settings.`;
  }
 
@@ -4568,10 +5333,8 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  $('set-sfx').onchange = (e) => { state.settings.sfx = e.target.checked; saveState(); };
  const handleBgmToggle = (val) => { state.settings.bgm = val; syncSettingsUI(); saveState(); if (val) startBGM(); else stopBGM(); };
  $('set-bgm').onchange = (e) => handleBgmToggle(e.target.checked);
- $('pop-bgm-toggle').onchange = (e) => handleBgmToggle(e.target.checked);
  const handleTrackChange = (val) => { state.settings.bgmTrack = val; syncSettingsUI(); saveState(); if (state.settings.bgm) startBGM(); };
  $('set-bgm-track').onchange = (e) => handleTrackChange(e.target.value);
- $('pop-bgm-track').onchange = (e) => handleTrackChange(e.target.value);
  const handleVolChange = (val) => {
  state.settings.bgmVol = parseInt(val, 10);
  syncSettingsUI(); saveState();
@@ -4579,7 +5342,6 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  if (customAudioEl) customAudioEl.volume = state.settings.bgmVol / 100;
  };
  $('set-bgm-vol').oninput = (e) => handleVolChange(e.target.value);
- $('pop-bgm-vol').oninput = (e) => handleVolChange(e.target.value);
 
  $('btn-load-audio').onclick = () => $('custom-audio-file').click();
  $('custom-audio-file').onchange = (e) => {
@@ -4677,27 +5439,46 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
  applyBackupJSON(txt);
  };
 
- // ===== NAVIGATION & POPOVERS =====
+ // ===== NAVIGATION & COLLAPSIBLE PANELS =====
+ let activeTab = 'play';
+ let lastMainTab = 'play';
+
  function switchTab(tab) {
+ if (tab !== 'settings') lastMainTab = tab;
+ activeTab = tab;
  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+ $('btn-settings-top').classList.toggle('active', tab === 'settings');
  $(`tab-${tab}`).classList.add('active');
  if (tab === 'play') { refreshVersesNavBar(); switchVersesSubtab(state.settings.versesSubtab || 'wheel'); }
  if (tab === 'books') switchBooksSubtab(state.settings.booksSubtab || 'map');
  if (tab === 'library') renderLibrary();
+ if (tab !== 'cards' && typeof stopVoiceRecognition === 'function' && voiceListening) stopVoiceRecognition('Paused');
  if (tab === 'cards') renderFlashcards();
- if (tab === 'badges') renderBadges();
- if (tab === 'settings') syncSettingsUI();
+ if (tab === 'settings') { syncSettingsUI(); renderBadges(); }
  }
  document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
- $('btn-theme-pop').onclick = (e) => { e.stopPropagation(); $('pop-audio').classList.remove('open'); $('pop-themes').classList.toggle('open'); };
- $('btn-audio-pop').onclick = (e) => { e.stopPropagation(); $('pop-themes').classList.remove('open'); $('pop-audio').classList.toggle('open'); };
- document.addEventListener('click', (e) => {
- if (!e.target.closest('.popover') && !e.target.closest('.icon-btn')) {
- $('pop-themes').classList.remove('open'); $('pop-audio').classList.remove('open');
- }
- });
+ $('btn-settings-top').onclick = () => {
+ if (activeTab === 'settings') switchTab(lastMainTab || 'play');
+ else switchTab('settings');
+ };
+
+ $('btn-lib-add-toggle').onclick = () => {
+ const panel = $('lib-add-panel');
+ const isOpen = panel.classList.toggle('open');
+ $('btn-lib-add-toggle').textContent = isOpen ? '✕ Close Add' : '➕ Add Verse';
+ if (isOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+ };
+
+ $('btn-badges-collapse').onclick = () => {
+ const body = $('settings-badges-body');
+ const btn = $('btn-badges-collapse');
+ const isOpen = body.classList.toggle('open');
+ btn.classList.toggle('open', isOpen);
+ btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+ if (isOpen) renderBadges();
+ };
 
  // ===== PWA REGISTRATION, PERSISTENT STORAGE & INSTALL PROMPT =====
  let deferredInstallPrompt = null;
