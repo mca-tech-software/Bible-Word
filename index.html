@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="17">
+<meta name="app-version" content="18">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -134,33 +134,41 @@ html, body {
 .bottom-nav-wrap {
  position: relative; flex-shrink: 0;
  display: flex; flex-direction: column; align-items: stretch;
+ touch-action: none;
 }
 .bottom-nav-handle {
  align-self: center;
- display: inline-flex; align-items: center; justify-content: center; gap: 4px;
- min-width: 68px; height: 20px; padding: 0 12px;
+ display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+ min-width: 92px; height: 22px; padding: 0 14px;
  border: 1px solid var(--border); border-bottom: none;
- border-radius: 10px 10px 0 0;
+ border-radius: 12px 12px 0 0;
  background: var(--surface); color: var(--muted);
- font-size: 0.72rem; font-weight: 800; line-height: 1;
- cursor: pointer; backdrop-filter: blur(12px);
+ font-size: 0.7rem; font-weight: 800; line-height: 1;
+ cursor: grab; backdrop-filter: blur(12px);
  box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+ touch-action: none; user-select: none; -webkit-user-select: none;
 }
-.bottom-nav-handle:active { transform: scale(0.96); }
+.bottom-nav-pill-bar {
+ display: inline-block; width: 32px; height: 4px; border-radius: 999px;
+ background: currentColor; opacity: 0.55;
+}
+.bottom-nav-handle:active { transform: scale(0.97); }
 .bottom-nav {
  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
  padding: 6px 10px 8px; background: var(--surface); border-top: 1px solid var(--border);
  backdrop-filter: blur(12px); flex-shrink: 0;
+ touch-action: none;
 }
 body.bottom-nav-collapsed .bottom-nav {
  display: none;
 }
 body.bottom-nav-collapsed .bottom-nav-handle {
- height: 24px; min-width: 96px; padding: 0 16px;
+ width: min(210px, 64%); height: 28px; padding: 0 16px;
  border-bottom: 1px solid var(--border);
- margin-bottom: 2px;
- border-radius: 12px 12px 6px 6px;
+ margin-bottom: 4px;
+ border-radius: 999px;
  color: var(--primary);
+ box-shadow: 0 2px 10px rgba(0,0,0,0.12);
 }
 .nav-btn {
  display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -1120,6 +1128,32 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  position: fixed; inset: 0; width: 100%; height: 100%;
  pointer-events: none; z-index: 95; display: none;
 }
+
+/* ===== v18 Collapsible Books & Cards Controls ===== */
+body.books-top-collapsed #books-top-drawer,
+body.books-top-collapsed #bm-map-controls-card,
+body.books-top-collapsed #bs-controls-card {
+ display: none !important;
+}
+body.cards-top-collapsed #cards-top-drawer {
+ display: none !important;
+}
+.cards-top-bar {
+ display: flex; align-items: center; justify-content: space-between; gap: 6px;
+ padding: 5px 10px; margin-bottom: 8px; border-radius: 10px;
+ background: var(--surface); border: 1px solid var(--border);
+ box-shadow: var(--shadow); cursor: pointer;
+}
+.cards-top-right {
+ display: flex; align-items: center; gap: 6px; flex-shrink: 0;
+}
+.fc-scene { transition: height 0.22s ease; }
+body.cards-top-collapsed .fc-scene { height: 350px; }
+body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
+@media (min-width: 700px) {
+ body.cards-top-collapsed .fc-scene { height: 410px; }
+ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 470px; }
+}
 </style>
 </head>
 <body>
@@ -1271,13 +1305,19 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
 
  <!-- BOOKS MAP TAB -->
  <section id="tab-books" class="tab-panel">
+ <div class="verses-top-toggle-bar" id="btn-books-top-toggle" role="button" tabindex="0" aria-expanded="true">
+ <span class="verses-top-summary" id="books-top-summary">🗺️ Word Search • OT (0/39)</span>
+ <span class="verses-top-toggle-pill" id="books-top-toggle-label">▴ Hide Controls</span>
+ </div>
+ <div id="books-top-drawer">
  <div class="bm-subtabs">
  <button id="books-sub-map" class="active" type="button">🗺️ Word Search Map</button>
  <button id="books-sub-scramble" type="button">🔀 Books Scramble</button>
  </div>
+ </div>
 
  <div id="bm-panel-map">
- <div class="card" style="margin-bottom:8px;">
+ <div class="card" id="bm-map-controls-card" style="margin-bottom:8px;">
  <div class="bm-testament-bar">
  <button id="bm-btn-ot" class="active" type="button">📜 Old Testament (39)</button>
  <button id="bm-btn-nt" type="button">✝️ New Testament (27)</button>
@@ -1330,7 +1370,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  </div>
 
  <div id="bm-panel-scramble" style="display:none;">
- <div class="card" style="margin-bottom:8px;">
+ <div class="card" id="bs-controls-card" style="margin-bottom:8px;">
  <div class="bs-scope-bar">
  <button id="bs-scope-ot" class="active" type="button">📜 Old Test. (39)</button>
  <button id="bs-scope-nt" type="button">✝️ New Test. (27)</button>
@@ -1478,13 +1518,20 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
 
  <!-- FLASHCARDS TAB -->
  <section id="tab-cards" class="tab-panel">
+ <div class="cards-top-bar" id="btn-cards-top-toggle" role="button" tabindex="0" aria-expanded="true">
+ <span class="verses-top-summary" id="cards-top-summary">🃏 All (0 / 0)</span>
+ <div class="cards-top-right">
+ <button class="btn btn-sm" id="fc-voice-toggle" type="button">🎤 Voice</button>
+ <span class="verses-top-toggle-pill" id="cards-top-toggle-label">▴ Hide</span>
+ </div>
+ </div>
  <div class="card">
+ <div id="cards-top-drawer">
  <h3>🃏 Category Flashcard Decks</h3>
  <div class="chip-row" id="fc-deck-chips"></div>
  <div class="row" style="justify-content:space-between; margin-top:6px;">
  <span class="small-note" id="fc-progress">0 / 0</span>
  <div class="row">
- <button class="btn btn-sm" id="fc-voice-toggle" type="button">🎤 Voice</button>
  <button class="btn btn-sm" id="fc-flip-side">🔁 Ref ↔ Verse</button>
  <button class="btn btn-sm" id="fc-peek-first">🔤 Peek 1st</button>
  </div>
@@ -1500,6 +1547,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  <button class="btn btn-sm" id="fc-rev-1">+1 Word</button>
  <button class="btn btn-sm" id="fc-rev-10">+10 Words</button>
  <button class="btn btn-sm btn-primary" id="fc-rev-all">Show All</button>
+ </div>
  </div>
  </div>
  <div class="fc-scene" id="fc-scene">
@@ -1548,7 +1596,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v17</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v18</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -1678,15 +1726,15 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v17</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v17</span> • <strong>Build:</strong> Dec 21, 2026</p>
- <p class="small-note" style="margin:0;">Full Bible reference shown immediately at the top of the Verses tile, periodic letter color palette variations across the board and Letter Wheel, 5 rotating word-solve chimes, animated fireworks &amp; Ta-Da! fanfare, collapsible workspace bars with adaptive enlargement, top-right Settings, in-Library Add Verse, Sweep mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v18</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v18</span> • <strong>Build:</strong> Dec 21, 2026</p>
+ <p class="small-note" style="margin:0;">Swipe-up/swipe-down bottom menu, collapsible top controls in Verses, Books, and Cards (with Voice always visible), continue-swiping on the Letter Wheel for double/repeated letters, per-verse letter color palettes, full Bible reference shown first, 5 rotating word-solve chimes, fireworks &amp; Ta-Da! fanfare, Sweep mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </section>
  </main>
 
  <div class="bottom-nav-wrap" id="bottom-nav-wrap">
- <button class="bottom-nav-handle" id="btn-bottom-nav-toggle" type="button" aria-expanded="true" title="Hide or show bottom bar">▾</button>
+ <button class="bottom-nav-handle" id="btn-bottom-nav-toggle" type="button" aria-expanded="true" title="Swipe down to hide, swipe up to show"><span class="bottom-nav-pill-bar" aria-hidden="true"></span><span id="bottom-nav-handle-label"></span></button>
  <nav class="bottom-nav" id="bottom-nav">
  <button class="nav-btn active" data-tab="play"><span class="ico">🎯</span>Verses</button>
  <button class="nav-btn" data-tab="books"><span class="ico">🗺️</span>Books</button>
@@ -1812,7 +1860,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
 
 <script>
 (() => {
- const APP_VERSION_NUM = 17;
+ const APP_VERSION_NUM = 18;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -1860,7 +1908,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
  hintRef: true, hintVerse: false, chunkLongVerses: true, fcRevealMode: 'all',
  decoys: 3, wheelScale: 100, spinSec: 11.5, sweepSec: 11.5, sweepPieSize: 'medium', playMode: 'word',
- versesSubtab: 'wheel', versesGroup: 'All', versesTopCollapsed: false, versesToolsCollapsed: false, bottomNavCollapsed: false, verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
+ versesSubtab: 'wheel', versesGroup: 'All', versesTopCollapsed: false, versesToolsCollapsed: false, booksTopCollapsed: false, cardsTopCollapsed: false, bottomNavCollapsed: false, verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
  esvKey: '', apiBibleKey: ''
  }
  };
@@ -2408,7 +2456,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  ['#06b6d4', '#10b981', '#6366f1', '#8b5cf6', '#ec4899']  // Northern Lights
  ];
  let letterPaletteIdx = -1;
- let letterWordsSinceShift = 0;
+ let lastPaletteVerseId = null;
 
  function applyLetterColorVariation(advance = true) {
  if (advance || letterPaletteIdx < 0) {
@@ -2480,8 +2528,10 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  typedChars = [];
  zappedChars.clear();
  $('verse-meta-pill').textContent = `${v.trans || 'CUSTOM'} • ${v.category || 'General'}`;
- letterWordsSinceShift = 0;
+ if (v.id !== lastPaletteVerseId) {
+ lastPaletteVerseId = v.id;
  applyLetterColorVariation(true);
+ }
  buildWheelForCurrentStep();
  renderBoard();
  renderPreview();
@@ -2772,11 +2822,6 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  }
  state.stats.points += pts;
  state.stats.wordsSolved++;
- letterWordsSinceShift++;
- if (letterWordsSinceShift >= 3) {
- letterWordsSinceShift = 0;
- applyLetterColorVariation(true);
- }
  puzzle.roundPts += pts;
 
  // Check if current chunk is finished and there are more chunks to play
@@ -2828,6 +2873,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  checkAutoMatch();
  }
 
+ let swipePrefix = [];
  const wheelWrap = $('wheel-wrap');
  wheelWrap.addEventListener('pointerdown', (e) => {
  const el = hitTestTile(e.clientX, e.clientY);
@@ -2837,6 +2883,14 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  ptrActive = true;
  isSwiping = false;
  startTileEl = el;
+ // Preserve any existing valid prefix (e.g., D-E-F before continuing with E-N-S-E)
+ const activeIdxs = getActiveIndices();
+ const curStr = typedChars.join('');
+ if (curStr.length > 0 && activeIdxs.some(i => puzzle.words[i].target.startsWith(curStr))) {
+ swipePrefix = [...typedChars];
+ } else {
+ swipePrefix = [];
+ }
  const c = getTileCenter(el);
  swipePath = [{ ch: el.dataset.ch, x: c.x, y: c.y, el }];
  el.classList.add('swipe-hot');
@@ -2850,24 +2904,28 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  const el = hitTestTile(e.clientX, e.clientY, true);
  if (el && el !== swipePath[swipePath.length - 1].el) {
  isSwiping = true;
- // Backtrack: dragging back to the previous tile undoes the last accidental letter
+ // Backtrack: dragging back to the previous tile undoes the last letter of this swipe without disturbing swipePrefix
  if (swipePath.length >= 2 && el === swipePath[swipePath.length - 2].el) {
  const popped = swipePath.pop();
  if (!swipePath.some(p => p.el === popped.el)) {
  popped.el.classList.remove('swipe-hot');
  }
- typedChars = swipePath.map(p => p.ch);
+ typedChars = [...swipePrefix, ...swipePath.map(p => p.ch)];
  playChime('tap');
  renderBoard();
  renderPreview();
  } else {
+ const activeIdxs = getActiveIndices();
+ const maxLen = activeIdxs.length ? Math.max(...activeIdxs.map(i => puzzle.words[i].target.length)) : 24;
+ if (swipePrefix.length + swipePath.length < maxLen) {
  const c = getTileCenter(el);
  swipePath.push({ ch: el.dataset.ch, x: c.x, y: c.y, el });
  el.classList.add('swipe-hot');
- typedChars = swipePath.map(p => p.ch);
+ typedChars = [...swipePrefix, ...swipePath.map(p => p.ch)];
  playChime('tap');
  renderBoard();
  renderPreview();
+ }
  }
  }
  if (isSwiping) drawSwipeSVG(curX, curY);
@@ -2884,19 +2942,20 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  } else if (isSwiping) {
  const matched = checkAutoMatch();
  if (!matched) {
- // Smart swipe prefix preservation (e.g., swiping C-A-L for CALL keeps CAL so user can tap L)
+ // Keep valid prefix so the user can lift and continue swiping (or revert cleanly to swipePrefix on a miss)
  const activeIdxs = getActiveIndices();
  const str = typedChars.join('');
  const isPrefix = activeIdxs.some(i => puzzle.words[i].target.startsWith(str));
  if (!isPrefix) {
  playChime('err');
- typedChars = [];
+ typedChars = [...swipePrefix];
  renderBoard();
  renderPreview();
  }
  }
  }
  swipePath = [];
+ swipePrefix = [];
  startTileEl = null;
  isSwiping = false;
  }
@@ -3512,7 +3571,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  btn.classList.toggle('active', btn.dataset.fcmode === mode);
  });
  const deck = getDeckVerses();
- if (!deck.length) { $('fc-front').innerHTML = 'No cards in this deck.'; $('fc-back').innerHTML = ''; $('fc-progress').textContent = '0 / 0'; return; }
+ if (!deck.length) { $('fc-front').innerHTML = 'No cards in this deck.'; $('fc-back').innerHTML = ''; $('fc-progress').textContent = '0 / 0'; if (typeof updateCardsTopSummary === 'function') updateCardsTopSummary(); return; }
  if (fcIdx >= deck.length) fcIdx = 0;
  const v = deck[fcIdx];
  $('fc-progress').textContent = `Card ${fcIdx + 1} / ${deck.length} • ${v.mastered ? '⭐ Mastered' : 'Learning'}`;
@@ -3527,6 +3586,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  $('fc-front').scrollTop = 0;
  $('fc-back').scrollTop = 0;
  if (typeof syncVoiceModeUI === 'function') syncVoiceModeUI();
+ if (typeof updateCardsTopSummary === 'function') updateCardsTopSummary();
  }
  function ensureVerseSideVisible() {
  if (fcRefFirst && !$('fc-card').classList.contains('flipped')) {
@@ -4006,7 +4066,8 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  }
  }
 
- $('fc-voice-toggle').onclick = () => {
+ $('fc-voice-toggle').onclick = (e) => {
+ if (e && e.stopPropagation) e.stopPropagation();
  const panel = $('fc-voice-panel');
  const willOpen = !panel.classList.contains('open');
  panel.classList.toggle('open', willOpen);
@@ -4356,6 +4417,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  const testBooks = testament === 'ot' ? BIBLE_BOOKS.slice(0, 39) : BIBLE_BOOKS.slice(39, 66);
  const testCount = testBooks.filter(b => foundGlobal.has(b)).length;
  $('bm-progress-pill').textContent = `${testament.toUpperCase()}: ${testCount}/${testBooks.length}`;
+ if (typeof updateBooksTopSummary === 'function') updateBooksTopSummary();
 
  // Multi-select section pills + View All reference pill
  const chipsEl = $('bm-section-chips');
@@ -4798,6 +4860,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  saveState();
  if (mode === 'map') renderBooksMap();
  else renderBooksScramble();
+ if (typeof updateBooksTopSummary === 'function') updateBooksTopSummary();
  }
 
  function completeBooksScramble() {
@@ -4869,6 +4932,7 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  : formatSelectedTitle(scope, sections, targetBooks.length);
  $('bs-placed-title').textContent = `Your Order — ${scopeLabel}`;
  $('bs-progress-pill').textContent = `${placed.length} / ${targetBooks.length}`;
+ if (typeof updateBooksTopSummary === 'function') updateBooksTopSummary();
  $('bs-mistakes-pill').textContent = `Mistakes: ${mistakes}`;
  $('bs-remaining-pill').textContent = `${bank.length} left`;
 
@@ -5795,13 +5859,40 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  sumEl.textContent = pos ? `${modeTxt} • ${grp} (${pos})` : `${modeTxt} • ${grp}`;
  }
 
+ function updateBooksTopSummary() {
+ const sumEl = $('books-top-summary');
+ if (!sumEl) return;
+ const isScramble = state.settings.booksSubtab === 'scramble';
+ if (isScramble) {
+ const sc = state.settings.booksScrambleScope || 'ot';
+ const scLbl = sc === 'all' ? 'All 66' : (sc === 'nt' ? 'New Test.' : 'Old Test.');
+ const prog = $('bs-progress-pill') ? $('bs-progress-pill').textContent : '';
+ sumEl.textContent = prog ? `🔀 Books Scramble • ${scLbl} (${prog})` : `🔀 Books Scramble • ${scLbl}`;
+ } else {
+ const prog = $('bm-progress-pill') ? $('bm-progress-pill').textContent : '';
+ sumEl.textContent = prog ? `🗺️ Word Search • ${prog}` : '🗺️ Word Search Map';
+ }
+ }
+
+ function updateCardsTopSummary() {
+ const sumEl = $('cards-top-summary');
+ if (!sumEl) return;
+ const prog = $('fc-progress') ? $('fc-progress').textContent : '0 / 0';
+ const deckName = typeof fcDeck === 'string' ? fcDeck : 'All';
+ sumEl.textContent = `🃏 ${deckName} (${prog})`;
+ }
+
  function applyCollapsibleBarsUI(shouldRerenderWheel = false) {
  const topCol = !!state.settings.versesTopCollapsed;
  const toolsCol = !!state.settings.versesToolsCollapsed;
+ const booksCol = !!state.settings.booksTopCollapsed;
+ const cardsCol = !!state.settings.cardsTopCollapsed;
  const navCol = !!state.settings.bottomNavCollapsed;
 
  document.body.classList.toggle('verses-top-collapsed', topCol);
  document.body.classList.toggle('verses-tools-collapsed', toolsCol);
+ document.body.classList.toggle('books-top-collapsed', booksCol);
+ document.body.classList.toggle('cards-top-collapsed', cardsCol);
  document.body.classList.toggle('bottom-nav-collapsed', navCol);
 
  const count = (topCol ? 1 : 0) + (toolsCol ? 1 : 0) + (navCol ? 1 : 0);
@@ -5819,13 +5910,24 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  toolsBtn.textContent = toolsCol ? '🛠 Tools ▾' : '🛠 Tools ▴';
  }
 
+ const booksBtn = $('btn-books-top-toggle');
+ const booksLbl = $('books-top-toggle-label');
+ if (booksBtn) booksBtn.setAttribute('aria-expanded', booksCol ? 'false' : 'true');
+ if (booksLbl) booksLbl.textContent = booksCol ? '▾ Show Controls' : '▴ Hide Controls';
+
+ const cardsBtn = $('btn-cards-top-toggle');
+ const cardsLbl = $('cards-top-toggle-label');
+ if (cardsBtn) cardsBtn.setAttribute('aria-expanded', cardsCol ? 'false' : 'true');
+ if (cardsLbl) cardsLbl.textContent = cardsCol ? '▾ Show' : '▴ Hide';
+
  const navBtn = $('btn-bottom-nav-toggle');
- if (navBtn) {
- navBtn.setAttribute('aria-expanded', navCol ? 'false' : 'true');
- navBtn.textContent = navCol ? '▴ Menu' : '▾';
- }
+ const navLbl = $('bottom-nav-handle-label');
+ if (navBtn) navBtn.setAttribute('aria-expanded', navCol ? 'false' : 'true');
+ if (navLbl) navLbl.textContent = navCol ? 'Swipe up for menu' : '';
 
  updateVersesTopSummary();
+ updateBooksTopSummary();
+ updateCardsTopSummary();
  if (shouldRerenderWheel && typeof renderWheel === 'function' && Array.isArray(wheelTiles) && wheelTiles.length) {
  renderWheel();
  }
@@ -5847,10 +5949,97 @@ body.v-collapse-3 .board-card { max-height: 56vh; }
  saveState();
  };
 
- $('btn-bottom-nav-toggle').onclick = () => {
- state.settings.bottomNavCollapsed = !state.settings.bottomNavCollapsed;
+ const toggleBooksTop = () => {
+ state.settings.booksTopCollapsed = !state.settings.booksTopCollapsed;
+ applyCollapsibleBarsUI(false);
+ saveState();
+ };
+ $('btn-books-top-toggle').onclick = toggleBooksTop;
+ $('btn-books-top-toggle').onkeydown = (e) => {
+ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleBooksTop(); }
+ };
+
+ const toggleCardsTop = () => {
+ state.settings.cardsTopCollapsed = !state.settings.cardsTopCollapsed;
+ applyCollapsibleBarsUI(false);
+ saveState();
+ };
+ $('btn-cards-top-toggle').onclick = toggleCardsTop;
+ $('btn-cards-top-toggle').onkeydown = (e) => {
+ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleCardsTop(); }
+ };
+
+ // Swipe-Up / Swipe-Down Bottom Menu (with tap fallback on grabber pill)
+ const setBottomNavCollapsed = (collapsed) => {
+ if (!!state.settings.bottomNavCollapsed === !!collapsed) return;
+ state.settings.bottomNavCollapsed = !!collapsed;
  applyCollapsibleBarsUI(true);
  saveState();
+ };
+
+ let bnavTouchStartY = null;
+ let bnavTouchStartX = null;
+ let bnavSwiped = false;
+ const bnavWrap = $('bottom-nav-wrap');
+ const bnavHandle = $('btn-bottom-nav-toggle');
+
+ const onBnavStart = (y, x) => {
+ bnavTouchStartY = y;
+ bnavTouchStartX = x;
+ bnavSwiped = false;
+ };
+ const onBnavMove = (y, x, ev) => {
+ if (bnavTouchStartY === null) return;
+ const dy = y - bnavTouchStartY;
+ const dx = Math.abs(x - bnavTouchStartX);
+ if (Math.abs(dy) > 12 && Math.abs(dy) > dx) {
+ if (ev && ev.cancelable) ev.preventDefault();
+ }
+ if (!state.settings.bottomNavCollapsed && dy >= 28 && Math.abs(dy) > dx) {
+ bnavSwiped = true;
+ bnavTouchStartY = null;
+ setBottomNavCollapsed(true);
+ } else if (state.settings.bottomNavCollapsed && dy <= -22 && Math.abs(dy) > dx) {
+ bnavSwiped = true;
+ bnavTouchStartY = null;
+ setBottomNavCollapsed(false);
+ }
+ };
+ const onBnavEnd = () => {
+ bnavTouchStartY = null;
+ bnavTouchStartX = null;
+ if (bnavSwiped) setTimeout(() => { bnavSwiped = false; }, 120);
+ };
+
+ bnavWrap.addEventListener('touchstart', (e) => {
+ if (!e.touches.length) return;
+ onBnavStart(e.touches[0].clientY, e.touches[0].clientX);
+ }, { passive: true });
+ bnavWrap.addEventListener('touchmove', (e) => {
+ if (!e.touches.length) return;
+ onBnavMove(e.touches[0].clientY, e.touches[0].clientX, e);
+ }, { passive: false });
+ bnavWrap.addEventListener('touchend', onBnavEnd, { passive: true });
+ bnavWrap.addEventListener('touchcancel', onBnavEnd, { passive: true });
+
+ // Mouse / stylus pointer drag support for desktop & iPad trackpad
+ bnavWrap.addEventListener('pointerdown', (e) => {
+ if (e.pointerType === 'touch') return;
+ onBnavStart(e.clientY, e.clientX);
+ });
+ bnavWrap.addEventListener('pointermove', (e) => {
+ if (e.pointerType === 'touch') return;
+ if (e.buttons === 0) return;
+ onBnavMove(e.clientY, e.clientX, e);
+ });
+ bnavWrap.addEventListener('pointerup', (e) => {
+ if (e.pointerType === 'touch') return;
+ onBnavEnd();
+ });
+
+ bnavHandle.onclick = () => {
+ if (bnavSwiped) return;
+ setBottomNavCollapsed(!state.settings.bottomNavCollapsed);
  };
 
  // ===== PWA REGISTRATION, PERSISTENT STORAGE & INSTALL PROMPT =====
