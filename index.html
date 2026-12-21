@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Bible Word</title>
-<meta name="description" content="Zen Word & Wordscapes-style Bible verse puzzle, memory spin, and flashcard app.">
+<meta name="description" content="Zen Word & Wordscapes-style Bible verse puzzle, Memory drill, and flashcard app.">
 <meta name="theme-color" content="#4f46e5" id="meta-theme-color">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="18">
+<meta name="app-version" content="19">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -1240,8 +1240,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <button class="btn btn-sm" id="btn-zap">⚡ Zap Decoy</button>
  <button class="btn btn-sm" id="btn-hint">💡 Hint</button>
  <button class="btn btn-sm" id="btn-peek">👁 Peek</button>
- <button class="btn btn-sm btn-accent" id="btn-spin">🌀 Memory Spin</button>
- <button class="btn btn-sm btn-accent" id="btn-sweep">◔ Sweep</button>
+ <button class="btn btn-sm btn-accent" id="btn-sweep">◔ Memory</button>
  </div>
  </div>
  </div>
@@ -1282,8 +1281,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <div class="row" style="margin-top:10px; justify-content:center; width:100%;">
  <button class="btn btn-sm" id="vm-btn-hint" type="button">💡 Hint</button>
  <button class="btn btn-sm" id="vm-btn-new" type="button">🔀 New Map</button>
- <button class="btn btn-sm btn-accent" id="vm-btn-spin" type="button">🌀 Memory Spin</button>
- <button class="btn btn-sm btn-accent" id="vm-btn-sweep" type="button">◔ Sweep</button>
+ <button class="btn btn-sm btn-accent" id="vm-btn-sweep" type="button">◔ Memory</button>
  </div>
  </div>
 
@@ -1596,7 +1594,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v18</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v19</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -1651,7 +1649,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  </div>
 
  <div class="card">
- <h3>🧩 Gameplay, Clues, Memory Spin & Sweep</h3>
+ <h3>🧩 Gameplay, Clues &amp; Memory Mode</h3>
  <div class="switch-row">
  <span>Show 1st Letter/Number in Reference Row</span>
  <input type="checkbox" id="set-hint-ref" checked>
@@ -1678,21 +1676,14 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <button class="chip" data-wscale="130">Extra Large (130%)</button>
  </div>
  <input type="range" id="set-wheel-scale" min="80" max="130" step="5" value="100" style="width:100%;">
- <label class="field-lbl">Memory Spin Speed: <span id="spin-speed-val">11.5s</span></label>
- <div class="chip-row">
- <button class="chip" data-spin="13.5">Gentle (13.5s)</button>
- <button class="chip" data-spin="11.5">Normal (11.5s)</button>
- <button class="chip" data-spin="8.5">Brisk (8.5s)</button>
- </div>
- <input type="range" id="set-spin-sec" min="3.5" max="20" step="0.5" value="11.5" style="width:100%;">
- <label class="field-lbl">Sweep Speed: <span id="sweep-speed-val">11.5s</span></label>
+ <label class="field-lbl">Memory Speed: <span id="sweep-speed-val">11.5s</span></label>
  <div class="chip-row">
  <button class="chip" data-sweep="13.5" type="button">Gentle (13.5s)</button>
  <button class="chip" data-sweep="11.5" type="button">Normal (11.5s)</button>
  <button class="chip" data-sweep="8.5" type="button">Brisk (8.5s)</button>
  </div>
  <input type="range" id="set-sweep-sec" min="3.5" max="20" step="0.5" value="11.5" style="width:100%;">
- <label class="field-lbl">Sweep Pie Cutout Size: <span id="sweep-pie-val">Medium</span></label>
+ <label class="field-lbl">Memory Pie Cutout Size: <span id="sweep-pie-val">Medium</span></label>
  <div class="chip-row">
  <button class="chip" data-sweep-pie="narrow" type="button">Narrow</button>
  <button class="chip active" data-sweep-pie="medium" type="button">Medium</button>
@@ -1726,9 +1717,9 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v18</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v18</span> • <strong>Build:</strong> Dec 21, 2026</p>
- <p class="small-note" style="margin:0;">Swipe-up/swipe-down bottom menu, collapsible top controls in Verses, Books, and Cards (with Voice always visible), continue-swiping on the Letter Wheel for double/repeated letters, per-verse letter color palettes, full Bible reference shown first, 5 rotating word-solve chimes, fireworks &amp; Ta-Da! fanfare, Sweep mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v19</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v19</span> • <strong>Build:</strong> Dec 21, 2026</p>
+ <p class="small-note" style="margin:0;">Single-rotation Memory mode with Continue on demand and refined Narrow/Medium/Wide pie cutout sizes, blanked single-letter/single-digit Letter Wheel tiles, swipe-up/swipe-down bottom menu, collapsible top controls in Verses, Books, and Cards (with Voice always visible), continue-swiping on the Letter Wheel, per-verse letter color palettes, 5 rotating word-solve chimes, fireworks &amp; Ta-Da! fanfare, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </section>
  </main>
@@ -1746,36 +1737,14 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
 
 
 
-<!-- Memory Spin Overlay -->
-<div class="overlay" id="spin-overlay">
- <div class="modal">
- <div style="display:flex; justify-content:space-between; align-items:center;">
- <h3 style="margin:0;">🌀 Memory Spin</h3>
- <button class="btn btn-sm" id="btn-spin-close">✕ Close</button>
- </div>
- <p class="small-note" style="margin:6px 0;">Follow the glowing spotlight as it sweeps around the verse.</p>
- <div class="spin-stage"><div class="spin-words" id="spin-words"></div></div>
- <div class="chip-row" style="justify-content:center;">
- <button class="chip" data-spin-ov="13.5">Gentle 13.5s</button>
- <button class="chip" data-spin-ov="11.5">Normal 11.5s</button>
- <button class="chip" data-spin-ov="8.5">Brisk 8.5s</button>
- </div>
- <label class="field-lbl">Speed: <span id="spin-ov-val">11.5s</span></label>
- <input type="range" id="spin-ov-slider" min="3.5" max="20" step="0.5" value="11.5" style="width:100%;">
- <div class="row" style="margin-top:10px; justify-content:center;">
- <button class="btn btn-primary" id="btn-spin-pause">⏸ Pause</button>
- </div>
- </div>
-</div>
-
-<!-- Sweep Overlay (Rotating Solid Disk with Pie Cutout) -->
+<!-- Memory Overlay (Single-Rotation Solid Disk with Pie Cutout) -->
 <div class="overlay" id="sweep-overlay">
  <div class="modal">
  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
- <h3 style="margin:0;">◔ Sweep <span class="pill" id="sweep-pie-badge">Pie: Medium</span></h3>
+ <h3 style="margin:0;">◔ Memory <span class="pill" id="sweep-pie-badge">Pie: Medium</span></h3>
  <button class="btn btn-sm" id="btn-sweep-close" type="button">✕ Close</button>
  </div>
- <p class="small-note" style="margin:6px 0;">A rotating solid disk reveals each complete word inside the pie cutout. Change pie size anytime in Settings.</p>
+ <p class="small-note" style="margin:6px 0;">Completes one 360° pass revealing each whole word inside the pie cutout, then stops so you can tap <strong>Continue</strong> for another pass.</p>
  <div class="sweep-stage" id="sweep-stage">
  <div class="sweep-disk" id="sweep-disk"></div>
  <div class="sweep-words" id="sweep-words"></div>
@@ -1786,7 +1755,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <button class="chip" data-sweep-ov="11.5" type="button">Normal 11.5s</button>
  <button class="chip" data-sweep-ov="8.5" type="button">Brisk 8.5s</button>
  </div>
- <label class="field-lbl">Sweep Speed: <span id="sweep-ov-val">11.5s</span></label>
+ <label class="field-lbl">Memory Speed: <span id="sweep-ov-val">11.5s</span></label>
  <input type="range" id="sweep-ov-slider" min="3.5" max="20" step="0.5" value="11.5" style="width:100%;">
  <div class="row" style="margin-top:10px; justify-content:center;">
  <button class="btn btn-primary" id="btn-sweep-pause" type="button">⏸ Pause</button>
@@ -1860,7 +1829,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
 
 <script>
 (() => {
- const APP_VERSION_NUM = 18;
+ const APP_VERSION_NUM = 19;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -2655,7 +2624,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  tile.textContent = typedChars[cIdx];
  tile.classList.add('filled', colorClass);
  } else {
- if (cIdx === 0 && showHintFirst) {
+ if (cIdx === 0 && showHintFirst && w.target.length > 1) {
  tile.textContent = w.target[0];
  tile.classList.add('ghost');
  }
@@ -3014,78 +2983,14 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  startPuzzle(next.id);
  };
 
- // ===== MEMORY SPIN =====
- let spinRAF = null, spinPaused = false, spinAngle = 0, spinLastTs = 0;
- function openMemorySpin() {
- if (!puzzle) return;
- state.stats.spinsUsed++; saveState();
- const container = $('spin-words');
- container.innerHTML = '';
- const fullStr = `${puzzle.verse.ref} — ${puzzle.verse.text}`;
- [...fullStr].forEach(ch => {
- const sp = document.createElement('span');
- sp.className = 'spin-ch';
- sp.textContent = ch === ' ' ? '\u00A0' : ch;
- container.appendChild(sp);
- });
- spinPaused = false; spinAngle = 0; spinLastTs = performance.now();
- $('btn-spin-pause').textContent = '⏸ Pause';
- $('spin-ov-slider').value = state.settings.spinSec;
- $('spin-ov-val').textContent = `${state.settings.spinSec}s`;
- $('spin-overlay').classList.add('open');
- if (spinRAF) cancelAnimationFrame(spinRAF);
- const loop = (ts) => {
- if (!$('spin-overlay').classList.contains('open')) return;
- const dt = (ts - spinLastTs) / 1000;
- spinLastTs = ts;
- if (!spinPaused) {
- spinAngle = (spinAngle + (dt / (state.settings.spinSec || 11.5)) * Math.PI * 2) % (Math.PI * 2);
- }
- const stage = container.getBoundingClientRect();
- const cx = stage.left + stage.width / 2, cy = stage.top + stage.height / 2;
- const spans = container.querySelectorAll('.spin-ch');
- spans.forEach(sp => {
- const r = sp.getBoundingClientRect();
- let a = Math.atan2(r.top + r.height / 2 - cy, r.left + r.width / 2 - cx);
- if (a < 0) a += Math.PI * 2;
- let diff = Math.abs(a - spinAngle);
- if (diff > Math.PI) diff = Math.PI * 2 - diff;
- sp.classList.toggle('lit', diff < 0.65);
- });
- spinRAF = requestAnimationFrame(loop);
- };
- spinRAF = requestAnimationFrame(loop);
- }
- $('btn-spin').onclick = openMemorySpin;
- $('btn-spin-close').onclick = () => { $('spin-overlay').classList.remove('open'); if (spinRAF) cancelAnimationFrame(spinRAF); };
- $('btn-spin-pause').onclick = () => {
- spinPaused = !spinPaused;
- $('btn-spin-pause').textContent = spinPaused ? '▶ Resume' : '⏸ Pause';
- };
- $('spin-ov-slider').oninput = (e) => {
- state.settings.spinSec = parseFloat(e.target.value);
- $('spin-ov-val').textContent = `${state.settings.spinSec}s`;
- $('set-spin-sec').value = state.settings.spinSec;
- $('spin-speed-val').textContent = `${state.settings.spinSec}s`;
- saveState();
- };
- document.querySelectorAll('[data-spin-ov]').forEach(b => b.onclick = () => {
- state.settings.spinSec = parseFloat(b.dataset.spinOv);
- $('spin-ov-slider').value = state.settings.spinSec;
- $('spin-ov-val').textContent = `${state.settings.spinSec}s`;
- $('set-spin-sec').value = state.settings.spinSec;
- $('spin-speed-val').textContent = `${state.settings.spinSec}s`;
- saveState();
- });
-
- // ===== SWEEP MODE (SOLID ROTATING DISK WITH PIE CUTOUT + WHOLE-WORD REVEAL) =====
- let sweepRAF = null, sweepPaused = false, sweepAngle = 0, sweepLastTs = 0;
+ // ===== MEMORY MODE (SINGLE 360° ROTATION SOLID DISK WITH PIE CUTOUT + CONTINUE) =====
+ let sweepRAF = null, sweepPaused = false, sweepCompleted = false, sweepAngle = 0, sweepLastTs = 0;
 
  function getSweepPieDeg() {
  const sz = state.settings.sweepPieSize || 'medium';
- if (sz === 'narrow') return 52;
- if (sz === 'wide') return 126;
- return 84;
+ if (sz === 'narrow') return 32;
+ if (sz === 'wide') return 84;
+ return 52;
  }
 
  function getSweepPieLabel() {
@@ -3100,6 +3005,59 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (!disk) return;
  disk.style.background = `conic-gradient(from -${half}deg, rgba(253,224,71,0.16) 0deg ${deg}deg, rgba(253,224,71,0.55) ${deg}deg ${deg + 1.5}deg, #0b1120 ${deg + 1.5}deg ${360 - 1.5}deg, rgba(253,224,71,0.55) ${360 - 1.5}deg 360deg)`;
  $('sweep-pie-badge').textContent = `Pie: ${getSweepPieLabel()}`;
+ }
+
+ function updateSweepVisuals() {
+ const container = $('sweep-words');
+ if (!container) return;
+ const normAngle = sweepAngle % (Math.PI * 2);
+ $('sweep-disk').style.transform = `rotate(${normAngle}rad)`;
+
+ const halfWedgeRad = ((getSweepPieDeg() / 2) * Math.PI) / 180;
+ const stageRect = $('sweep-stage').getBoundingClientRect();
+ const cx = stageRect.left + stageRect.width / 2;
+ const cy = stageRect.top + stageRect.height / 2;
+ const words = container.querySelectorAll('.sweep-word');
+ words.forEach(sp => {
+ const r = sp.getBoundingClientRect();
+ const wx = r.left + r.width / 2;
+ const wy = r.top + r.height / 2;
+ let a = Math.atan2(wy - cy, wx - cx) + Math.PI / 2;
+ if (a < 0) a += Math.PI * 2;
+ let diff = Math.abs(a - normAngle);
+ if (diff > Math.PI) diff = Math.PI * 2 - diff;
+ sp.classList.toggle('lit', diff <= halfWedgeRad);
+ });
+ }
+
+ function startSweepLoop() {
+ if (sweepRAF) cancelAnimationFrame(sweepRAF);
+ sweepLastTs = performance.now();
+ const loop = (ts) => {
+ if (!$('sweep-overlay').classList.contains('open')) return;
+ const dt = Math.min(0.1, Math.max(0, (ts - sweepLastTs) / 1000));
+ sweepLastTs = ts;
+ const sec = parseFloat(state.settings.sweepSec) || 11.5;
+ if (!sweepPaused && !sweepCompleted) {
+ sweepAngle += (dt / sec) * Math.PI * 2;
+ if (sweepAngle >= Math.PI * 2) {
+ sweepAngle = 0;
+ sweepCompleted = true;
+ sweepPaused = true;
+ $('btn-sweep-pause').textContent = '▶ Continue';
+ updateSweepVisuals();
+ sweepRAF = null;
+ return;
+ }
+ }
+ updateSweepVisuals();
+ if (!sweepCompleted) {
+ sweepRAF = requestAnimationFrame(loop);
+ } else {
+ sweepRAF = null;
+ }
+ };
+ sweepRAF = requestAnimationFrame(loop);
  }
 
  function openSweepMode() {
@@ -3123,44 +3081,15 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  container.querySelectorAll('.sweep-word').forEach(el => { el.style.fontSize = baseFont; });
 
  sweepPaused = false;
+ sweepCompleted = false;
  sweepAngle = 0;
- sweepLastTs = performance.now();
  $('btn-sweep-pause').textContent = '⏸ Pause';
  const curSec = parseFloat(state.settings.sweepSec) || 11.5;
  $('sweep-ov-slider').value = curSec;
  $('sweep-ov-val').textContent = `${curSec}s`;
  applySweepDiskGradient();
  $('sweep-overlay').classList.add('open');
-
- if (sweepRAF) cancelAnimationFrame(sweepRAF);
- const loop = (ts) => {
- if (!$('sweep-overlay').classList.contains('open')) return;
- const dt = (ts - sweepLastTs) / 1000;
- sweepLastTs = ts;
- const sec = parseFloat(state.settings.sweepSec) || 11.5;
- if (!sweepPaused) {
- sweepAngle = (sweepAngle + (dt / sec) * Math.PI * 2) % (Math.PI * 2);
- }
- $('sweep-disk').style.transform = `rotate(${sweepAngle}rad)`;
-
- const halfWedgeRad = ((getSweepPieDeg() / 2) * Math.PI) / 180;
- const stageRect = $('sweep-stage').getBoundingClientRect();
- const cx = stageRect.left + stageRect.width / 2;
- const cy = stageRect.top + stageRect.height / 2;
- const words = container.querySelectorAll('.sweep-word');
- words.forEach(sp => {
- const r = sp.getBoundingClientRect();
- const wx = r.left + r.width / 2;
- const wy = r.top + r.height / 2;
- let a = Math.atan2(wy - cy, wx - cx) + Math.PI / 2;
- if (a < 0) a += Math.PI * 2;
- let diff = Math.abs(a - sweepAngle);
- if (diff > Math.PI) diff = Math.PI * 2 - diff;
- sp.classList.toggle('lit', diff <= halfWedgeRad);
- });
- sweepRAF = requestAnimationFrame(loop);
- };
- sweepRAF = requestAnimationFrame(loop);
+ startSweepLoop();
  }
 
  function updateSweepSpeed(val) {
@@ -3181,6 +3110,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  b.classList.toggle('active', b.dataset.sweepPie === clean);
  });
  applySweepDiskGradient();
+ if ($('sweep-overlay').classList.contains('open')) updateSweepVisuals();
  saveState();
  }
 
@@ -3188,11 +3118,23 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  $('vm-btn-sweep').onclick = openSweepMode;
  $('btn-sweep-close').onclick = () => {
  $('sweep-overlay').classList.remove('open');
- if (sweepRAF) cancelAnimationFrame(sweepRAF);
+ if (sweepRAF) { cancelAnimationFrame(sweepRAF); sweepRAF = null; }
  };
  $('btn-sweep-pause').onclick = () => {
+ if (sweepCompleted) {
+ sweepCompleted = false;
+ sweepPaused = false;
+ sweepAngle = 0;
+ $('btn-sweep-pause').textContent = '⏸ Pause';
+ startSweepLoop();
+ return;
+ }
  sweepPaused = !sweepPaused;
  $('btn-sweep-pause').textContent = sweepPaused ? '▶ Resume' : '⏸ Pause';
+ if (!sweepPaused) {
+ sweepLastTs = performance.now();
+ if (!sweepRAF) startSweepLoop();
+ }
  };
  $('sweep-ov-slider').oninput = (e) => updateSweepSpeed(e.target.value);
  document.querySelectorAll('[data-sweep-ov]').forEach(b => b.onclick = () => updateSweepSpeed(b.dataset.sweepOv));
@@ -5568,7 +5510,6 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  $('vm-diff-medium').onclick = () => setVmDifficulty('medium');
  $('vm-diff-hard').onclick = () => setVmDifficulty('hard');
  $('vm-btn-new').onclick = () => generateVerseMap(vmState ? vmState.currentChunk : 0);
- $('vm-btn-spin').onclick = openMemorySpin;
  $('vm-btn-hint').onclick = () => {
  const next = getNextExpectedVerseWord();
  if (!next) return showToast('All words in this map are already found!');
@@ -5607,7 +5548,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  { id: 'b5', icon: '💎', name: 'Treasure Finder', desc: 'Collect 20 bonus tokens', cur: () => state.stats.tokensFound, req: 20 },
  { id: 'b6', icon: '✍️', name: 'Curator', desc: 'Add 3 verses to Library', cur: () => state.stats.customAdded, req: 3 },
  { id: 'b7', icon: '🃏', name: 'Card Scholar', desc: 'Master 3 flashcards', cur: () => state.stats.flashcardsMastered, req: 3 },
- { id: 'b8', icon: '🌀', name: 'Memory Spinner', desc: 'Use Memory Spin 3 times', cur: () => state.stats.spinsUsed, req: 3 },
+ { id: 'b8', icon: '◔', name: 'Memory Master', desc: 'Use Memory mode 3 times', cur: () => state.stats.spinsUsed, req: 3 },
  { id: 'b9', icon: '🔥', name: 'Word Master', desc: 'Solve 50 words', cur: () => state.stats.wordsSolved, req: 50 },
  { id: 'b10', icon: '👑', name: 'Radiant Crown', desc: 'Earn 1,000 points', cur: () => state.stats.points, req: 1000 },
  { id: 'b11', icon: '🗺️', name: 'Canon Explorer', desc: 'Find 15 Bible books on the map', cur: () => (state.booksFound || []).length, req: 15 },
@@ -5676,8 +5617,6 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  $('updates-version-pill').textContent = APP_VERSION;
  $('about-version-pill').textContent = APP_VERSION;
  $('about-version-text').textContent = `Bible Word ${APP_VERSION}`;
- $('set-spin-sec').value = state.settings.spinSec;
- $('spin-speed-val').textContent = `${state.settings.spinSec}s`;
  const swSec = parseFloat(state.settings.sweepSec) || 11.5;
  $('set-sweep-sec').value = swSec;
  $('sweep-speed-val').textContent = `${swSec}s`;
@@ -5741,10 +5680,6 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  syncSettingsUI();
  if (puzzle) renderWheel();
  saveState();
- });
- $('set-spin-sec').oninput = (e) => { state.settings.spinSec = parseFloat(e.target.value); $('spin-speed-val').textContent = `${state.settings.spinSec}s`; saveState(); };
- document.querySelectorAll('[data-spin]').forEach(b => b.onclick = () => {
- state.settings.spinSec = parseFloat(b.dataset.spin); syncSettingsUI(); saveState();
  });
  $('set-esv-key').onchange = (e) => { state.settings.esvKey = e.target.value.trim(); saveState(); };
  $('set-apibible-key').onchange = (e) => { state.settings.apiBibleKey = e.target.value.trim(); saveState(); };
