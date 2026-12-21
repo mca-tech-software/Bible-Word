@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="14">
+<meta name="app-version" content="15">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -131,10 +131,36 @@ html, body {
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }
 
+.bottom-nav-wrap {
+ position: relative; flex-shrink: 0;
+ display: flex; flex-direction: column; align-items: stretch;
+}
+.bottom-nav-handle {
+ align-self: center;
+ display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+ min-width: 68px; height: 20px; padding: 0 12px;
+ border: 1px solid var(--border); border-bottom: none;
+ border-radius: 10px 10px 0 0;
+ background: var(--surface); color: var(--muted);
+ font-size: 0.72rem; font-weight: 800; line-height: 1;
+ cursor: pointer; backdrop-filter: blur(12px);
+ box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+}
+.bottom-nav-handle:active { transform: scale(0.96); }
 .bottom-nav {
- display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px;
- padding: 6px 4px 8px; background: var(--surface); border-top: 1px solid var(--border);
+ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+ padding: 6px 10px 8px; background: var(--surface); border-top: 1px solid var(--border);
  backdrop-filter: blur(12px); flex-shrink: 0;
+}
+body.bottom-nav-collapsed .bottom-nav {
+ display: none;
+}
+body.bottom-nav-collapsed .bottom-nav-handle {
+ height: 24px; min-width: 96px; padding: 0 16px;
+ border-bottom: 1px solid var(--border);
+ margin-bottom: 2px;
+ border-radius: 12px 12px 6px 6px;
+ color: var(--primary);
 }
 .nav-btn {
  display: flex; flex-direction: column; align-items: center; gap: 2px;
@@ -1034,6 +1060,60 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  font-size: 0.85rem; color: var(--muted); transition: transform 0.2s ease;
 }
 .settings-collapse-btn.open .settings-chev { transform: rotate(180deg); }
+
+/* ===== v15 Collapsible Verses Top Bar, Wheel Tools & Adaptive Sizing ===== */
+.verses-top-toggle-bar {
+ display: flex; align-items: center; justify-content: space-between; gap: 8px;
+ padding: 4px 10px; margin-bottom: 6px; border-radius: 10px;
+ background: var(--surface); border: 1px solid var(--border);
+ box-shadow: var(--shadow); cursor: pointer;
+}
+.verses-top-summary {
+ font-size: 0.76rem; font-weight: 800; color: var(--text);
+ white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.verses-top-toggle-pill {
+ font-size: 0.72rem; font-weight: 800; color: var(--primary);
+ white-space: nowrap; flex-shrink: 0;
+}
+body.verses-top-collapsed #verses-top-drawer,
+body.verses-top-collapsed #verses-panel-wheel .play-header,
+body.verses-top-collapsed #vm-controls-card {
+ display: none !important;
+}
+
+.wheel-tools-wrap {
+ width: 100%; display: flex; flex-direction: column; align-items: center;
+ margin-top: 2px;
+}
+.wheel-tools-toggle {
+ display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+ padding: 4px 14px; border-radius: 999px;
+ border: 1px solid var(--border); background: var(--surface);
+ color: var(--muted); font-size: 0.74rem; font-weight: 800;
+ cursor: pointer; margin-bottom: 6px;
+ box-shadow: var(--shadow);
+}
+.wheel-tools-toggle:active { transform: scale(0.96); }
+body.verses-tools-collapsed #wheel-tools-drawer {
+ display: none;
+}
+body.verses-tools-collapsed .wheel-tools-toggle {
+ color: var(--primary); margin-bottom: 0;
+}
+
+/* Gentle enlargement of the Verse Box as collapsible bars are tucked away */
+.board-card {
+ transition: max-height 0.22s ease;
+}
+body.v-collapse-1 .board-card { max-height: 43vh; }
+body.v-collapse-2 .board-card { max-height: 49vh; }
+body.v-collapse-3 .board-card { max-height: 56vh; }
+@media (min-width: 700px) {
+ body.v-collapse-1 .board-card { max-height: 67vh; }
+ body.v-collapse-2 .board-card { max-height: 72vh; }
+ body.v-collapse-3 .board-card { max-height: 78vh; }
+}
 </style>
 </head>
 <body>
@@ -1063,6 +1143,11 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  <main class="main-area">
  <!-- VERSES TAB -->
  <section id="tab-play" class="tab-panel active">
+ <div class="verses-top-toggle-bar" id="btn-verses-top-toggle" role="button" tabindex="0" aria-expanded="true">
+ <span class="verses-top-summary" id="verses-top-summary">🎡 Letter Wheel • All</span>
+ <span class="verses-top-toggle-pill" id="verses-top-toggle-label">▴ Hide Controls</span>
+ </div>
+ <div id="verses-top-drawer">
  <div class="bm-subtabs">
  <button id="verses-sub-wheel" class="active" type="button">🎡 Letter Wheel</button>
  <button id="verses-sub-map" type="button">🗺️ Word Search Map</button>
@@ -1074,6 +1159,7 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  <button class="btn btn-sm" id="btn-verse-prev" type="button">◀ Prev</button>
  <span class="verses-pos-pill" id="verses-pos-pill">1 / 1</span>
  <button class="btn btn-sm" id="btn-verse-next" type="button">Next ▶</button>
+ </div>
  </div>
  </div>
 
@@ -1105,7 +1191,9 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  <svg id="wheel-svg"></svg>
  <div class="wheel-center-badge" id="wheel-badge">ABC</div>
  </div>
- <div class="play-tools">
+ <div class="wheel-tools-wrap">
+ <button class="wheel-tools-toggle" id="btn-wheel-tools-toggle" type="button" aria-expanded="true">🛠 Tools ▴</button>
+ <div class="play-tools" id="wheel-tools-drawer">
  <button class="btn btn-sm" id="btn-shuffle">🔀 Shuffle</button>
  <button class="btn btn-sm" id="btn-back">⌫ Back</button>
  <button class="btn btn-sm" id="btn-zap">⚡ Zap Decoy</button>
@@ -1117,9 +1205,10 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  </div>
  </div>
  </div>
+ </div>
 
  <div id="verses-panel-map" style="display:none;">
- <div class="card" style="margin-bottom:8px;">
+ <div class="card" id="vm-controls-card" style="margin-bottom:8px;">
  <div class="vm-verse-header">
  <strong id="vm-top-ref" style="font-size:0.95rem;">Demo 1:1</strong>
  <div class="row" style="gap:5px;">
@@ -1452,7 +1541,7 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v14</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v15</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -1582,19 +1671,22 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v14</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v14</span> • <strong>Build:</strong> Dec 21, 2026</p>
- <p class="small-note" style="margin:0;">Streamlined 4-tab layout with top-right Settings, in-Library Add Verse panel, collapsible Settings Badges, hidden-reference flashcards with spoken Voice Reference &amp; Verse Text Compare, rotating-disk Sweep mode, Verses group dropdown, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v15</span></h3>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v15</span> • <strong>Build:</strong> Dec 21, 2026</p>
+ <p class="small-note" style="margin:0;">Collapsible Verses controls, collapsible wheel tools, and an evenly spaced collapsible 4-tab bottom bar that gently enlarge the verse box and Letter Wheel, plus top-right Settings, in-Library Add Verse, collapsible Badges, hidden-reference Voice flashcards, Sweep mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </section>
  </main>
 
- <nav class="bottom-nav">
+ <div class="bottom-nav-wrap" id="bottom-nav-wrap">
+ <button class="bottom-nav-handle" id="btn-bottom-nav-toggle" type="button" aria-expanded="true" title="Hide or show bottom bar">▾</button>
+ <nav class="bottom-nav" id="bottom-nav">
  <button class="nav-btn active" data-tab="play"><span class="ico">🎯</span>Verses</button>
  <button class="nav-btn" data-tab="books"><span class="ico">🗺️</span>Books</button>
  <button class="nav-btn" data-tab="library"><span class="ico">📚</span>Library</button>
  <button class="nav-btn" data-tab="cards"><span class="ico">🃏</span>Cards</button>
  </nav>
+ </div>
 </div>
 
 
@@ -1713,7 +1805,7 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
 
 <script>
 (() => {
- const APP_VERSION_NUM = 14;
+ const APP_VERSION_NUM = 15;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -1761,7 +1853,7 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
  hintRef: true, hintVerse: false, chunkLongVerses: true, fcRevealMode: 'all',
  decoys: 3, wheelScale: 100, spinSec: 11.5, sweepSec: 11.5, sweepPieSize: 'medium', playMode: 'word',
- versesSubtab: 'wheel', versesGroup: 'All', verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
+ versesSubtab: 'wheel', versesGroup: 'All', versesTopCollapsed: false, versesToolsCollapsed: false, bottomNavCollapsed: false, verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
  esvKey: '', apiBibleKey: ''
  }
  };
@@ -2121,6 +2213,7 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  $('verses-pos-pill').textContent = `${shownPos} / ${groupVerses.length}`;
  $('btn-verse-prev').disabled = groupVerses.length <= 1;
  $('btn-verse-next').disabled = groupVerses.length <= 1;
+ if (typeof updateVersesTopSummary === 'function') updateVersesTopSummary();
  }
 
  function stepVerseInGroup(delta) {
@@ -2363,15 +2456,19 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  const n = visible.length;
  const isTablet = window.innerWidth >= 700;
  const scale = (parseInt(state.settings.wheelScale, 10) || 100) / 100;
+ const collapsedCount = (state.settings.versesTopCollapsed ? 1 : 0)
+ + (state.settings.versesToolsCollapsed ? 1 : 0)
+ + (state.settings.bottomNavCollapsed ? 1 : 0);
+ const collapseBoost = 1 + (collapsedCount * 0.05);
  const baseSize = n >= 10
  ? (isTablet ? 370 : 284)
  : (n >= 8
  ? (isTablet ? 340 : 256)
  : (isTablet ? 310 : 228));
  const maxAllowed = isTablet
- ? Math.min(440, Math.floor(window.innerWidth * 0.88))
- : Math.min(340, Math.floor(window.innerWidth * 0.92));
- const size = Math.max(190, Math.min(maxAllowed, Math.round(baseSize * scale)));
+ ? Math.min(440 + collapsedCount * 14, Math.floor(window.innerWidth * 0.90))
+ : Math.min(340 + collapsedCount * 10, Math.floor(window.innerWidth * 0.94));
+ const size = Math.max(190, Math.min(maxAllowed, Math.round(baseSize * scale * collapseBoost)));
  wrap.style.width = `${size}px`;
  wrap.style.height = `${size}px`;
 
@@ -5175,6 +5272,7 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  function switchVersesSubtab(sub) {
  const mode = sub === 'map' ? 'map' : 'wheel';
  state.settings.versesSubtab = mode;
+ if (typeof updateVersesTopSummary === 'function') updateVersesTopSummary();
  $('verses-sub-wheel').classList.toggle('active', mode === 'wheel');
  $('verses-sub-map').classList.toggle('active', mode === 'map');
  $('verses-panel-wheel').style.display = mode === 'wheel' ? 'block' : 'none';
@@ -5480,6 +5578,73 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  if (isOpen) renderBadges();
  };
 
+ function updateVersesTopSummary() {
+ const sumEl = $('verses-top-summary');
+ if (!sumEl) return;
+ const modeTxt = state.settings.versesSubtab === 'map' ? '🗺️ Word Search' : '🎡 Letter Wheel';
+ const grp = state.settings.versesGroup || 'All';
+ const pos = $('verses-pos-pill') ? $('verses-pos-pill').textContent : '';
+ sumEl.textContent = pos ? `${modeTxt} • ${grp} (${pos})` : `${modeTxt} • ${grp}`;
+ }
+
+ function applyCollapsibleBarsUI(shouldRerenderWheel = false) {
+ const topCol = !!state.settings.versesTopCollapsed;
+ const toolsCol = !!state.settings.versesToolsCollapsed;
+ const navCol = !!state.settings.bottomNavCollapsed;
+
+ document.body.classList.toggle('verses-top-collapsed', topCol);
+ document.body.classList.toggle('verses-tools-collapsed', toolsCol);
+ document.body.classList.toggle('bottom-nav-collapsed', navCol);
+
+ const count = (topCol ? 1 : 0) + (toolsCol ? 1 : 0) + (navCol ? 1 : 0);
+ document.body.classList.remove('v-collapse-1', 'v-collapse-2', 'v-collapse-3');
+ if (count > 0) document.body.classList.add(`v-collapse-${count}`);
+
+ const topBtn = $('btn-verses-top-toggle');
+ const topLbl = $('verses-top-toggle-label');
+ if (topBtn) topBtn.setAttribute('aria-expanded', topCol ? 'false' : 'true');
+ if (topLbl) topLbl.textContent = topCol ? '▾ Show Controls' : '▴ Hide Controls';
+
+ const toolsBtn = $('btn-wheel-tools-toggle');
+ if (toolsBtn) {
+ toolsBtn.setAttribute('aria-expanded', toolsCol ? 'false' : 'true');
+ toolsBtn.textContent = toolsCol ? '🛠 Tools ▾' : '🛠 Tools ▴';
+ }
+
+ const navBtn = $('btn-bottom-nav-toggle');
+ if (navBtn) {
+ navBtn.setAttribute('aria-expanded', navCol ? 'false' : 'true');
+ navBtn.textContent = navCol ? '▴ Menu' : '▾';
+ }
+
+ updateVersesTopSummary();
+ if (shouldRerenderWheel && typeof renderWheel === 'function' && Array.isArray(wheelTiles) && wheelTiles.length) {
+ renderWheel();
+ }
+ }
+
+ const toggleVersesTop = () => {
+ state.settings.versesTopCollapsed = !state.settings.versesTopCollapsed;
+ applyCollapsibleBarsUI(true);
+ saveState();
+ };
+ $('btn-verses-top-toggle').onclick = toggleVersesTop;
+ $('btn-verses-top-toggle').onkeydown = (e) => {
+ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleVersesTop(); }
+ };
+
+ $('btn-wheel-tools-toggle').onclick = () => {
+ state.settings.versesToolsCollapsed = !state.settings.versesToolsCollapsed;
+ applyCollapsibleBarsUI(true);
+ saveState();
+ };
+
+ $('btn-bottom-nav-toggle').onclick = () => {
+ state.settings.bottomNavCollapsed = !state.settings.bottomNavCollapsed;
+ applyCollapsibleBarsUI(true);
+ saveState();
+ };
+
  // ===== PWA REGISTRATION, PERSISTENT STORAGE & INSTALL PROMPT =====
  let deferredInstallPrompt = null;
  window.addEventListener('beforeinstallprompt', (e) => {
@@ -5621,6 +5786,7 @@ body[data-theme="aurora"] .fc-diff-extra { color: #f87171; }
  };
  $('btn-verse-prev').onclick = () => stepVerseInGroup(-1);
  $('btn-verse-next').onclick = () => stepVerseInGroup(1);
+ applyCollapsibleBarsUI(false);
  startPuzzle(state.currentVerseId);
  refreshVersesNavBar();
  switchVersesSubtab(state.settings.versesSubtab || 'wheel');
