@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="19">
+<meta name="app-version" content="20">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -57,7 +57,7 @@
  --c1: #dc2626; --c2: #15803d; --c3: #d97706; --c4: #0f766e; --c5: #b91c1c;
 }
 [data-theme="snowfall"] {
- --bg: linear-gradient(160deg, #e0f2fe 0%, #eff6ff 55%, #f0f9ff 100%);
+ --bg: linear-gradient(165deg, #1e3a5f 0%, #2b547e 52%, #3b6f9c 100%);
  --surface: rgba(255,255,255,0.92); --surface-strong: #fff; --text: #0c4a6e; --muted: #0369a1;
  --border: rgba(14,165,233,0.22); --primary: #0284c7; --accent: #2563eb; --gold: #f59e0b;
  --c1: #0284c7; --c2: #3b82f6; --c3: #06b6d4; --c4: #6366f1; --c5: #0ea5e9;
@@ -272,6 +272,72 @@ label.field-lbl { display: block; font-size: 0.78rem; font-weight: 700; color: v
 .tile.shake { animation: shakeAnim 0.3s; }
 @keyframes shakeAnim {
  0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)}
+}
+/* Long-word Spell-Check Repair Mode (Green / Red / Slow Blink) */
+.tile.repair-ok, .preview-chip.repair-ok {
+ background: linear-gradient(145deg, #16a34a, #15803d) !important;
+ color: #ffffff !important;
+ border-color: #166534 !important;
+}
+.tile.repair-err, .preview-chip.repair-err {
+ background: linear-gradient(145deg, #dc2626, #b91c1c) !important;
+ color: #ffffff !important;
+ border-color: #991b1b !important;
+}
+.tile.repair-blink, .preview-chip.repair-blink {
+ animation: repairSlowBlink 1.35s ease-in-out infinite;
+ box-shadow: 0 0 0 3px rgba(254, 202, 202, 0.92), 0 0 12px rgba(239, 68, 68, 0.78) !important;
+ position: relative;
+ z-index: 2;
+}
+@keyframes repairSlowBlink {
+ 0%, 100% { opacity: 1; transform: scale(1.06); }
+ 50% { opacity: 0.42; transform: scale(0.97); }
+}
+/* Floating Bottom-Right Up / Down Scroll Arrows */
+.scroll-fab-wrap {
+ position: fixed;
+ right: max(12px, calc(50% - 268px));
+ bottom: calc(84px + var(--safe-bottom));
+ z-index: 45;
+ display: flex;
+ flex-direction: column;
+ gap: 7px;
+ opacity: 0;
+ pointer-events: none;
+ transform: translateY(8px);
+ transition: opacity 0.2s ease, transform 0.2s ease, bottom 0.22s ease;
+}
+.scroll-fab-wrap.show {
+ opacity: 1;
+ pointer-events: auto;
+ transform: translateY(0);
+}
+body.bottom-nav-collapsed .scroll-fab-wrap {
+ bottom: calc(36px + var(--safe-bottom));
+}
+.scroll-fab-btn {
+ width: 38px;
+ height: 38px;
+ border-radius: 999px;
+ border: 1.5px solid var(--border);
+ background: var(--surface-strong);
+ color: var(--primary);
+ font-size: 0.88rem;
+ font-weight: 900;
+ display: grid;
+ place-items: center;
+ cursor: pointer;
+ box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+ backdrop-filter: blur(8px);
+ transition: transform 0.14s ease, opacity 0.18s ease, background 0.16s ease;
+ -webkit-tap-highlight-color: transparent;
+}
+.scroll-fab-btn:active {
+ transform: scale(0.92);
+}
+.scroll-fab-btn.at-edge {
+ opacity: 0.34;
 }
 
 /* Preview bar */
@@ -1567,8 +1633,8 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <span id="fc-voice-title">🎤 Voice Recitation</span>
  <span class="fc-voice-status" id="fc-voice-status">Ready</span>
  </h3>
- <p class="small-note" id="fc-voice-tip" style="margin:0;">Tap anywhere in the box to place your cursor, then press <strong>Start Dictating</strong> to insert words right at that spot. Manual edits pause dictation automatically.</p>
- <textarea class="fc-voice-textarea" id="fc-voice-input" placeholder="Press Start Dictating and recite the verse from memory, or tap anywhere to edit..."></textarea>
+ <p class="small-note" id="fc-voice-tip" style="margin:0;">Say the <strong>Bible reference first</strong>, followed by the <strong>full verse (or verses)</strong>. Tap anywhere in the box to edit or place your cursor.</p>
+ <textarea class="fc-voice-textarea" id="fc-voice-input" placeholder="Press Start Dictating and say the Bible reference first, followed by the full verse(s)..."></textarea>
  <div class="row" style="margin-top:8px;">
  <button class="btn btn-primary btn-sm" id="fc-voice-rec" type="button">🎤 Start Dictating</button>
  <button class="btn btn-accent btn-sm" id="fc-voice-compare" type="button">✅ Compare</button>
@@ -1594,7 +1660,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v19</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v20</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -1603,7 +1669,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  </div>
 
  <div class="card" id="settings-badges-card">
- <button class="settings-collapse-btn" id="btn-badges-collapse" type="button" aria-expanded="false">
+ <button class="settings-collapse-btn" id="btn-badges-collapse" data-settings-target="settings-badges-body" type="button" aria-expanded="false">
  <span>🏆 Achievements &amp; Badges <span class="pill" id="badges-earned-pill">0 / 0</span></span>
  <span class="settings-chev" aria-hidden="true">▾</span>
  </button>
@@ -1612,17 +1678,26 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  </div>
  </div>
 
- <div class="card">
- <h3>🎨 Themes & Atmosphere</h3>
+ <div class="card" id="settings-themes-card">
+ <button class="settings-collapse-btn" data-settings-target="settings-themes-body" type="button" aria-expanded="false">
+ <span>🎨 Themes &amp; Atmosphere</span>
+ <span class="settings-chev" aria-hidden="true">▾</span>
+ </button>
+ <div class="settings-collapse-body" id="settings-themes-body">
  <div class="chip-row" id="settings-themes"></div>
  <div class="switch-row">
  <span>Ambient Weather Animations</span>
  <input type="checkbox" id="set-ambient" checked>
  </div>
  </div>
+ </div>
 
- <div class="card">
- <h3>🎵 Audio & Soundscapes</h3>
+ <div class="card" id="settings-audio-card">
+ <button class="settings-collapse-btn" data-settings-target="settings-audio-body" type="button" aria-expanded="false">
+ <span>🎵 Audio &amp; Soundscapes</span>
+ <span class="settings-chev" aria-hidden="true">▾</span>
+ </button>
+ <div class="settings-collapse-body" id="settings-audio-body">
  <div class="switch-row">
  <span>Play Chime Sound Effects</span>
  <input type="checkbox" id="set-sfx" checked>
@@ -1647,9 +1722,14 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <label class="field-lbl">Background Volume: <span id="vol-val">35%</span></label>
  <input type="range" id="set-bgm-vol" min="0" max="100" value="35" style="width:100%;">
  </div>
+ </div>
 
- <div class="card">
- <h3>🧩 Gameplay, Clues &amp; Memory Mode</h3>
+ <div class="card" id="settings-gameplay-card">
+ <button class="settings-collapse-btn" data-settings-target="settings-gameplay-body" type="button" aria-expanded="false">
+ <span>🧩 Gameplay, Clues &amp; Memory Mode</span>
+ <span class="settings-chev" aria-hidden="true">▾</span>
+ </button>
+ <div class="settings-collapse-body" id="settings-gameplay-body">
  <div class="switch-row">
  <span>Show 1st Letter/Number in Reference Row</span>
  <input type="checkbox" id="set-hint-ref" checked>
@@ -1662,6 +1742,15 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <span>Break Long Verses into 10-Word Parts</span>
  <input type="checkbox" id="set-chunk-verses" checked>
  </div>
+ <label class="field-lbl">Long-Word Spell Check (6+ Letters)</label>
+ <select id="set-long-spell">
+ <option value="0">Off (Strict — clear immediately)</option>
+ <option value="1">Up to 1 wrong letter</option>
+ <option value="2" selected>Up to 2 wrong letters</option>
+ <option value="3">Up to 3 wrong letters</option>
+ <option value="4">Up to 4 wrong letters</option>
+ <option value="-1">Any number of wrong letters</option>
+ </select>
  <label class="field-lbl">Decoy Letters/Numbers Difficulty</label>
  <select id="set-decoys">
  <option value="2">Light (+2 decoys)</option>
@@ -1690,9 +1779,14 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <button class="chip" data-sweep-pie="wide" type="button">Wide</button>
  </div>
  </div>
+ </div>
 
- <div class="card">
- <h3>💾 Backup & Restore (Verses + All Settings)</h3>
+ <div class="card" id="settings-backup-card">
+ <button class="settings-collapse-btn" data-settings-target="settings-backup-body" type="button" aria-expanded="false">
+ <span>💾 Backup &amp; Restore</span>
+ <span class="settings-chev" aria-hidden="true">▾</span>
+ </button>
+ <div class="settings-collapse-body" id="settings-backup-body">
  <p class="small-note" id="backup-summary"></p>
  <div class="row" style="margin-top:6px;">
  <button class="btn btn-primary btn-sm" id="btn-copy-backup">📋 Copy Backup Text</button>
@@ -1706,25 +1800,40 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <button class="btn btn-accent btn-sm" id="btn-restore-text">📥 Restore from Text</button>
  </div>
  </div>
+ </div>
 
- <div class="card">
- <h3>🔑 Optional Personal API Keys</h3>
+ <div class="card" id="settings-api-card">
+ <button class="settings-collapse-btn" data-settings-target="settings-api-body" type="button" aria-expanded="false">
+ <span>🔑 Optional Personal API Keys</span>
+ <span class="settings-chev" aria-hidden="true">▾</span>
+ </button>
+ <div class="settings-collapse-body" id="settings-api-body">
  <p class="small-note">Optional: store your own personal non-commercial keys locally on this device.</p>
  <label class="field-lbl">ESV API Key (api.esv.org)</label>
  <input type="text" id="set-esv-key" placeholder="Optional personal ESV token">
  <label class="field-lbl">API.Bible Key (scripture.api.bible)</label>
  <input type="text" id="set-apibible-key" placeholder="Optional personal API.Bible key">
  </div>
+ </div>
 
  <div class="card" id="about-card">
- <h3>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v19</span></h3>
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v19</span> • <strong>Build:</strong> Dec 21, 2026</p>
- <p class="small-note" style="margin:0;">Single-rotation Memory mode with Continue on demand and refined Narrow/Medium/Wide pie cutout sizes, blanked single-letter/single-digit Letter Wheel tiles, swipe-up/swipe-down bottom menu, collapsible top controls in Verses, Books, and Cards (with Voice always visible), continue-swiping on the Letter Wheel, per-verse letter color palettes, 5 rotating word-solve chimes, fireworks &amp; Ta-Da! fanfare, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <button class="settings-collapse-btn" data-settings-target="settings-about-body" type="button" aria-expanded="false">
+ <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v20</span></span>
+ <span class="settings-chev" aria-hidden="true">▾</span>
+ </button>
+ <div class="settings-collapse-body" id="settings-about-body">
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v20</span> • <strong>Build:</strong> Dec 24, 2026</p>
+ <p class="small-note" style="margin:0;">Long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic snowflakes (higher-contrast Winter Snowfall), veined autumn leaves, teardrop raindrops, and winged fireflies, collapsible Settings tiles, unified Reference + Verse voice recitation comparator, single-rotation Memory mode, swipeable bottom menu, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ </div>
  </div>
  </section>
  </main>
 
- <div class="bottom-nav-wrap" id="bottom-nav-wrap">
+ <div class="scroll-fab-wrap" id="scroll-fab-wrap" aria-label="Scroll navigation">
+ <button class="scroll-fab-btn" id="btn-scroll-top" type="button" title="Jump to top" aria-label="Jump to top">▲</button>
+ <button class="scroll-fab-btn" id="btn-scroll-bottom" type="button" title="Jump to bottom" aria-label="Jump to bottom">▼</button>
+</div>
+<div class="bottom-nav-wrap" id="bottom-nav-wrap">
  <button class="bottom-nav-handle" id="btn-bottom-nav-toggle" type="button" aria-expanded="true" title="Swipe down to hide, swipe up to show"><span class="bottom-nav-pill-bar" aria-hidden="true"></span><span id="bottom-nav-handle-label"></span></button>
  <nav class="bottom-nav" id="bottom-nav">
  <button class="nav-btn active" data-tab="play"><span class="ico">🎯</span>Verses</button>
@@ -1829,7 +1938,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
 
 <script>
 (() => {
- const APP_VERSION_NUM = 19;
+ const APP_VERSION_NUM = 20;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -1876,7 +1985,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  settings: {
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
  hintRef: true, hintVerse: false, chunkLongVerses: true, fcRevealMode: 'all',
- decoys: 3, wheelScale: 100, spinSec: 11.5, sweepSec: 11.5, sweepPieSize: 'medium', playMode: 'word',
+ longWordSpellMaxWrong: 2, decoys: 3, wheelScale: 100, spinSec: 11.5, sweepSec: 11.5, sweepPieSize: 'medium', playMode: 'word',
  versesSubtab: 'wheel', versesGroup: 'All', versesTopCollapsed: false, versesToolsCollapsed: false, booksTopCollapsed: false, cardsTopCollapsed: false, bottomNavCollapsed: false, verseMapDifficulty: 'medium', verseMapOrderMode: 'order', verseMapHideWords: false, booksSubtab: 'map', booksTestament: 'ot', booksSectionId: 'ot-1', booksSelectedOt: ['ot-1'], booksSelectedNt: ['nt-1'], booksDifficulty: 'medium', booksOrderMode: 'order', booksHideNames: false, booksScrambleScope: 'ot', booksScrambleSelectedOt: ['ot-1', 'ot-2', 'ot-3', 'ot-4', 'ot-5', 'ot-6'], booksScrambleSelectedNt: ['nt-1', 'nt-2', 'nt-3', 'nt-4', 'nt-5'], booksScrambleMode: 'instant',
  esvKey: '', apiBibleKey: ''
  }
@@ -1922,18 +2031,181 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
  }
 
- // ===== AUDIO ENGINE (SFX + 4 Sculpted Soundscapes + Custom MP3/WAV) =====
+ // ===== UPGRADED ACOUSTIC AUDIO ENGINE (LAYERED SFX + STEREO SOUNDSCAPES + REVERB) =====
  let audioCtx = null;
  let bgmMaster = null;
  let bgmTimers = [];
  let bgmNodes = [];
  let customAudioEl = null;
  let customAudioUrl = null;
+ let sharedReverb = null;
+ let shortNoiseBuf = null;
 
  function ensureAudioCtx() {
  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
  if (audioCtx.state === 'suspended') audioCtx.resume();
  return audioCtx;
+ }
+
+ function getReverbNode(ctx) {
+ if (sharedReverb && sharedReverb.context === ctx) return sharedReverb;
+ const len = Math.floor(ctx.sampleRate * 1.15);
+ const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+ for (let ch = 0; ch < 2; ch++) {
+ const d = ir.getChannelData(ch);
+ for (let i = 0; i < len; i++) {
+ const t = i / len;
+ d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.8) * (ch === 0 ? 0.85 : 0.82);
+ }
+ }
+ const conv = ctx.createConvolver();
+ conv.buffer = ir;
+ sharedReverb = conv;
+ return conv;
+ }
+
+ function getShortNoiseBuffer(ctx) {
+ if (shortNoiseBuf && shortNoiseBuf.context === ctx) return shortNoiseBuf;
+ const len = Math.floor(ctx.sampleRate * 0.25);
+ const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+ const d = buf.getChannelData(0);
+ for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+ shortNoiseBuf = buf;
+ return buf;
+ }
+
+ function connectWithPanAndReverb(ctx, node, dest, panVal = 0, wetAmt = 0.22) {
+ let out = node;
+ if (typeof ctx.createStereoPanner === 'function') {
+ const panner = ctx.createStereoPanner();
+ panner.pan.value = Math.max(-1, Math.min(1, panVal));
+ node.connect(panner);
+ out = panner;
+ }
+ out.connect(dest);
+ if (wetAmt > 0) {
+ const wet = ctx.createGain();
+ wet.gain.value = wetAmt;
+ out.connect(wet);
+ wet.connect(getReverbNode(ctx));
+ getReverbNode(ctx).connect(dest);
+ }
+ }
+
+ // Acoustic voice helpers
+ function playWoodKey(ctx, dest, freq, delay = 0, vol = 0.13, pan = 0) {
+ const t = ctx.currentTime + delay;
+ const o1 = ctx.createOscillator();
+ const o2 = ctx.createOscillator();
+ const g = ctx.createGain();
+ o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t);
+ o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 3.98, t);
+ const g2 = ctx.createGain();
+ g2.gain.setValueAtTime(0.28, t);
+ g2.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+ g.gain.setValueAtTime(0.001, t);
+ g.gain.linearRampToValueAtTime(vol, t + 0.004);
+ g.gain.exponentialRampToValueAtTime(0.0008, t + 0.14);
+ o1.connect(g); o2.connect(g2); g2.connect(g);
+ // Subtle wooden mallet knock
+ const ns = ctx.createBufferSource();
+ ns.buffer = getShortNoiseBuffer(ctx);
+ const bp = ctx.createBiquadFilter();
+ bp.type = 'bandpass'; bp.frequency.setValueAtTime(Math.min(2600, freq * 2.4), t); bp.Q.value = 3.2;
+ const ng = ctx.createGain();
+ ng.gain.setValueAtTime(vol * 0.45, t);
+ ng.gain.exponentialRampToValueAtTime(0.0008, t + 0.018);
+ ns.connect(bp); bp.connect(ng); ng.connect(g);
+ connectWithPanAndReverb(ctx, g, dest, pan, 0.14);
+ o1.start(t); o2.start(t); ns.start(t);
+ o1.stop(t + 0.16); o2.stop(t + 0.05); ns.stop(t + 0.03);
+ }
+
+ function playPluckedHarp(ctx, dest, freq, delay = 0, vol = 0.12, dur = 0.9, pan = 0, wet = 0.30) {
+ const t = ctx.currentTime + delay;
+ const o1 = ctx.createOscillator();
+ const o2 = ctx.createOscillator();
+ o1.type = 'triangle'; o1.frequency.setValueAtTime(freq, t);
+ o2.type = 'sawtooth'; o2.frequency.setValueAtTime(freq * 2, t);
+ const g2 = ctx.createGain(); g2.gain.value = 0.22;
+ const flt = ctx.createBiquadFilter();
+ flt.type = 'lowpass';
+ flt.frequency.setValueAtTime(Math.min(5800, freq * 7.5), t);
+ flt.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.4), t + dur * 0.55);
+ const g = ctx.createGain();
+ g.gain.setValueAtTime(0.0008, t);
+ g.gain.linearRampToValueAtTime(vol, t + 0.006);
+ g.gain.exponentialRampToValueAtTime(0.0007, t + dur);
+ o1.connect(flt); o2.connect(g2); g2.connect(flt); flt.connect(g);
+ connectWithPanAndReverb(ctx, g, dest, pan, wet);
+ o1.start(t); o2.start(t);
+ o1.stop(t + dur + 0.04); o2.stop(t + dur + 0.04);
+ }
+
+ function playFeltPiano(ctx, dest, freq, delay = 0, vol = 0.12, dur = 1.6, pan = 0, wet = 0.26) {
+ const t = ctx.currentTime + delay;
+ const o1 = ctx.createOscillator();
+ const o2 = ctx.createOscillator();
+ const o3 = ctx.createOscillator();
+ o1.type = 'triangle'; o1.frequency.setValueAtTime(freq, t);
+ o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 1.0018, t); // warm double-string shimmer
+ o3.type = 'sine'; o3.frequency.setValueAtTime(freq * 2, t);
+ const g3 = ctx.createGain();
+ g3.gain.setValueAtTime(0.24, t);
+ g3.gain.exponentialRampToValueAtTime(0.01, t + dur * 0.45);
+ const flt = ctx.createBiquadFilter();
+ flt.type = 'lowpass';
+ flt.frequency.setValueAtTime(Math.min(3400, freq * 5.2), t);
+ flt.frequency.exponentialRampToValueAtTime(Math.max(360, freq * 1.35), t + dur * 0.65);
+ const g = ctx.createGain();
+ g.gain.setValueAtTime(0.0008, t);
+ g.gain.linearRampToValueAtTime(vol, t + 0.014);
+ g.gain.exponentialRampToValueAtTime(vol * 0.42, t + 0.22);
+ g.gain.exponentialRampToValueAtTime(0.0007, t + dur);
+ o1.connect(flt); o2.connect(flt); o3.connect(g3); g3.connect(flt); flt.connect(g);
+ connectWithPanAndReverb(ctx, g, dest, pan, wet);
+ o1.start(t); o2.start(t); o3.start(t);
+ o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05); o3.stop(t + dur + 0.05);
+ }
+
+ function playCrystalBell(ctx, dest, freq, delay = 0, vol = 0.095, dur = 0.85, pan = 0) {
+ const t = ctx.currentTime + delay;
+ const ratios = [1, 2.756, 5.404];
+ const gains = [1, 0.26, 0.09];
+ const master = ctx.createGain();
+ master.gain.setValueAtTime(0.0008, t);
+ master.gain.linearRampToValueAtTime(vol, t + 0.006);
+ master.gain.exponentialRampToValueAtTime(0.0006, t + dur);
+ ratios.forEach((r, idx) => {
+ const o = ctx.createOscillator();
+ const og = ctx.createGain();
+ o.type = 'sine';
+ o.frequency.setValueAtTime(freq * r, t);
+ og.gain.setValueAtTime(gains[idx], t);
+ og.gain.exponentialRampToValueAtTime(0.001, t + dur / (idx + 1));
+ o.connect(og); og.connect(master);
+ o.start(t); o.stop(t + dur + 0.04);
+ });
+ connectWithPanAndReverb(ctx, master, dest, pan, 0.34);
+ }
+
+ function playKalimbaTine(ctx, dest, freq, delay = 0, vol = 0.12, pan = 0) {
+ const t = ctx.currentTime + delay;
+ const o1 = ctx.createOscillator();
+ const o2 = ctx.createOscillator();
+ o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t);
+ o2.type = 'sine'; o2.frequency.setValueAtTime(freq * 2.92, t);
+ const g2 = ctx.createGain();
+ g2.gain.setValueAtTime(0.32, t);
+ g2.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+ const g = ctx.createGain();
+ g.gain.setValueAtTime(0.0008, t);
+ g.gain.linearRampToValueAtTime(vol, t + 0.004);
+ g.gain.exponentialRampToValueAtTime(0.0008, t + 0.42);
+ o1.connect(g); o2.connect(g2); g2.connect(g);
+ connectWithPanAndReverb(ctx, g, dest, pan, 0.22);
+ o1.start(t); o2.start(t);
+ o1.stop(t + 0.45); o2.stop(t + 0.07);
  }
 
  let wordChimeIdx = 0;
@@ -1942,71 +2214,73 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (!state.settings.sfx) return;
  try {
  const ctx = ensureAudioCtx();
- const now = ctx.currentTime;
- const playTone = (freq, dur, delay = 0, vol = 0.12, wave = 'sine') => {
- const o = ctx.createOscillator();
- const g = ctx.createGain();
- o.type = wave; o.frequency.setValueAtTime(freq, now + delay);
- g.gain.setValueAtTime(0.001, now + delay);
- g.gain.exponentialRampToValueAtTime(vol, now + delay + 0.015);
- g.gain.exponentialRampToValueAtTime(0.0008, now + delay + dur);
- o.connect(g); g.connect(ctx.destination);
- o.start(now + delay); o.stop(now + delay + dur + 0.02);
- };
+ const dest = ctx.destination;
  if (type === 'tap') {
- playTone(523.25 + (typedChars.length * 42), 0.09, 0, 0.09, 'triangle');
+ // Soft wooden-key / marimba tap
+ const pent = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
+ const f = pent[typedChars.length % pent.length];
+ playWoodKey(ctx, dest, f, 0, 0.11, ((typedChars.length % 5) - 2) * 0.12);
  } else if (type === 'word') {
- // Rotate through 5 distinct, pleasant word-completion sounds
+ // Rotate through 5 distinct acoustic instruments
  const style = wordChimeIdx % 5;
  wordChimeIdx++;
  if (style === 0) {
- // Bright C-major chime
- playTone(523.25, 0.16, 0, 0.12, 'sine');
- playTone(659.25, 0.18, 0.07, 0.12, 'sine');
- playTone(783.99, 0.25, 0.14, 0.13, 'sine');
+ // Acoustic Harp Roll (C major)
+ playPluckedHarp(ctx, dest, 523.25, 0.00, 0.11, 0.65, -0.25);
+ playPluckedHarp(ctx, dest, 659.25, 0.055, 0.11, 0.70, 0.0);
+ playPluckedHarp(ctx, dest, 783.99, 0.11, 0.12, 0.80, 0.25);
  } else if (style === 1) {
- // Warm marimba pluck (F-major)
- playTone(349.23, 0.13, 0, 0.13, 'triangle');
- playTone(440.00, 0.15, 0.06, 0.13, 'triangle');
- playTone(523.25, 0.24, 0.12, 0.14, 'triangle');
+ // Wooden Marimba (F major)
+ playWoodKey(ctx, dest, 349.23, 0.00, 0.14, -0.2);
+ playWoodKey(ctx, dest, 440.00, 0.065, 0.14, 0.0);
+ playWoodKey(ctx, dest, 523.25, 0.13, 0.15, 0.2);
  } else if (style === 2) {
- // Gentle harp flourish (G-major roll)
- playTone(392.00, 0.18, 0, 0.10, 'sine');
- playTone(493.88, 0.19, 0.045, 0.10, 'sine');
- playTone(587.33, 0.21, 0.09, 0.11, 'triangle');
- playTone(783.99, 0.30, 0.135, 0.12, 'sine');
+ // Crystal Wind Chime (G major)
+ playCrystalBell(ctx, dest, 587.33, 0.00, 0.085, 0.70, -0.28);
+ playCrystalBell(ctx, dest, 783.99, 0.07, 0.09, 0.80, 0.0);
+ playCrystalBell(ctx, dest, 987.77, 0.14, 0.085, 0.90, 0.28);
  } else if (style === 3) {
- // Sparkling bell interval (D5 -> A5 -> D6)
- playTone(587.33, 0.20, 0, 0.11, 'sine');
- playTone(880.00, 0.24, 0.075, 0.11, 'sine');
- playTone(1174.66, 0.32, 0.14, 0.09, 'triangle');
+ // Warm Kalimba (D major)
+ playKalimbaTine(ctx, dest, 587.33, 0.00, 0.12, -0.22);
+ playKalimbaTine(ctx, dest, 739.99, 0.06, 0.12, 0.0);
+ playKalimbaTine(ctx, dest, 880.00, 0.12, 0.13, 0.22);
  } else {
- // Uplifting pentatonic sparkle
- playTone(659.25, 0.14, 0, 0.11, 'triangle');
- playTone(783.99, 0.16, 0.06, 0.11, 'sine');
- playTone(880.00, 0.18, 0.12, 0.11, 'sine');
- playTone(1046.50, 0.28, 0.18, 0.12, 'sine');
+ // Celesta Bell Flourish (Pentatonic)
+ playCrystalBell(ctx, dest, 659.25, 0.00, 0.08, 0.55, -0.3);
+ playCrystalBell(ctx, dest, 783.99, 0.055, 0.085, 0.65, -0.1);
+ playCrystalBell(ctx, dest, 880.00, 0.11, 0.085, 0.72, 0.1);
+ playCrystalBell(ctx, dest, 1046.50, 0.165, 0.09, 0.88, 0.3);
  }
  } else if (type === 'token') {
- playTone(880, 0.14, 0, 0.12, 'sine');
- playTone(1174.66, 0.22, 0.06, 0.13, 'sine');
+ playCrystalBell(ctx, dest, 880.00, 0.00, 0.09, 0.55, -0.2);
+ playCrystalBell(ctx, dest, 1318.51, 0.075, 0.095, 0.75, 0.2);
  } else if (type === 'win') {
- // Celebratory two-beat "Ta-Da!" fanfare with shimmering sparkle
- // "Ta-" pickup beat
- playTone(392.00, 0.11, 0.00, 0.13, 'triangle');
- playTone(523.25, 0.11, 0.00, 0.11, 'sine');
- // "-DA!" full resonant major chord
- playTone(261.63, 0.85, 0.13, 0.12, 'triangle');
- playTone(523.25, 0.85, 0.13, 0.14, 'triangle');
- playTone(659.25, 0.85, 0.13, 0.13, 'sine');
- playTone(783.99, 0.85, 0.13, 0.13, 'sine');
- playTone(1046.50, 0.90, 0.14, 0.12, 'sine');
- // Shimmering high sparkle
- playTone(1318.51, 0.30, 0.22, 0.07, 'sine');
- playTone(1567.98, 0.32, 0.29, 0.065, 'sine');
- playTone(2093.00, 0.42, 0.36, 0.06, 'sine');
+ // Warm acoustic "Ta-Da!" fanfare: felt-piano chord swell + harp glissando + celesta sparkle
+ playFeltPiano(ctx, dest, 392.00, 0.00, 0.12, 0.30, -0.2, 0.28);
+ playFeltPiano(ctx, dest, 523.25, 0.00, 0.11, 0.30, 0.2, 0.28);
+ // "-DA!" resonant major chord
+ playFeltPiano(ctx, dest, 261.63, 0.14, 0.13, 1.45, -0.35, 0.35);
+ playFeltPiano(ctx, dest, 523.25, 0.14, 0.13, 1.45, -0.12, 0.35);
+ playFeltPiano(ctx, dest, 659.25, 0.14, 0.12, 1.45, 0.12, 0.35);
+ playFeltPiano(ctx, dest, 783.99, 0.14, 0.12, 1.45, 0.35, 0.35);
+ // Harp sparkle roll
+ playPluckedHarp(ctx, dest, 1046.50, 0.18, 0.10, 1.1, -0.25, 0.38);
+ playCrystalBell(ctx, dest, 1318.51, 0.26, 0.075, 0.95, 0.0);
+ playCrystalBell(ctx, dest, 1567.98, 0.34, 0.07, 1.05, 0.25);
+ playCrystalBell(ctx, dest, 2093.00, 0.42, 0.06, 1.15, 0.0);
  } else if (type === 'err') {
- playTone(185, 0.14, 0, 0.08, 'sawtooth');
+ // Gentle muted woodblock thud (no harsh buzz)
+ const t = ctx.currentTime;
+ const o = ctx.createOscillator();
+ const g = ctx.createGain();
+ o.type = 'sine';
+ o.frequency.setValueAtTime(215, t);
+ o.frequency.exponentialRampToValueAtTime(138, t + 0.095);
+ g.gain.setValueAtTime(0.001, t);
+ g.gain.linearRampToValueAtTime(0.13, t + 0.006);
+ g.gain.exponentialRampToValueAtTime(0.0008, t + 0.115);
+ o.connect(g); g.connect(dest);
+ o.start(t); o.stop(t + 0.13);
  }
  } catch (e) {}
  }
@@ -2150,73 +2424,105 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  const ctx = ensureAudioCtx();
  bgmMaster = ctx.createGain();
  bgmMaster.gain.setValueAtTime(0.001, ctx.currentTime);
- bgmMaster.gain.linearRampToValueAtTime(vol * 0.55, ctx.currentTime + 0.8);
+ bgmMaster.gain.linearRampToValueAtTime(vol * 0.58, ctx.currentTime + 0.9);
  bgmMaster.connect(ctx.destination);
  bgmNodes.push(bgmMaster);
 
  if (track === 'rain') {
- // Soft rain bed + distinct discrete raindrop clicks
- const bufLen = ctx.sampleRate * 3;
- const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
- const data = buf.getChannelData(0);
- let b0 = 0;
- for (let i = 0; i < bufLen; i++) { b0 = 0.92 * b0 + (Math.random() * 2 - 1) * 0.08; data[i] = b0; }
+ // Layered stereo rainfall (independent L/R pink-brown noise + gentle breeze swell + natural splash bursts)
+ const bufLen = ctx.sampleRate * 4;
+ const buf = ctx.createBuffer(2, bufLen, ctx.sampleRate);
+ for (let ch = 0; ch < 2; ch++) {
+ const data = buf.getChannelData(ch);
+ let b0 = 0, b1 = 0, b2 = 0;
+ for (let i = 0; i < bufLen; i++) {
+ const w = Math.random() * 2 - 1;
+ b0 = 0.997 * b0 + w * 0.029;
+ b1 = 0.985 * b1 + w * 0.032;
+ b2 = 0.950 * b2 + w * 0.048;
+ data[i] = (b0 + b1 + b2 + w * 0.035) * 0.65;
+ }
+ }
  const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
- const flt = ctx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1100; flt.Q.value = 0.7;
- const g = ctx.createGain(); g.gain.value = 0.28;
- src.connect(flt); flt.connect(g); g.connect(bgmMaster); src.start();
- bgmNodes.push(src, flt, g);
+ const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1850;
+ const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 180;
+ const lfo = ctx.createOscillator(); lfo.frequency.value = 0.11;
+ const lfoGain = ctx.createGain(); lfoGain.gain.value = 420;
+ lfo.connect(lfoGain); lfoGain.connect(lp.frequency);
+ const bedGain = ctx.createGain(); bedGain.gain.value = 0.34;
+ src.connect(hp); hp.connect(lp); lp.connect(bedGain); bedGain.connect(bgmMaster);
+ src.start(); lfo.start();
+ bgmNodes.push(src, hp, lp, lfo, lfoGain, bedGain);
 
+ // Natural noise-burst droplet splashes panned across stereo field
  const dropTimer = setInterval(() => {
  if (!state.settings.bgm) return;
  const now = ctx.currentTime;
- const count = 1 + Math.floor(Math.random() * 3);
+ const count = 1 + Math.floor(Math.random() * 2);
  for (let k = 0; k < count; k++) {
- const delay = Math.random() * 0.22;
- const o = ctx.createOscillator();
+ const delay = Math.random() * 0.24;
+ const ns = ctx.createBufferSource();
+ ns.buffer = getShortNoiseBuffer(ctx);
+ const bp = ctx.createBiquadFilter();
+ bp.type = 'bandpass';
+ bp.frequency.setValueAtTime(1600 + Math.random() * 2600, now + delay);
+ bp.Q.value = 3.5 + Math.random() * 3.0;
  const dg = ctx.createGain();
- const f = 1400 + Math.random() * 2200;
- o.type = 'sine'; o.frequency.setValueAtTime(f, now + delay);
- o.frequency.exponentialRampToValueAtTime(f * 0.45, now + delay + 0.025);
- dg.gain.setValueAtTime(0.001, now + delay);
- dg.gain.linearRampToValueAtTime(0.05 + Math.random() * 0.06, now + delay + 0.004);
- dg.gain.exponentialRampToValueAtTime(0.0005, now + delay + 0.03);
- o.connect(dg); dg.connect(bgmMaster);
- o.start(now + delay); o.stop(now + delay + 0.035);
+ dg.gain.setValueAtTime(0.0005, now + delay);
+ dg.gain.linearRampToValueAtTime(0.055 + Math.random() * 0.055, now + delay + 0.003);
+ dg.gain.exponentialRampToValueAtTime(0.0005, now + delay + 0.032 + Math.random() * 0.02);
+ ns.connect(bp); bp.connect(dg);
+ connectWithPanAndReverb(ctx, dg, bgmMaster, (Math.random() * 2 - 1) * 0.78, 0.18);
+ ns.start(now + delay); ns.stop(now + delay + 0.06);
  }
- }, 140);
+ }, 185);
  bgmTimers.push(dropTimer);
  } else if (track === 'brook') {
- // Gentle low water flow + upward pitch-sweeping bubbles
- const bufLen = ctx.sampleRate * 3;
- const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
- const data = buf.getChannelData(0);
- let b0 = 0;
- for (let i = 0; i < bufLen; i++) { b0 = 0.96 * b0 + (Math.random() * 2 - 1) * 0.04; data[i] = b0; }
+ // Flowing stereo mountain stream + soft organic water-bubble pops
+ const bufLen = ctx.sampleRate * 4;
+ const buf = ctx.createBuffer(2, bufLen, ctx.sampleRate);
+ for (let ch = 0; ch < 2; ch++) {
+ const data = buf.getChannelData(ch);
+ let b0 = 0, b1 = 0;
+ for (let i = 0; i < bufLen; i++) {
+ const w = Math.random() * 2 - 1;
+ b0 = 0.992 * b0 + w * 0.035;
+ b1 = 0.960 * b1 + w * 0.045;
+ data[i] = (b0 * 1.1 + b1 * 0.85);
+ }
+ }
  const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
- const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 520;
- const g = ctx.createGain(); g.gain.value = 0.35;
- src.connect(flt); flt.connect(g); g.connect(bgmMaster); src.start();
- bgmNodes.push(src, flt, g);
+ const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 780;
+ const lfo = ctx.createOscillator(); lfo.frequency.value = 0.23;
+ const lfoGain = ctx.createGain(); lfoGain.gain.value = 210;
+ lfo.connect(lfoGain); lfoGain.connect(lp.frequency);
+ const bedGain = ctx.createGain(); bedGain.gain.value = 0.42;
+ src.connect(lp); lp.connect(bedGain); bedGain.connect(bgmMaster);
+ src.start(); lfo.start();
+ bgmNodes.push(src, lp, lfo, lfoGain, bedGain);
 
  const bubTimer = setInterval(() => {
  if (!state.settings.bgm) return;
  const now = ctx.currentTime;
- const o = ctx.createOscillator();
+ const ns = ctx.createBufferSource();
+ ns.buffer = getShortNoiseBuffer(ctx);
+ const bp = ctx.createBiquadFilter();
+ bp.type = 'bandpass';
+ const f0 = 380 + Math.random() * 520;
+ bp.frequency.setValueAtTime(f0, now);
+ bp.frequency.exponentialRampToValueAtTime(f0 * 1.75, now + 0.065);
+ bp.Q.value = 9.5;
  const bg = ctx.createGain();
- const f0 = 320 + Math.random() * 480;
- o.type = 'sine';
- o.frequency.setValueAtTime(f0, now);
- o.frequency.exponentialRampToValueAtTime(f0 * 2.1, now + 0.055);
- bg.gain.setValueAtTime(0.001, now);
- bg.gain.linearRampToValueAtTime(0.08 + Math.random() * 0.07, now + 0.015);
- bg.gain.exponentialRampToValueAtTime(0.0005, now + 0.065);
- o.connect(bg); bg.connect(bgmMaster);
- o.start(now); o.stop(now + 0.07);
- }, 170);
+ bg.gain.setValueAtTime(0.0005, now);
+ bg.gain.linearRampToValueAtTime(0.085 + Math.random() * 0.06, now + 0.012);
+ bg.gain.exponentialRampToValueAtTime(0.0005, now + 0.075);
+ ns.connect(bp); bp.connect(bg);
+ connectWithPanAndReverb(ctx, bg, bgmMaster, (Math.random() * 2 - 1) * 0.65, 0.22);
+ ns.start(now); ns.stop(now + 0.085);
+ }, 210);
  bgmTimers.push(bubTimer);
  } else if (track === 'piano') {
- // Soft classical piano arpeggios
+ // Multi-harmonic felt-piano progression with stereo spread and warm room sustain
  const chords = [
  [261.63, 329.63, 392.00, 493.88],
  [220.00, 261.63, 329.63, 392.00],
@@ -2228,41 +2534,29 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (!state.settings.bgm) return;
  const chord = chords[Math.floor(step / 4) % chords.length];
  const freq = chord[step % 4] * (step % 8 === 7 ? 2 : 1);
- const now = ctx.currentTime;
- const o = ctx.createOscillator();
- const o2 = ctx.createOscillator();
- const g = ctx.createGain();
- o.type = 'triangle'; o2.type = 'sine';
- o.frequency.value = freq; o2.frequency.value = freq * 2;
- g.gain.setValueAtTime(0.001, now);
- g.gain.linearRampToValueAtTime(0.16, now + 0.04);
- g.gain.exponentialRampToValueAtTime(0.0008, now + 2.2);
- o.connect(g); o2.connect(g); g.connect(bgmMaster);
- o.start(now); o2.start(now); o.stop(now + 2.3); o2.stop(now + 2.3);
+ const pan = ((step % 4) - 1.5) * 0.22;
+ playFeltPiano(ctx, bgmMaster, freq, 0, 0.20, 2.35, pan, 0.34);
+ if (step % 4 === 0) {
+ playFeltPiano(ctx, bgmMaster, chord[0] * 0.5, 0, 0.14, 2.8, -0.32, 0.30);
+ }
  step++;
  };
  playNote();
- bgmTimers.push(setInterval(playNote, 900));
+ bgmTimers.push(setInterval(playNote, 960));
  } else if (track === 'harp') {
- // Gentle pentatonic harp plucks
+ // Plucked-string acoustic harp with stereo arpeggio spread
  const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
  let idx = 0;
  const pluck = () => {
  if (!state.settings.bgm) return;
- const freq = scale[(idx * 3 + Math.floor(Math.random() * 2)) % scale.length];
- const now = ctx.currentTime;
- const o = ctx.createOscillator();
- const g = ctx.createGain();
- o.type = 'sine'; o.frequency.value = freq;
- g.gain.setValueAtTime(0.001, now);
- g.gain.linearRampToValueAtTime(0.18, now + 0.012);
- g.gain.exponentialRampToValueAtTime(0.0007, now + 1.8);
- o.connect(g); g.connect(bgmMaster);
- o.start(now); o.stop(now + 1.9);
+ const noteIdx = (idx * 3 + Math.floor(Math.random() * 2)) % scale.length;
+ const freq = scale[noteIdx];
+ const pan = ((noteIdx / (scale.length - 1)) - 0.5) * 0.9;
+ playPluckedHarp(ctx, bgmMaster, freq, 0, 0.18, 2.0, pan, 0.36);
  idx++;
  };
  pluck();
- bgmTimers.push(setInterval(pluck, 650));
+ bgmTimers.push(setInterval(pluck, 680));
  }
  }
 
@@ -2271,59 +2565,227 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  else if (state.settings.bgm) startBGM();
  });
 
- // ===== AMBIENT CANVAS ANIMATIONS =====
+ // ===== REALISTIC AMBIENT CANVAS ANIMATIONS =====
  const canvas = $('ambient-canvas');
  const ctx2d = canvas.getContext('2d');
  let particles = [];
+ let rainRipples = [];
  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
- window.addEventListener('resize', () => { resizeCanvas(); if (puzzle) renderWheel(); });
- window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); if (puzzle) renderWheel(); }, 180));
+ window.addEventListener('resize', () => { resizeCanvas(); if (puzzle) renderWheel(); if (typeof updateScrollFabs === 'function') updateScrollFabs(); });
+ window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); if (puzzle) renderWheel(); if (typeof updateScrollFabs === 'function') updateScrollFabs(); }, 180));
  resizeCanvas();
+
+ function drawSnowflake(ctx, radius, alpha) {
+ ctx.save();
+ ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+ ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.85})`;
+ ctx.lineWidth = Math.max(1.0, radius * 0.13);
+ ctx.lineCap = 'round';
+ ctx.shadowColor = 'rgba(15, 23, 42, 0.34)';
+ ctx.shadowBlur = 4;
+ for (let i = 0; i < 6; i++) {
+ ctx.save();
+ ctx.rotate((Math.PI / 3) * i);
+ ctx.beginPath();
+ ctx.moveTo(0, 0);
+ ctx.lineTo(0, -radius);
+ ctx.stroke();
+ // Two pairs of delicate V-branches
+ const b1 = radius * 0.42, b1Len = radius * 0.28;
+ const b2 = radius * 0.72, b2Len = radius * 0.22;
+ ctx.beginPath();
+ ctx.moveTo(0, -b1); ctx.lineTo(-b1Len * 0.72, -b1 - b1Len * 0.68);
+ ctx.moveTo(0, -b1); ctx.lineTo(b1Len * 0.72, -b1 - b1Len * 0.68);
+ ctx.moveTo(0, -b2); ctx.lineTo(-b2Len * 0.72, -b2 - b2Len * 0.68);
+ ctx.moveTo(0, -b2); ctx.lineTo(b2Len * 0.72, -b2 - b2Len * 0.68);
+ ctx.stroke();
+ ctx.restore();
+ }
+ ctx.beginPath();
+ ctx.arc(0, 0, Math.max(1.2, radius * 0.14), 0, Math.PI * 2);
+ ctx.fill();
+ ctx.restore();
+ }
+
+ function drawAutumnLeaf(ctx, size, color, variant, alpha) {
+ ctx.save();
+ ctx.globalAlpha = alpha;
+ ctx.fillStyle = color;
+ ctx.strokeStyle = 'rgba(69, 26, 3, 0.42)';
+ ctx.lineWidth = Math.max(0.8, size * 0.08);
+ if (variant === 0) {
+ // 3-lobed maple-style autumn leaf
+ ctx.beginPath();
+ ctx.moveTo(0, size * 0.85);
+ ctx.quadraticCurveTo(-size * 0.45, size * 0.55, -size * 0.92, size * 0.15);
+ ctx.quadraticCurveTo(-size * 0.55, 0, -size * 0.68, -size * 0.42);
+ ctx.quadraticCurveTo(-size * 0.28, -size * 0.22, 0, -size * 1.0);
+ ctx.quadraticCurveTo(size * 0.28, -size * 0.22, size * 0.68, -size * 0.42);
+ ctx.quadraticCurveTo(size * 0.55, 0, size * 0.92, size * 0.15);
+ ctx.quadraticCurveTo(size * 0.45, size * 0.55, 0, size * 0.85);
+ ctx.closePath();
+ ctx.fill();
+ } else {
+ // Classic pointed birch/oak leaf
+ ctx.beginPath();
+ ctx.moveTo(0, size * 0.9);
+ ctx.bezierCurveTo(-size * 0.75, size * 0.35, -size * 0.65, -size * 0.45, 0, -size * 1.0);
+ ctx.bezierCurveTo(size * 0.65, -size * 0.45, size * 0.75, size * 0.35, 0, size * 0.9);
+ ctx.closePath();
+ ctx.fill();
+ }
+ // Stem & center vein
+ ctx.beginPath();
+ ctx.moveTo(0, size * 1.25);
+ ctx.lineTo(0, -size * 0.72);
+ ctx.moveTo(0, size * 0.2); ctx.lineTo(-size * 0.36, -size * 0.12);
+ ctx.moveTo(0, size * 0.2); ctx.lineTo(size * 0.36, -size * 0.12);
+ ctx.stroke();
+ ctx.restore();
+ }
+
+ function drawRaindrop(ctx, len, alpha) {
+ ctx.save();
+ const w = len * 0.30;
+ ctx.fillStyle = `rgba(14, 165, 233, ${alpha})`;
+ ctx.beginPath();
+ ctx.moveTo(0, -len * 0.65);
+ ctx.bezierCurveTo(w * 0.95, -len * 0.05, w, len * 0.45, 0, len * 0.55);
+ ctx.bezierCurveTo(-w, len * 0.45, -w * 0.95, -len * 0.05, 0, -len * 0.65);
+ ctx.closePath();
+ ctx.fill();
+ // Subtle glossy highlight inside drop
+ ctx.fillStyle = `rgba(255, 255, 255, ${alpha * 0.72})`;
+ ctx.beginPath();
+ ctx.ellipse(-w * 0.24, len * 0.08, w * 0.16, len * 0.16, -0.18, 0, Math.PI * 2);
+ ctx.fill();
+ ctx.restore();
+ }
+
+ function drawFirefly(ctx, size, glow, wingPhase) {
+ ctx.save();
+ // Soft pulsing golden radial halo
+ const haloR = size * (3.6 + glow * 2.2);
+ const grad = ctx.createRadialGradient(0, size * 0.35, 0.5, 0, size * 0.35, haloR);
+ grad.addColorStop(0, `rgba(254, 240, 138, ${0.85 * glow})`);
+ grad.addColorStop(0.35, `rgba(250, 204, 21, ${0.42 * glow})`);
+ grad.addColorStop(1, 'rgba(250, 204, 21, 0)');
+ ctx.fillStyle = grad;
+ ctx.beginPath();
+ ctx.arc(0, size * 0.35, haloR, 0, Math.PI * 2);
+ ctx.fill();
+ // Translucent fluttering wings
+ const wingSpread = 0.55 + 0.45 * Math.sin(wingPhase);
+ ctx.fillStyle = `rgba(255, 255, 255, ${0.32 + 0.18 * glow})`;
+ ctx.save();
+ ctx.rotate(-0.45 - wingSpread * 0.55);
+ ctx.beginPath(); ctx.ellipse(-size * 0.55, -size * 0.15, size * 0.65, size * 0.26, -0.2, 0, Math.PI * 2); ctx.fill();
+ ctx.restore();
+ ctx.save();
+ ctx.rotate(0.45 + wingSpread * 0.55);
+ ctx.beginPath(); ctx.ellipse(size * 0.55, -size * 0.15, size * 0.65, size * 0.26, 0.2, 0, Math.PI * 2); ctx.fill();
+ ctx.restore();
+ // Tiny firefly body & glowing lantern tail
+ ctx.fillStyle = '#451a03';
+ ctx.beginPath(); ctx.ellipse(0, -size * 0.22, size * 0.26, size * 0.38, 0, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = `rgba(254, 240, 138, ${0.7 + 0.3 * glow})`;
+ ctx.beginPath(); ctx.arc(0, size * 0.32, size * 0.34, 0, Math.PI * 2); ctx.fill();
+ ctx.restore();
+ }
 
  function initParticles() {
  particles = [];
+ rainRipples = [];
  const th = THEMES.find(t => t.id === state.settings.theme);
  if (!state.settings.ambient || !th || !th.fx) return;
- const count = th.fx === 'rain' ? 55 : 28;
+ const count = th.fx === 'rain' ? 46 : (th.fx === 'snow' ? 34 : (th.fx === 'leaves' ? 24 : 22));
+ const leafColors = ['#c2410c', '#dc2626', '#d97706', '#b45309', '#eab308', '#991b1b'];
  for (let i = 0; i < count; i++) {
+ const r = th.fx === 'snow'
+ ? (6.5 + Math.random() * 8.5)
+ : (th.fx === 'leaves' ? (8 + Math.random() * 7) : (th.fx === 'rain' ? (10 + Math.random() * 7) : (3.2 + Math.random() * 1.8)));
  particles.push({
  x: Math.random() * canvas.width,
  y: Math.random() * canvas.height,
- r: 2 + Math.random() * 4,
- vx: th.fx === 'rain' ? -1.5 : (Math.random() - 0.5) * 0.9,
- vy: th.fx === 'rain' ? 6 + Math.random() * 4 : (th.fx === 'fireflies' ? (Math.random() - 0.5) * 0.6 : 0.7 + Math.random() * 1.2),
+ r,
+ vx: th.fx === 'rain' ? -1.25 : (th.fx === 'fireflies' ? (Math.random() - 0.5) * 0.65 : (Math.random() - 0.5) * 0.65),
+ vy: th.fx === 'rain' ? (5.4 + Math.random() * 3.6) : (th.fx === 'fireflies' ? (Math.random() - 0.5) * 0.55 : (0.55 + Math.random() * 1.05)),
  a: Math.random() * Math.PI * 2,
- c: ['#f97316', '#dc2626', '#eab308', '#d97706'][i % 4]
+ rot: Math.random() * Math.PI * 2,
+ vrot: (Math.random() - 0.5) * (th.fx === 'leaves' ? 0.045 : 0.018),
+ alpha: th.fx === 'snow' ? (0.68 + Math.random() * 0.28) : (th.fx === 'rain' ? (0.36 + Math.random() * 0.24) : (0.74 + Math.random() * 0.22)),
+ variant: i % 2,
+ wing: Math.random() * Math.PI * 2,
+ c: leafColors[i % leafColors.length]
  });
  }
  }
+
  function tickAmbient() {
  ctx2d.clearRect(0, 0, canvas.width, canvas.height);
  const th = THEMES.find(t => t.id === state.settings.theme);
  if (state.settings.ambient && th && th.fx && particles.length) {
  for (const p of particles) {
- p.x += p.vx; p.y += p.vy; p.a += 0.03;
- if (p.y > canvas.height + 10) { p.y = -10; p.x = Math.random() * canvas.width; }
- if (p.y < -10) p.y = canvas.height + 10;
- if (p.x > canvas.width + 10) p.x = -10;
- if (p.x < -10) p.x = canvas.width + 10;
+ p.a += th.fx === 'fireflies' ? 0.035 : 0.025;
+ p.rot += p.vrot;
+ p.wing += 0.42;
+ if (th.fx === 'fireflies') {
+ p.vx += (Math.random() - 0.5) * 0.06;
+ p.vy += (Math.random() - 0.5) * 0.06;
+ p.vx = Math.max(-0.85, Math.min(0.85, p.vx));
+ p.vy = Math.max(-0.75, Math.min(0.75, p.vy));
+ }
+ p.x += p.vx + (th.fx === 'snow' ? Math.sin(p.a) * 0.42 : (th.fx === 'leaves' ? Math.sin(p.a * 1.2) * 0.85 : 0));
+ p.y += p.vy;
+
+ if (p.y > canvas.height + 22) {
+ if (th.fx === 'rain' && rainRipples.length < 10 && Math.random() < 0.22) {
+ rainRipples.push({ x: p.x, y: canvas.height - (18 + Math.random() * 90), r: 2, maxR: 16 + Math.random() * 14, alpha: 0.42 });
+ }
+ p.y = -20; p.x = Math.random() * canvas.width;
+ }
+ if (p.y < -24) p.y = canvas.height + 18;
+ if (p.x > canvas.width + 24) p.x = -20;
+ if (p.x < -24) p.x = canvas.width + 20;
+
  ctx2d.save();
  if (th.fx === 'snow') {
- ctx2d.fillStyle = 'rgba(255,255,255,0.75)';
- ctx2d.beginPath(); ctx2d.arc(p.x + Math.sin(p.a) * 8, p.y, p.r, 0, Math.PI * 2); ctx2d.fill();
+ ctx2d.translate(p.x, p.y);
+ ctx2d.rotate(p.rot);
+ drawSnowflake(ctx2d, p.r, p.alpha);
  } else if (th.fx === 'rain') {
- ctx2d.strokeStyle = 'rgba(14,165,233,0.42)'; ctx2d.lineWidth = 1.4;
- ctx2d.beginPath(); ctx2d.moveTo(p.x, p.y); ctx2d.lineTo(p.x - 3, p.y + 12); ctx2d.stroke();
+ ctx2d.translate(p.x, p.y);
+ ctx2d.rotate(0.18);
+ drawRaindrop(ctx2d, p.r, p.alpha);
  } else if (th.fx === 'leaves') {
- ctx2d.translate(p.x, p.y); ctx2d.rotate(p.a);
- ctx2d.fillStyle = p.c; ctx2d.globalAlpha = 0.7;
- ctx2d.beginPath(); ctx2d.ellipse(0, 0, p.r * 1.6, p.r * 0.9, 0, 0, Math.PI * 2); ctx2d.fill();
+ ctx2d.translate(p.x, p.y);
+ ctx2d.rotate(p.rot);
+ ctx2d.scale(1, 0.72 + 0.28 * Math.cos(p.a * 1.4));
+ drawAutumnLeaf(ctx2d, p.r, p.c, p.variant, p.alpha);
  } else if (th.fx === 'fireflies') {
- const glow = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(p.a * 2));
- ctx2d.fillStyle = `rgba(250, 204, 21, ${glow})`;
- ctx2d.beginPath(); ctx2d.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx2d.fill();
+ const glow = 0.30 + 0.70 * (0.5 + 0.5 * Math.sin(p.a * 1.8));
+ ctx2d.translate(p.x, p.y);
+ drawFirefly(ctx2d, p.r, glow, p.wing);
  }
  ctx2d.restore();
+ }
+ if (th.fx === 'rain' && rainRipples.length) {
+ for (let i = rainRipples.length - 1; i >= 0; i--) {
+ const rp = rainRipples[i];
+ rp.r += 0.55;
+ rp.alpha -= 0.012;
+ if (rp.alpha <= 0.01 || rp.r >= rp.maxR) {
+ rainRipples.splice(i, 1);
+ continue;
+ }
+ ctx2d.save();
+ ctx2d.strokeStyle = `rgba(14, 165, 233, ${rp.alpha})`;
+ ctx2d.lineWidth = 1.2;
+ ctx2d.beginPath();
+ ctx2d.ellipse(rp.x, rp.y, rp.r, rp.r * 0.38, 0, 0, Math.PI * 2);
+ ctx2d.stroke();
+ ctx2d.restore();
+ }
  }
  }
  requestAnimationFrame(tickAmbient);
@@ -2333,6 +2795,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  // ===== PUZZLE ENGINE (Unique-Tile Wheel + Bulletproof Double-Tap & Swipe) =====
  let puzzle = null;
  let typedChars = [];
+ let repairState = null; // { wordIdx, chars, wrongIdxs, activePos }
  let wheelTiles = [];
  let zappedChars = new Set();
 
@@ -2495,6 +2958,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  totalTokens: numTokens, foundTokens: 0, roundPts: 0
  };
  typedChars = [];
+ repairState = null;
  zappedChars.clear();
  $('verse-meta-pill').textContent = `${v.trans || 'CUSTOM'} • ${v.category || 'General'}`;
  if (v.id !== lastPaletteVerseId) {
@@ -2620,6 +3084,15 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (w.solved) {
  tile.textContent = w.target[cIdx];
  tile.classList.add('solved', colorClass);
+ } else if (isPrimary && repairState && repairState.wordIdx === wIdx) {
+ tile.textContent = repairState.chars[cIdx] || '';
+ const isWrong = repairState.wrongIdxs.includes(cIdx);
+ if (isWrong) {
+ tile.classList.add('repair-err');
+ if (cIdx === repairState.activePos) tile.classList.add('repair-blink');
+ } else {
+ tile.classList.add('repair-ok');
+ }
  } else if (isPrimary && cIdx < typedChars.length) {
  tile.textContent = typedChars[cIdx];
  tile.classList.add('filled', colorClass);
@@ -2656,6 +3129,16 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  function renderPreview() {
  const bar = $('preview-bar');
  bar.innerHTML = '';
+ if (repairState) {
+ repairState.chars.forEach((ch, idx) => {
+ const chip = document.createElement('div');
+ const isWrong = repairState.wrongIdxs.includes(idx);
+ chip.className = 'preview-chip ' + (isWrong ? (idx === repairState.activePos ? 'repair-err repair-blink' : 'repair-err') : 'repair-ok');
+ chip.textContent = ch;
+ bar.appendChild(chip);
+ });
+ return;
+ }
  if (!typedChars.length) {
  bar.innerHTML = '<span class="preview-placeholder">Tap or swipe letters on the wheel</span>';
  return;
@@ -2754,22 +3237,82 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  return best;
  }
 
+ function applyRepairChar(ch, el) {
+ if (!repairState || !puzzle) return;
+ const w = puzzle.words[repairState.wordIdx];
+ if (!w) { repairState = null; return; }
+ const pos = repairState.activePos;
+ if (el) {
+ el.classList.add('pressed');
+ setTimeout(() => el.classList.remove('pressed'), 130);
+ }
+ if (ch === w.target[pos]) {
+ repairState.chars[pos] = ch;
+ typedChars[pos] = ch;
+ repairState.wrongIdxs = repairState.wrongIdxs.filter(i => i !== pos);
+ if (repairState.wrongIdxs.length === 0) {
+ const solvedIdx = repairState.wordIdx;
+ repairState = null;
+ solveWord(solvedIdx);
+ return;
+ }
+ repairState.activePos = repairState.wrongIdxs[0];
+ playChime('tap');
+ renderBoard();
+ renderPreview();
+ } else {
+ repairState.chars[pos] = ch;
+ playChime('err');
+ renderBoard();
+ renderPreview();
+ const grp = $('board-card').querySelector('.word-group.active-target');
+ if (grp) {
+ const tiles = grp.querySelectorAll('.tile');
+ if (tiles[pos]) tiles[pos].classList.add('shake');
+ }
+ }
+ }
+
  function checkAutoMatch() {
  const activeIdxs = getActiveIndices();
  if (!activeIdxs.length) return false;
  const str = typedChars.join('');
  const matchedIdx = activeIdxs.find(i => puzzle.words[i].target === str);
  if (matchedIdx !== undefined) {
+ repairState = null;
  solveWord(matchedIdx);
  return true;
  }
  // Check if typed length reached max target length of active words without match
  const maxLen = Math.max(...activeIdxs.map(i => puzzle.words[i].target.length));
  if (typedChars.length >= maxLen) {
+ const primaryIdx = activeIdxs[0];
+ const primaryTarget = puzzle.words[primaryIdx] ? puzzle.words[primaryIdx].target : '';
+ const rawTol = state.settings.longWordSpellMaxWrong;
+ const maxWrong = (rawTol === undefined || rawTol === null) ? 2 : parseInt(rawTol, 10);
+ if (primaryTarget.length > 5 && typedChars.length === primaryTarget.length && maxWrong !== 0) {
+ const wrongIdxs = [];
+ for (let i = 0; i < primaryTarget.length; i++) {
+ if (typedChars[i] !== primaryTarget[i]) wrongIdxs.push(i);
+ }
+ if (wrongIdxs.length > 0 && (maxWrong === -1 || wrongIdxs.length <= maxWrong)) {
+ repairState = {
+ wordIdx: primaryIdx,
+ chars: [...typedChars],
+ wrongIdxs,
+ activePos: wrongIdxs[0]
+ };
+ playChime('err');
+ renderBoard();
+ renderPreview();
+ showToast(`Fix ${wrongIdxs.length} red ${wrongIdxs.length === 1 ? 'letter' : 'letters'} — tap the blinking slot on the wheel`);
+ return false;
+ }
+ }
  playChime('err');
  const grp = $('board-card').querySelector('.word-group.active-target');
  if (grp) { grp.querySelectorAll('.tile').forEach(t => t.classList.add('shake')); }
- setTimeout(() => { typedChars = []; renderBoard(); renderPreview(); }, 280);
+ setTimeout(() => { typedChars = []; repairState = null; renderBoard(); renderPreview(); }, 280);
  }
  return false;
  }
@@ -2778,6 +3321,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  const w = puzzle.words[wIdx];
  w.solved = true;
  typedChars = [];
+ repairState = null;
  let pts = 10;
  if (w.token && !w.token.collected) {
  w.token.collected = true;
@@ -2827,6 +3371,10 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  }
 
  function pushCharTap(ch, el) {
+ if (repairState) {
+ applyRepairChar(ch, el);
+ return;
+ }
  const activeIdxs = getActiveIndices();
  if (!activeIdxs.length) return;
  const maxLen = Math.max(...activeIdxs.map(i => puzzle.words[i].target.length));
@@ -2866,7 +3414,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  });
 
  wheelWrap.addEventListener('pointermove', (e) => {
- if (!ptrActive) return;
+ if (!ptrActive || repairState) return;
  e.preventDefault();
  const wr = wheelWrap.getBoundingClientRect();
  const curX = e.clientX - wr.left, curY = e.clientY - wr.top;
@@ -2910,7 +3458,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  pushCharTap(startTileEl.dataset.ch, startTileEl);
  } else if (isSwiping) {
  const matched = checkAutoMatch();
- if (!matched) {
+ if (!matched && !repairState) {
  // Keep valid prefix so the user can lift and continue swiping (or revert cleanly to swipePrefix on a miss)
  const activeIdxs = getActiveIndices();
  const str = typedChars.join('');
@@ -2939,7 +3487,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  }
  renderWheel();
  };
- $('btn-back').onclick = () => { if (typedChars.length) { typedChars.pop(); renderBoard(); renderPreview(); } };
+ $('btn-back').onclick = () => { if (repairState) { repairState = null; typedChars = []; renderBoard(); renderPreview(); return; } if (typedChars.length) { typedChars.pop(); renderBoard(); renderPreview(); } };
  $('btn-zap').onclick = () => {
  const decoy = wheelTiles.find(t => t.isDecoy && !zappedChars.has(t.ch));
  if (!decoy) return showToast('No decoys left to zap!');
@@ -2949,6 +3497,11 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  showToast(`⚡ Zapped decoy "${decoy.ch}"`);
  };
  $('btn-hint').onclick = () => {
+ if (repairState && puzzle && puzzle.words[repairState.wordIdx]) {
+ const tChar = puzzle.words[repairState.wordIdx].target[repairState.activePos];
+ applyRepairChar(tChar, null);
+ return;
+ }
  const idxs = getActiveIndices();
  if (!idxs.length) return;
  const target = puzzle.words[idxs[0]].target;
@@ -2967,12 +3520,12 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  $('mode-word').onclick = () => {
  state.settings.playMode = 'word';
  $('mode-word').classList.add('active'); $('mode-phrase').classList.remove('active');
- typedChars = []; buildWheelForCurrentStep(); renderBoard(); renderPreview(); saveState();
+ typedChars = []; repairState = null; buildWheelForCurrentStep(); renderBoard(); renderPreview(); saveState();
  };
  $('mode-phrase').onclick = () => {
  state.settings.playMode = 'phrase';
  $('mode-phrase').classList.add('active'); $('mode-word').classList.remove('active');
- typedChars = []; buildWheelForCurrentStep(); renderBoard(); renderPreview(); saveState();
+ typedChars = []; repairState = null; buildWheelForCurrentStep(); renderBoard(); renderPreview(); saveState();
  };
  $('btn-win-view').onclick = () => { $('win-overlay').classList.remove('open'); };
  $('btn-win-replay').onclick = () => { $('win-overlay').classList.remove('open'); startPuzzle(puzzle.verse.id); };
@@ -3392,6 +3945,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  wrap.appendChild(item);
  });
  list.appendChild(wrap);
+ if (typeof updateScrollFabs === 'function') requestAnimationFrame(updateScrollFabs);
  }
  $('lib-search').oninput = renderLibrary;
 
@@ -3780,29 +4334,18 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (diffEl) diffEl.innerHTML = '';
  }
 
- function isCardShowingVerseSide() {
- const card = $('fc-card');
- const flipped = !!(card && card.classList.contains('flipped'));
- return fcRefFirst ? flipped : !flipped;
- }
-
  function syncVoiceModeUI() {
- const showingVerse = isCardShowingVerseSide();
  const titleEl = $('fc-voice-title');
  const tipEl = $('fc-voice-tip');
  const ta = $('fc-voice-input');
  if (titleEl) {
- titleEl.textContent = showingVerse ? '🎤 Voice Reference' : '🎤 Voice Recitation';
+ titleEl.textContent = '🎤 Voice Recitation';
  }
  if (tipEl) {
- tipEl.innerHTML = showingVerse
- ? 'The verse is showing — press <strong>Start Dictating</strong> and say the <strong>Bible reference</strong> from memory (e.g., <em>Philippians chapter 4 verses 6 through 7</em>).'
- : 'Tap anywhere in the box to place your cursor, then press <strong>Start Dictating</strong> to insert words right at that spot. Manual edits pause dictation automatically.';
+ tipEl.innerHTML = 'Say the <strong>Bible reference first</strong>, followed by the <strong>full verse (or verses)</strong>. Tap anywhere in the box to edit or place your cursor.';
  }
  if (ta) {
- ta.placeholder = showingVerse
- ? 'Press Start Dictating and say the Bible reference (e.g., John 3:16 or First Corinthians 13:4)...'
- : 'Press Start Dictating and recite the verse from memory, or tap anywhere to edit...';
+ ta.placeholder = 'Press Start Dictating and say the Bible reference first, followed by the full verse(s)...';
  }
  }
 
@@ -3860,6 +4403,17 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  return out;
  }
 
+ function normalizeBookSynonym(word) {
+ const map = {
+ first: '1', '1st': '1', second: '2', '2nd': '2', third: '3', '3rd': '3',
+ psalms: 'psalm', revelations: 'revelation', proverb: 'proverbs',
+ corinthian: 'corinthians', thessalonian: 'thessalonians', philippian: 'philippians',
+ colossian: 'colossians', ephesian: 'ephesians', galatian: 'galatians',
+ roman: 'romans', hebrew: 'hebrews'
+ };
+ return map[word] || word;
+ }
+
  function tokenizeReferenceForCompare(rawStr) {
  let s = String(rawStr || '')
  .toLowerCase()
@@ -3867,30 +4421,15 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  .replace(/[\u2018\u2019\u0060\x27]/g, '');
 
  s = s
- .replace(/\b(first|1st)\b/g, '1')
- .replace(/\b(second|2nd)\b/g, '2')
- .replace(/\b(third|3rd)\b/g, '3')
  .replace(/\bsong\s+of\s+songs\b/g, 'song of solomon')
  .replace(/\bsongs\s+of\s+solomon\b/g, 'song of solomon')
- .replace(/\bpsalms\b/g, 'psalm')
- .replace(/\brevelations\b/g, 'revelation')
- .replace(/\bproverb\b/g, 'proverbs')
- .replace(/\bcorinthian\b/g, 'corinthians')
- .replace(/\bthessalonian\b/g, 'thessalonians')
- .replace(/\bphilippian\b/g, 'philippians')
- .replace(/\bcolossian\b/g, 'colossians')
- .replace(/\bephesian\b/g, 'ephesians')
- .replace(/\bgalatian\b/g, 'galatians')
- .replace(/\broman\b/g, 'romans')
- .replace(/\bhebrew\b/g, 'hebrews');
+ .replace(/\bsong\s+of\s+solomon\b/g, 'song_of_solomon');
 
  const fillers = new Set(['book', 'of', 'the', 'chapter', 'chapters', 'verse', 'verses', 'v', 'vs', 'to', 'through', 'thru', 'and', 'dash', 'colon', 'hyphen']);
- s = s.replace(/\bsong\s+of\s+solomon\b/g, 'song_of_solomon');
-
  const numExpanded = spokenNumbersToDigits(s);
  const tokens = [];
  numExpanded.forEach(tok => {
- const clean = tok.replace(/[^a-z0-9_]/g, '');
+ const clean = normalizeBookSynonym(tok.replace(/[^a-z0-9_]/g, ''));
  if (!clean) return;
  if (clean === 'song_of_solomon') {
  tokens.push({ raw: 'Song', norm: 'song' });
@@ -3910,6 +4449,71 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  const disp = /^\d+$/.test(t.raw) ? t.raw : (t.raw === 'of' ? 'of' : t.raw.charAt(0).toUpperCase() + t.raw.slice(1));
  return { raw: disp, norm: t.norm };
  });
+ }
+
+ function tokenizeVerseTextForCompare(textStr) {
+ // Split on whitespace AND hyphens/en-dashes/em-dashes so "self-control" matches "self control"
+ const parts = String(textStr || '').trim().split(/[\s\u2013\u2014\-–—]+/);
+ const out = [];
+ for (const raw of parts) {
+ const norm = normalizeCompareWord(raw);
+ if (norm) out.push({ raw, norm });
+ }
+ return out;
+ }
+
+ function tokenizeSpokenRefAndVerse(spokenRaw, targetRefTokens) {
+ // Cleanly parse any leading spoken reference (converting spoken chapter/verse numbers & ignoring filler words like "chapter"/"verse"/"through")
+ // without stripping normal words ("the", "of", "and", etc.) from the verse body.
+ const cleanedLead = String(spokenRaw || '').trim().replace(/:/g, ' ');
+ const rawParts = cleanedLead.split(/[\s\u2013\u2014\-–—]+/).filter(Boolean);
+ const refFillers = new Set(['chapter', 'chapters', 'verse', 'verses', 'v', 'vs', 'through', 'thru', 'to', 'dash', 'colon', 'hyphen']);
+ const refNormSet = new Set(targetRefTokens.map(t => t.norm));
+
+ // Determine how many leading raw words belong to the spoken reference
+ let splitIdx = 0;
+ let refMatched = 0;
+ const scanLimit = Math.min(rawParts.length, targetRefTokens.length + 10);
+ let i = 0;
+ while (i < scanLimit && refMatched < targetRefTokens.length) {
+ const wLow = normalizeCompareWord(rawParts[i]);
+ if (!wLow) { i++; continue; }
+ // Check two-word spoken numbers (e.g., "twenty three") or single spoken number
+ const nextLow = (i + 1 < scanLimit) ? normalizeCompareWord(rawParts[i + 1]) : '';
+ const pairDigits = nextLow ? spokenNumbersToDigits(`${wLow} ${nextLow}`) : [];
+ const singleDigits = spokenNumbersToDigits(wLow);
+ const candNorm = normalizeBookSynonym(singleDigits[0] || wLow);
+
+ if (pairDigits.length === 1 && /^\d+$/.test(pairDigits[0]) && refNormSet.has(pairDigits[0])) {
+ refMatched++;
+ i += 2;
+ splitIdx = i;
+ continue;
+ }
+ if (refNormSet.has(candNorm)) {
+ refMatched++;
+ i++;
+ splitIdx = i;
+ continue;
+ }
+ if (refFillers.has(wLow) || (wLow === 'and' && refMatched > 0 && refMatched < targetRefTokens.length)) {
+ i++;
+ continue;
+ }
+ // Allow "book of" before book name
+ if (refMatched === 0 && (wLow === 'book' || wLow === 'of' || wLow === 'the')) {
+ i++;
+ continue;
+ }
+ // Stop scanning reference prefix once verse body starts
+ break;
+ }
+
+ const refPartStr = rawParts.slice(0, splitIdx).join(' ');
+ const bodyPartStr = rawParts.slice(splitIdx).join(' ');
+ const spokenRefToks = refPartStr ? tokenizeReferenceForCompare(refPartStr) : [];
+ const spokenBodyToks = bodyPartStr ? tokenizeVerseTextForCompare(bodyPartStr) : [];
+ return [...spokenRefToks, ...spokenBodyToks];
  }
 
  function runTokenLcsDiff(targetTokens, spokenTokens) {
@@ -3956,34 +4560,19 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (!v) return;
 
  const spokenRaw = $('fc-voice-input').value.trim();
- const checkingRef = isCardShowingVerseSide();
  if (!spokenRaw) {
- showToast(checkingRef
- ? 'Dictate or type the Bible reference first, then tap Compare.'
- : 'Dictate or type the verse first, then tap Compare.');
+ showToast('Say the Bible reference first, followed by the full verse(s), then tap Compare.');
  return;
  }
 
- let targetTokens, spokenTokens;
- if (checkingRef) {
- targetTokens = buildTargetReferenceTokens(v.ref);
- spokenTokens = tokenizeReferenceForCompare(spokenRaw);
- } else {
- targetTokens = v.text.trim().split(/\s+/).map(raw => ({
- raw,
- norm: normalizeCompareWord(raw)
- })).filter(t => t.norm.length > 0);
- spokenTokens = spokenRaw.split(/\s+/).map(raw => ({
- raw,
- norm: normalizeCompareWord(raw)
- })).filter(t => t.norm.length > 0);
- }
+ const targetRefTokens = buildTargetReferenceTokens(v.ref);
+ const targetVerseTokens = tokenizeVerseTextForCompare(v.text);
+ const targetTokens = [...targetRefTokens, ...targetVerseTokens];
+ const spokenTokens = tokenizeSpokenRefAndVerse(spokenRaw, targetRefTokens);
 
  const res = runTokenLcsDiff(targetTokens, spokenTokens);
 
- $('fc-voice-score-title').textContent = checkingRef
- ? `Reference: ${v.ref} (${res.matchedCount} / ${res.totalTarget} parts)`
- : `${v.ref} — ${res.matchedCount} / ${res.totalTarget} words`;
+ $('fc-voice-score-title').textContent = `${v.ref} — ${res.matchedCount} / ${res.totalTarget} words`;
  $('fc-voice-score-pill').textContent = `${res.pct}% Match`;
 
  const diffEl = $('fc-voice-diff');
@@ -3999,7 +4588,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (res.pct === 100) {
  playChime('win');
  launchFireworks();
- showToast(checkingRef ? '🎉 Exact Reference Match!' : '🎉 100% Exact Verse Match!');
+ showToast('🎉 100% Exact Reference & Verse Match!');
  } else if (res.pct >= 80) {
  playChime('word');
  showToast(`Nice! ${res.pct}% match.`);
@@ -5607,6 +6196,8 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  $('set-hint-ref').checked = !!state.settings.hintRef;
  $('set-hint-verse').checked = !!state.settings.hintVerse;
  $('set-chunk-verses').checked = state.settings.chunkLongVerses !== false;
+ const lsVal = (state.settings.longWordSpellMaxWrong === undefined || state.settings.longWordSpellMaxWrong === null) ? 2 : parseInt(state.settings.longWordSpellMaxWrong, 10);
+ $('set-long-spell').value = String(lsVal);
  $('set-decoys').value = String(state.settings.decoys);
  const ws = parseInt(state.settings.wheelScale, 10) || 100;
  $('set-wheel-scale').value = ws;
@@ -5668,6 +6259,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  $('set-hint-ref').onchange = (e) => { state.settings.hintRef = e.target.checked; renderBoard(); saveState(); };
  $('set-hint-verse').onchange = (e) => { state.settings.hintVerse = e.target.checked; renderBoard(); saveState(); };
  $('set-chunk-verses').onchange = (e) => { state.settings.chunkLongVerses = e.target.checked; saveState(); if (puzzle) startPuzzle(puzzle.verse.id); };
+ $('set-long-spell').onchange = (e) => { state.settings.longWordSpellMaxWrong = parseInt(e.target.value, 10); saveState(); };
  $('set-decoys').onchange = (e) => { state.settings.decoys = parseInt(e.target.value, 10); buildWheelForCurrentStep(); saveState(); };
  $('set-wheel-scale').oninput = (e) => {
  state.settings.wheelScale = parseInt(e.target.value, 10);
@@ -5761,6 +6353,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (tab !== 'cards' && typeof stopVoiceRecognition === 'function' && voiceListening) stopVoiceRecognition('Paused');
  if (tab === 'cards') renderFlashcards();
  if (tab === 'settings') { syncSettingsUI(); renderBadges(); }
+ if (typeof updateScrollFabs === 'function') { requestAnimationFrame(updateScrollFabs); setTimeout(updateScrollFabs, 120); }
  }
  document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
@@ -5776,14 +6369,49 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (isOpen) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
  };
 
- $('btn-badges-collapse').onclick = () => {
- const body = $('settings-badges-body');
- const btn = $('btn-badges-collapse');
+ document.querySelectorAll('.settings-collapse-btn[data-settings-target]').forEach(btn => {
+ btn.onclick = () => {
+ const targetId = btn.dataset.settingsTarget;
+ const body = $(targetId);
+ if (!body) return;
  const isOpen = body.classList.toggle('open');
  btn.classList.toggle('open', isOpen);
  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
- if (isOpen) renderBadges();
+ if (isOpen && targetId === 'settings-badges-body') renderBadges();
+ if (typeof updateScrollFabs === 'function') requestAnimationFrame(updateScrollFabs);
  };
+ });
+
+ // ===== FLOATING BOTTOM-RIGHT UP / DOWN SCROLL ARROWS =====
+ const mainScrollEl = document.querySelector('.main-area');
+ function updateScrollFabs() {
+ const wrap = $('scroll-fab-wrap');
+ const topBtn = $('btn-scroll-top');
+ const botBtn = $('btn-scroll-bottom');
+ if (!wrap || !mainScrollEl) return;
+ const overflow = mainScrollEl.scrollHeight - mainScrollEl.clientHeight;
+ const show = overflow > 140;
+ wrap.classList.toggle('show', show);
+ if (show) {
+ const atTop = mainScrollEl.scrollTop <= 18;
+ const atBot = mainScrollEl.scrollTop >= (overflow - 18);
+ if (topBtn) topBtn.classList.toggle('at-edge', atTop);
+ if (botBtn) botBtn.classList.toggle('at-edge', atBot);
+ }
+ }
+ if (mainScrollEl) {
+ mainScrollEl.addEventListener('scroll', updateScrollFabs, { passive: true });
+ }
+ if ($('btn-scroll-top')) {
+ $('btn-scroll-top').onclick = () => {
+ if (mainScrollEl) mainScrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+ };
+ }
+ if ($('btn-scroll-bottom')) {
+ $('btn-scroll-bottom').onclick = () => {
+ if (mainScrollEl) mainScrollEl.scrollTo({ top: mainScrollEl.scrollHeight, behavior: 'smooth' });
+ };
+ }
 
  function updateVersesTopSummary() {
  const sumEl = $('verses-top-summary');
