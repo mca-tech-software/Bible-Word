@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="22">
+<meta name="app-version" content="23">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -511,7 +511,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
 .wheel-tile.compact { width: 42px; height: 42px; font-size: 1.05rem; }
 
 /* ===== iPad / Tablet Responsive Scaling ===== */
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .app-shell { max-width: 1080px; width: 100%; }
  .topbar { padding: 14px 24px; }
  .brand { font-size: 1.32rem; gap: 10px; }
@@ -575,7 +575,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
  .popover { width: 320px; top: calc(70px + var(--safe-top)); right: 24px; padding: 16px; }
 }
 
-@media (min-width: 960px) and (orientation: landscape) {
+@media (min-width: 960px) and (min-height: 550px) and (orientation: landscape) {
  .play-stage {
  display: grid; grid-template-columns: 1fr 350px; gap: 22px; align-items: center;
  margin-top: 6px;
@@ -609,7 +609,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
 .chunk-ellipsis {
  font-weight: 900; font-size: 1.05rem; color: var(--muted); padding: 0 4px; opacity: 0.65;
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .chunk-pill { font-size: 0.9rem; padding: 6px 13px; }
  .fc-hint-bar { padding: 10px 14px; }
 }
@@ -618,13 +618,13 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
 .wheel-wrap.wheel-md { width: min(262px, 82vw); height: min(262px, 82vw); }
 .wheel-wrap.wheel-lg { width: min(296px, 88vw); height: min(296px, 88vw); }
 .wheel-tile.compact { width: 44px; height: 44px; font-size: 1.08rem; }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .wheel-wrap.wheel-md { width: 345px; height: 345px; }
  .wheel-wrap.wheel-lg { width: 380px; height: 380px; }
  .wheel-tile.compact { width: 58px; height: 58px; font-size: 1.42rem; }
 }
-@media (min-width: 960px) and (orientation: landscape) {
- .play-stage { grid-template-columns: 1fr 400px; }
+@media (min-width: 960px) and (min-height: 550px) and (orientation: landscape) {
+ .play-stage { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); align-items: start; }
 }
 
 /* Automatic GitHub Update Banner */
@@ -659,7 +659,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
  font-weight: 700; font-size: 0.78rem; padding: 6px 10px; border-radius: 999px;
  cursor: pointer;
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .update-banner { padding: 10px 24px; }
  .update-banner-msg { font-size: 0.95rem; }
  .update-banner-btn, .update-banner-close { font-size: 0.86rem; padding: 7px 14px; }
@@ -760,11 +760,11 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
  align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
 }
 .bm-complete-banner.show { display: flex; }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .bm-grid { max-width: 520px; gap: 3px; padding: 6px; }
  .bm-word-pill { font-size: 0.92rem; padding: 7px 12px; }
 }
-@media (min-width: 960px) and (orientation: landscape) {
+@media (min-width: 960px) and (min-height: 550px) and (orientation: landscape) {
  .bm-stage { display: grid; grid-template-columns: minmax(0, 520px) 1fr; gap: 18px; align-items: start; }
 }
 
@@ -803,7 +803,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
  background: rgba(99,102,241,0.14); color: var(--primary); flex-shrink: 0;
 }
 .bm-ref-item.found .bm-ref-num { background: #10b981; color: #fff; }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .bm-ref-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
  .bm-ref-item { font-size: 0.94rem; padding: 8px 10px; }
 }
@@ -881,7 +881,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
  max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch;
  padding: 4px 2px;
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .bs-scope-bar button { font-size: 0.9rem; padding: 10px 8px; }
  .bs-chip { font-size: 0.92rem; padding: 8px 12px; }
  .bs-placed-box { max-height: 260px; }
@@ -908,7 +908,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
 .vm-word-pill.vm-auto {
  background: rgba(99,102,241,0.10); border-color: var(--border); color: var(--muted);
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .vm-word-pill { font-size: 0.94rem; padding: 6px 11px; }
 }
 
@@ -977,7 +977,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
  font-size: 0.88rem; line-height: 1.5; color: var(--text);
  margin: 9px 0 10px;
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .lib-pill-ref { font-size: 1rem; }
  .lib-pill-preview { font-size: 0.88rem; }
  .lib-pill-fulltext { font-size: 0.96rem; }
@@ -1004,7 +1004,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
  font-size: 0.74rem; font-weight: 800; padding: 3px 8px; border-radius: 999px;
  background: rgba(99,102,241,0.12); color: var(--primary); border: 1px solid var(--border);
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .verses-group-select { font-size: 0.9rem; padding: 6px 12px; max-width: 260px; }
 }
 
@@ -1045,7 +1045,7 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
  opacity: 1; transform: scale(1.03);
  text-shadow: 0 0 10px rgba(253, 224, 71, 0.45);
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .sweep-stage { max-width: 400px; padding: 34px 28px; }
  .sweep-word { font-size: 1.06rem; }
 }
@@ -1186,7 +1186,7 @@ body.verses-tools-collapsed .wheel-tools-toggle {
 body.v-collapse-1 .board-card { max-height: 43vh; }
 body.v-collapse-2 .board-card { max-height: 49vh; }
 body.v-collapse-3 .board-card { max-height: 56vh; }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  body.v-collapse-1 .board-card { max-height: 67vh; }
  body.v-collapse-2 .board-card { max-height: 72vh; }
  body.v-collapse-3 .board-card { max-height: 78vh; }
@@ -1219,7 +1219,7 @@ body.cards-top-collapsed #cards-top-drawer {
 .fc-scene { transition: height 0.22s ease; }
 body.cards-top-collapsed .fc-scene { height: 350px; }
 body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  body.cards-top-collapsed .fc-scene { height: 410px; }
  body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 470px; }
 }
@@ -1303,101 +1303,114 @@ body.cards-top-collapsed .cards-mode-stack {
  margin: 0 0 6px;
 }
 
-/* ===== v22 Zero-Clip & All-Tab Portrait Phone Scaling (iPad & Landscape Preserved) ===== */
+/* ===== v23 Zero-Clip & Dedicated Phone Landscape Layout (Portrait Restored) ===== */
 .board-card { overflow-x: hidden; }
+.play-board-col, .wheel-section { min-width: 0; max-width: 100%; }
 .word-group { max-width: 100%; }
 .preview-bar.compact-chips .preview-chip {
  min-width: 22px; height: 24px; font-size: 0.78rem; padding: 0 4px; border-radius: 6px;
 }
-@media (min-width: 700px) {
+@media (min-width: 700px) and (min-height: 550px) {
  .preview-bar.compact-chips .preview-chip {
  min-width: 28px; height: 32px; font-size: 0.96rem; padding: 0 6px; border-radius: 8px;
  }
 }
 
-@media (max-width: 699px) and (orientation: portrait) {
- /* Scale root rem down across ALL 5 tabs (Verses, Books, Library, Cards, Settings) */
+/* Dedicated Compact Side-by-Side Layout for Phone Landscape (short viewport height) */
+@media (max-height: 549px) and (orientation: landscape) {
  html {
- font-size: calc(13.2px * var(--device-scale, 1));
+ font-size: calc(13.5px * var(--device-scale, 1));
  }
- .topbar { padding: 5px 10px; gap: 4px; }
- .brand { font-size: 0.96rem; gap: 5px; }
+ .app-shell {
+ max-width: 100%;
+ width: 100%;
+ }
+ .topbar { padding: 4px 12px; gap: 6px; }
+ .brand { font-size: 0.96rem; gap: 6px; }
  .brand-badge { width: 24px; height: 24px; font-size: 0.88rem; border-radius: 7px; }
  .brand-ver { font-size: 0.66rem; padding: 1px 6px; }
  .pill { font-size: 0.74rem; padding: 2px 7px; }
  .icon-btn { width: 30px; height: 30px; font-size: 0.96rem; border-radius: 8px; }
- .main-area { padding: 6px 8px 8px; }
+ .main-area { padding: 5px 12px 6px; }
 
- /* Global compact cards, buttons, chips, inputs across all tabs */
- .card { padding: 10px 11px; border-radius: 14px; margin-bottom: 8px; }
- .card h3 { font-size: 0.98rem; margin-bottom: 6px; }
- .btn { padding: 7px 11px; font-size: 0.84rem; border-radius: 10px; }
- .btn-sm { padding: 5px 8px; font-size: 0.78rem; border-radius: 8px; }
- .chip { padding: 4px 9px; font-size: 0.78rem; }
+ /* Compact global cards & controls */
+ .card { padding: 9px 11px; border-radius: 13px; margin-bottom: 7px; }
+ .card h3 { font-size: 0.96rem; margin-bottom: 6px; }
+ .btn { padding: 6px 10px; font-size: 0.82rem; border-radius: 9px; }
+ .btn-sm { padding: 4px 8px; font-size: 0.76rem; border-radius: 8px; }
+ .chip { padding: 4px 9px; font-size: 0.76rem; }
  .chip-row { gap: 5px; }
- input[type="text"], textarea, select { padding: 7px 9px; font-size: 0.88rem; border-radius: 10px; }
- label.field-lbl { margin: 6px 0 3px; font-size: 0.78rem; }
+ input[type="text"], textarea, select { padding: 6px 9px; font-size: 0.86rem; border-radius: 9px; }
 
- /* Verses Tab */
- .verses-top-toggle-bar, .books-top-bar, .cards-top-bar { padding: 4px 8px; margin-bottom: 5px; font-size: 0.78rem; }
- .bm-subtabs { margin-bottom: 5px; }
- .bm-subtabs button { padding: 5px 8px; font-size: 0.8rem; }
- .verses-nav-bar { margin-bottom: 5px; padding: 4px 6px; gap: 5px; }
- .verses-group-select { padding: 4px 7px; font-size: 0.8rem; }
- .play-header { margin-bottom: 4px; gap: 4px; }
- .mode-toggle button { padding: 4px 8px; font-size: 0.76rem; }
- .token-pill, .chunk-pill { font-size: 0.74rem; padding: 2px 7px; }
+ /* Verses Tab: Side-by-Side Board (Left) + Tools & Wheel (Right) */
+ .verses-top-toggle-bar, .books-top-bar, .cards-top-bar { padding: 3px 9px; margin-bottom: 4px; font-size: 0.76rem; }
+ .bm-subtabs { margin-bottom: 4px; }
+ .bm-subtabs button { padding: 5px 8px; font-size: 0.78rem; }
+ .verses-nav-bar { margin-bottom: 4px; padding: 3px 7px; gap: 6px; }
+ .verses-group-select { padding: 4px 8px; font-size: 0.78rem; }
+ .play-header { margin-bottom: 4px; gap: 5px; }
+ .mode-toggle button { padding: 3px 9px; font-size: 0.74rem; }
+ .token-pill, .chunk-pill { font-size: 0.72rem; padding: 2px 7px; }
 
- .board-card {
- padding: 6px 7px 7px;
- margin-bottom: 4px;
- border-radius: 12px;
- max-height: 22vh;
+ .play-stage {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) minmax(220px, 44vw);
+ gap: 10px;
+ align-items: start;
  }
- body.v-collapse-1 .board-card { max-height: 27vh; }
- body.v-collapse-2 .board-card { max-height: 32vh; }
- body.v-collapse-3 .board-card { max-height: 38vh; }
+ .board-card {
+ padding: 7px 8px 8px;
+ margin-bottom: 5px;
+ border-radius: 12px;
+ max-height: calc(100vh - 155px);
+ }
+ body.v-collapse-1 .board-card { max-height: calc(100vh - 125px); }
+ body.v-collapse-2 .board-card { max-height: calc(100vh - 105px); }
+ body.v-collapse-3 .board-card { max-height: calc(100vh - 88px); }
 
- .ref-row-wrap { gap: 3px; padding-bottom: 4px; margin-bottom: 5px; }
- .verse-words-wrap { gap: 4px 3px; }
+ .ref-row-wrap { gap: 4px; padding-bottom: 5px; margin-bottom: 5px; }
+ .verse-words-wrap { gap: 5px 4px; }
  .word-group { gap: 1.5px; padding: 1.5px 2px; }
- .tile { width: 20px; height: 23px; font-size: 0.78rem; border-radius: 5px; border-width: 1.5px; }
- .tile.ref-tile { width: 18px; height: 21px; font-size: 0.72rem; border-radius: 4px; }
- .punct { font-size: 0.82rem; }
+ .tile { width: 22px; height: 25px; font-size: 0.8rem; border-radius: 6px; }
+ .tile.ref-tile { width: 20px; height: 23px; font-size: 0.74rem; border-radius: 5px; }
+ .punct { font-size: 0.84rem; }
 
  .preview-bar { min-height: 24px; margin-bottom: 3px; gap: 3px; }
- .preview-chip { min-width: 21px; height: 22px; font-size: 0.8rem; border-radius: 5px; padding: 0 4px; }
+ .preview-chip { min-width: 22px; height: 23px; font-size: 0.8rem; border-radius: 5px; padding: 0 4px; }
  .preview-placeholder { font-size: 0.74rem; }
 
  .wheel-tools-wrap { margin: 0 0 3px; }
- .wheel-tools-toggle { padding: 2px 10px; font-size: 0.72rem; margin-bottom: 3px; }
+ .wheel-tools-toggle { padding: 2px 10px; font-size: 0.7rem; margin-bottom: 3px; }
  .play-tools { gap: 4px; }
- .play-tools .btn-sm { padding: 4px 7px; font-size: 0.74rem; border-radius: 7px; }
+ .play-tools .btn-sm { padding: 3px 6px; font-size: 0.72rem; border-radius: 7px; }
+ .wheel-wrap { margin: 2px auto 2px; }
+ .wheel-center-badge { width: 38px; height: 38px; font-size: 0.66rem; }
 
- .wheel-wrap { margin: 2px auto 3px; }
- .wheel-center-badge { width: 38px; height: 38px; font-size: 0.68rem; }
+ /* Books & Verse Word Search Side-by-Side */
+ .bm-stage {
+ display: grid;
+ grid-template-columns: minmax(0, 260px) 1fr;
+ gap: 10px;
+ align-items: start;
+ }
+ .bm-grid-card { padding: 6px; }
+ .bm-grid { max-width: min(58vh, 248px); }
 
- /* Books & Word Search */
- .bm-grid { max-width: min(92vw, 330px); }
- .bm-grid-card { padding: 7px; }
+ /* Cards & Voice in Landscape */
+ .cards-mode-stack { flex-direction: row; }
+ .cards-mode-btn { padding: 8px 10px; font-size: 0.88rem; }
+ .fc-scene { height: clamp(145px, calc(100vh - 205px), 230px); margin: 6px 0; }
+ body.cards-top-collapsed .fc-scene { height: clamp(175px, calc(100vh - 155px), 260px); }
+ .fc-face { padding: 12px 16px; border-radius: 14px; }
+ .fc-ref { font-size: 1.15rem; }
+ .fc-text { font-size: 0.96rem; line-height: 1.4; }
+ .fc-voice-textarea { min-height: 62px; }
 
- /* Library */
- .lib-pill-head { padding: 8px 10px; }
- .lib-pill-body { padding: 0 10px 10px; }
-
- /* Cards & Voice */
- .cards-mode-btn { padding: 9px 12px; font-size: 0.92rem; }
- .fc-scene { height: 210px; margin: 7px 0; }
- body.cards-top-collapsed .fc-scene { height: 270px; }
- .fc-face { padding: 13px; border-radius: 14px; }
- .fc-ref { font-size: 1.2rem; }
- .fc-text { font-size: 0.96rem; line-height: 1.42; }
- .fc-voice-textarea { min-height: 74px; }
-
- /* Bottom Navigation */
- .bottom-nav { padding: 4px 8px 5px; }
- .nav-btn { padding: 3px 2px; font-size: 0.7rem; gap: 1px; }
- .nav-btn .ico { font-size: 1.08rem; }
+ /* Compact Bottom Navigation */
+ .bottom-nav-handle { height: 18px; font-size: 0.64rem; }
+ .bottom-nav { padding: 3px 12px 4px; }
+ .nav-btn { padding: 2px 4px; font-size: 0.68rem; gap: 1px; }
+ .nav-btn .ico { font-size: 1.05rem; }
 }
 </style>
 </head>
@@ -1409,7 +1422,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <div class="brand">
  <div class="brand-badge">📖</div>
  <span>Bible Word</span>
- <span class="brand-ver" id="topbar-version-pill">v22</span>
+ <span class="brand-ver" id="topbar-version-pill">v23</span>
  </div>
  <div class="top-stats">
  <button class="install-pill" id="btn-install-top" title="Install App">⬇ Install</button>
@@ -1861,7 +1874,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v22</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v23</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -2028,12 +2041,12 @@ body.cards-top-collapsed .cards-mode-stack {
 
  <div class="card" id="about-card">
  <button class="settings-collapse-btn" data-settings-target="settings-about-body" type="button" aria-expanded="false">
- <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v22</span></span>
+ <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v23</span></span>
  <span class="settings-chev" aria-hidden="true">▾</span>
  </button>
  <div class="settings-collapse-body" id="settings-about-body">
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v22</span> • <strong>Build:</strong> Dec 26, 2026</p>
- <p class="small-note" style="margin:0;">All-tab portrait phone scaling with per-device Display Scale control, live height-fit Letter Wheel, zero-clip long-word auto-sizing for iPad &amp; phone, top-banner version badge, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v23</span> • <strong>Build:</strong> Dec 26, 2026</p>
+ <p class="small-note" style="margin:0;">Height-aware iPad/phone detection, dedicated side-by-side phone landscape layout, zero-clip iPad landscape &amp; long-word auto-sizing, per-device Display Scale control, top-banner version badge, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </div>
  </section>
@@ -2148,7 +2161,7 @@ body.cards-top-collapsed .cards-mode-stack {
 
 <script>
 (() => {
- const APP_VERSION_NUM = 22;
+ const APP_VERSION_NUM = 23;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -3286,14 +3299,13 @@ body.cards-top-collapsed .cards-mode-stack {
 
  const showHintFirst = w.isRef ? state.settings.hintRef : state.settings.hintVerse;
 
- // Zero-clip auto-fit for long words (prevents clipping on portrait iPad & phone)
+ // Zero-clip auto-fit for long words (prevents clipping on iPad landscape/portrait & phone)
  const boardEl = $('board-card');
- const isTabletW = window.innerWidth >= 700;
- const isPortPhoneW = !isTabletW && window.innerHeight > window.innerWidth;
- const dScale = (typeof getDeviceScale === 'function' ? getDeviceScale() : 100) / 100;
- const availBoardW = Math.max(200, ((boardEl && boardEl.clientWidth) ? boardEl.clientWidth : Math.min(window.innerWidth - 24, 540)) - (isTabletW ? 52 : 24));
- const baseTileW = isTabletW ? (w.isRef ? 36 : 40) : (isPortPhoneW ? (w.isRef ? 18 : 20) : (w.isRef ? 24 : 25));
- const baseTileH = isTabletW ? (w.isRef ? 42 : 46) : (isPortPhoneW ? (w.isRef ? 21 : 23) : (w.isRef ? 27 : 29));
+ const isTabletW = window.innerWidth >= 700 && window.innerHeight >= 550;
+ const isPhoneLandW = !isTabletW && window.innerWidth > window.innerHeight;
+ const availBoardW = Math.max(180, ((boardEl && boardEl.clientWidth) ? boardEl.clientWidth : Math.min(window.innerWidth - 24, 540)) - (isTabletW ? 48 : 22));
+ const baseTileW = isTabletW ? (w.isRef ? 36 : 40) : (isPhoneLandW ? (w.isRef ? 20 : 22) : (w.isRef ? 24 : 25));
+ const baseTileH = isTabletW ? (w.isRef ? 42 : 46) : (isPhoneLandW ? (w.isRef ? 23 : 25) : (w.isRef ? 27 : 29));
  const tileGap = isTabletW ? 4 : 2;
  const punctW = w.punct ? (isTabletW ? 14 : 9) : 0;
  const neededW = (w.target.length * baseTileW) + Math.max(0, w.target.length - 1) * tileGap + punctW + 10;
@@ -3397,51 +3409,53 @@ body.cards-top-collapsed .cards-mode-stack {
  wrap.querySelectorAll('.wheel-tile').forEach(el => el.remove());
  const visible = wheelTiles.filter(t => !zappedChars.has(t.ch));
  const n = visible.length;
- const isTablet = window.innerWidth >= 700;
- const isPortrait = window.innerHeight > window.innerWidth;
- const isPortraitPhone = !isTablet && isPortrait;
+ const isTablet = window.innerWidth >= 700 && window.innerHeight >= 550;
+ const isLandscape = window.innerWidth > window.innerHeight;
+ const isPhoneLandscape = !isTablet && isLandscape;
  const scale = (parseInt(state.settings.wheelScale, 10) || 100) / 100;
- const dScale = (typeof getDeviceScale === 'function' ? getDeviceScale() : 100) / 100;
  const collapsedCount = (state.settings.versesTopCollapsed ? 1 : 0)
  + (state.settings.versesToolsCollapsed ? 1 : 0)
  + (state.settings.bottomNavCollapsed ? 1 : 0);
  const collapseBoost = 1 + (collapsedCount * 0.05);
  const baseSize = n >= 10
- ? (isTablet ? 360 : (isPortraitPhone ? 236 : 276))
+ ? (isTablet ? 360 : (isPhoneLandscape ? 218 : 284))
  : (n >= 8
- ? (isTablet ? 332 : (isPortraitPhone ? 216 : 250))
- : (isTablet ? 304 : (isPortraitPhone ? 198 : 224)));
- let maxAllowed = isTablet
- ? Math.min(430 + collapsedCount * 14, Math.floor(window.innerWidth * 0.88))
- : Math.min(320 + collapsedCount * 10, Math.floor(window.innerWidth * 0.90));
+ ? (isTablet ? 332 : (isPhoneLandscape ? 202 : 256))
+ : (isTablet ? 304 : (isPhoneLandscape ? 186 : 228)));
 
- // Measure actual remaining vertical height on screen in portrait so the wheel fits cleanly below the tools
- if (isPortrait) {
+ // Clamp against parent column width so side-by-side landscape wheels never overflow their column
+ const colEl = wrap.parentElement;
+ const colW = (colEl && colEl.clientWidth > 120) ? (colEl.clientWidth - 10) : Math.floor(window.innerWidth * 0.90);
+ let maxAllowed = isTablet
+ ? Math.min(420 + collapsedCount * 12, colW, Math.floor(window.innerWidth * 0.88))
+ : Math.min(340 + collapsedCount * 10, colW, Math.floor(window.innerWidth * 0.92));
+
+ // In landscape (phone & iPad), also fit cleanly within remaining vertical space below tools
+ if (isLandscape) {
  const wrapRect = wrap.getBoundingClientRect();
  const navWrap = document.querySelector('.bottom-nav-wrap');
- const navH = navWrap ? navWrap.getBoundingClientRect().height : (state.settings.bottomNavCollapsed ? 24 : 68);
+ const navH = navWrap ? navWrap.getBoundingClientRect().height : (state.settings.bottomNavCollapsed ? 20 : 58);
  if (wrapRect.top > 0) {
- const availH = Math.floor(window.innerHeight - wrapRect.top - navH - 12);
- if (availH > 120) {
- const minFloor = isTablet ? 240 : 156;
+ const availH = Math.floor(window.innerHeight - wrapRect.top - navH - 10);
+ if (availH > 110) {
+ const minFloor = isTablet ? 230 : 140;
  maxAllowed = Math.min(maxAllowed, Math.max(minFloor, availH));
  }
  }
  }
 
- const minSize = isPortraitPhone ? 156 : 190;
- const effectiveScale = isPortraitPhone ? (scale * Math.min(1.05, dScale)) : scale;
- const size = Math.max(minSize, Math.min(maxAllowed, Math.round(baseSize * effectiveScale * collapseBoost)));
+ const minSize = isPhoneLandscape ? 140 : 190;
+ const size = Math.max(minSize, Math.min(maxAllowed, Math.round(baseSize * scale * collapseBoost)));
  wrap.style.width = `${size}px`;
  wrap.style.height = `${size}px`;
 
  const cx = size / 2, cy = size / 2;
  const idealTile = isTablet
  ? Math.round(60 * Math.min(scale, 1.15))
- : Math.round((isPortraitPhone && size < 205 ? 39 : 46) * Math.min(effectiveScale, 1.12));
- const prelimRad = size * (n >= 10 ? 0.385 : (n >= 8 ? 0.37 : 0.345));
+ : Math.round((isPhoneLandscape && size < 195 ? 36 : 48) * Math.min(scale, 1.15));
+ const prelimRad = size * (n >= 10 ? 0.39 : (n >= 8 ? 0.375 : 0.345));
  const maxNoOverlap = n > 0 ? Math.floor((2 * Math.PI * prelimRad / n) * 0.76) : idealTile;
- const tileDia = Math.max(isPortraitPhone ? 30 : 35, Math.min(idealTile, maxNoOverlap));
+ const tileDia = Math.max(isPhoneLandscape ? 28 : 36, Math.min(idealTile, maxNoOverlap));
  // Guarantee outer wheel tiles never clip past the wheel perimeter
  const rad = Math.max(24, Math.min(prelimRad, (size / 2) - (tileDia / 2) - 5));
  const fontPx = Math.max(13, Math.round(tileDia * 0.43));
@@ -5187,7 +5201,7 @@ body.cards-top-collapsed .cards-mode-stack {
  const gridEl = $('bm-grid');
  gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
  gridEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
- const isTablet = window.innerWidth >= 700;
+ const isTablet = window.innerWidth >= 700 && window.innerHeight >= 550;
  let fontPx;
  if (size >= 20) fontPx = isTablet ? 12.5 : 9;
  else if (size >= 17) fontPx = isTablet ? 14.5 : 10.2;
@@ -6059,7 +6073,7 @@ body.cards-top-collapsed .cards-mode-stack {
  const gridEl = $('vm-grid');
  gridEl.style.gridTemplateColumns = `repeat(${size}, 1fr)`;
  gridEl.style.gridTemplateRows = `repeat(${size}, 1fr)`;
- const isTablet = window.innerWidth >= 700;
+ const isTablet = window.innerWidth >= 700 && window.innerHeight >= 550;
  let fontPx;
  if (size >= 18) fontPx = isTablet ? 13.5 : 9.8;
  else if (size >= 14) fontPx = isTablet ? 16.5 : 11.8;
