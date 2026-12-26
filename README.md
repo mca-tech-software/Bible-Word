@@ -1,4 +1,4 @@
-# Bible Word (v20)
+# Bible Word (v21)
 
 **Bible Word** is an offline-capable Progressive Web App (PWA) for Android and iPad designed to help you memorize Scripture and master all 66 books of the Bible through interactive word puzzles, word-search maps, single-rotation **◔ Memory** drills, book scrambles, and voice-checked flashcards.
 
@@ -8,31 +8,31 @@
 
 | File | Purpose |
 | :--- | :--- |
-| `index.html` | Complete single-file web application (HTML, CSS, and JavaScript) for **Bible Word v20** |
+| `index.html` | Complete single-file web application (HTML, CSS, and JavaScript) for **Bible Word v21** |
 | `manifest.json` | Web App Manifest for installing Bible Word to Android and iPad Home Screens |
-| `sw.js` | Network-first service worker (`bible-word-v20-cache`) with offline caching and `?vcheck=` live update bypass |
+| `sw.js` | Network-first service worker (`bible-word-v21-cache`) with offline caching and `?vcheck=` live update bypass |
 | `icon-192.png` | Standard 192×192 app icon |
 | `icon-512.png` | High-resolution 512×512 app icon |
 | `icon-maskable-512.png` | Android adaptive maskable 512×512 app icon (safe-zone padded) |
 | `apple-touch-icon.png` | iPad / iOS 180×180 Home Screen icon |
-| `README.md` | Documentation, feature overview, and deployment guide for v20 |
+| `README.md` | Documentation, feature overview, and deployment guide for v21 |
 
 ---
 
-## What's New in v20
+## What's New in v21
 
-* **Long-Word Spell-Check Repair Mode (6+ Letters):** Configure how many wrong letters are allowed in **⚙️ Settings → Gameplay, Clues & Memory Mode → Long-Word Spell Check** (*Off / 1–4 / Any*; default *Up to 2*). When a 6+ letter word is misspelled within your limit, correct letters lock in **green**, misspelled letters turn **red**, and the active red slot **slowly blinks** so tapping on the wheel fixes each wrong letter in order (**`💡 Hint`** fixes the blinking slot; **`⌫ Back`** clears the word).
-* **Floating Bottom-Right `▲` / `▼` Scroll Arrows:** Automatically appear on long scrollable lists (such as **Library** topics) to smoothly jump to the top or bottom, shifting cleanly with the swipeable bottom menu.
-* **Realistic Atmosphere Animations & Winter Contrast:** Replaced plain dots/shapes with 6-pointed rotating crystalline snowflakes (paired with a deeper wintry slate-blue **Winter Snowfall** backdrop and crisp flakes on **Christmas Cheer**), veined **Autumn Leaves**, teardrop **Spring Rain** with subtle water ripples, and winged glowing **Summer Fireflies**.
-* **Upgraded Acoustic Sound Engine:** Replaced basic oscillators with soft wooden-key letter taps, 5 layered acoustic word chimes (harp roll, wooden marimba, crystal wind chime, warm kalimba, celesta bell), richer chord-swell **Ta-Da!** fanfare with soft room reverb, muted woodblock error thud, and stereo **Droplet Rain**, **Bubbling Brook**, **Soft Classical Piano**, and **Gentle Harp** soundscapes.
-* **Collapsible Settings Tiles:** **🔄 App Updates** stays open at the top of **⚙️ Settings**, while the remaining 7 sections start collapsed as clean tappable tiles.
-* **Simplified `Cards → 🎤 Voice` Comparator:** Unified flow with a clear default prompt reminding you to recite the **Bible reference first, followed by the full verse(s)**—grading reference + verse together without mode-switching or false red flags, plus clean hyphen/dash matching.
+* **Top Banner Version Badge:** Displays **`v21`** right next to **📖 Bible Word** in the top header bar, auto-synced with every future update.
+* **Portrait Phone Auto-Fit Layout:** Height-aware Letter Wheel sizing, compact vertical spacing, balanced board height, and automatic active-word scrolling keep the verse letters, tools, and full Letter Wheel visible together on portrait phone screens—while leaving iPad and landscape layouts untouched.
+* **Verses Tab Tools Repositioned:** Moved the collapsible **`🛠 Tools`** bar between the verse letters/preview bar and the **Letter Wheel**.
+* **Chooser-First `Cards` Tab & Exclusive Modes:** Opening **Cards** starts with your verse category selector at the top and stacked **`🎤 Voice`** and **`🃏 Flashcard`** buttons underneath—hiding both panels until you choose one, and displaying only the chosen mode. Tapping **`🃏 Study Verse`** in **Library** lands on the Cards chooser pre-selected to that exact verse and category.
+* **Voice Recitation Header & Verse-Only Compare:** Displays the active verse's **Category** and **Bible Reference** at the top of the Voice panel, keeps the dictation box strictly for the **verse text**, and grades **only the verse text** with clean hyphen/dash matching—plus its own **`◀ Prev / ⭐ Mastered / 🔀 Shuffle / Next ▶`** navigation row.
+* **Flashcards Default to Full Verse:** Opening **Flashcard** mode defaults to **`Flip Hint: Full`** so the entire verse is shown right away, hiding the **`+1 Word` / `+10 Words` / `Show All`** step buttons unless you switch to **`1st Word`** or **`First 10`**.
 
 ---
 
 ## Deploying to GitHub Pages
 
-1. Unzip `Bible-Word-v20.zip`.
+1. Unzip `Bible-Word-v21.zip`.
 2. Open your **Bible Word** GitHub repository on the `main` branch.
 3. Click **Add file → Upload files**, select all 8 extracted files (`index.html`, `manifest.json`, `sw.js`, `README.md`, and all 4 `.png` icons), and click **Commit changes**.
 4. Wait 1–2 minutes for the **Actions** tab to finish deploying GitHub Pages.

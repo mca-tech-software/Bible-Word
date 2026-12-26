@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="20">
+<meta name="app-version" content="21">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -1220,6 +1220,139 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  body.cards-top-collapsed .fc-scene { height: 410px; }
  body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 470px; }
 }
+
+/* ===== v21 Top Banner Version Pill ===== */
+.brand-ver {
+ font-size: 0.7rem;
+ font-weight: 800;
+ padding: 2px 7px;
+ border-radius: 999px;
+ background: rgba(99, 102, 241, 0.13);
+ color: var(--primary);
+ border: 1px solid var(--border);
+ line-height: 1.25;
+ letter-spacing: 0.01em;
+}
+
+/* ===== v21 Cards Chooser & Exclusive Mode Panels ===== */
+.cards-chooser-card { margin-bottom: 10px; }
+.cards-selected-verse {
+ margin-top: 8px;
+ padding: 7px 10px;
+ border-radius: 10px;
+ background: rgba(99, 102, 241, 0.08);
+ border: 1px solid var(--border);
+ font-size: 0.84rem;
+ font-weight: 700;
+ color: var(--text);
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px;
+ flex-wrap: wrap;
+}
+.cards-mode-stack {
+ display: flex;
+ flex-direction: column;
+ gap: 8px;
+ margin-top: 10px;
+}
+body.cards-top-collapsed .cards-mode-stack {
+ margin-top: 0;
+}
+.cards-mode-btn {
+ width: 100%;
+ justify-content: center;
+ padding: 11px 14px;
+ font-size: 0.96rem;
+ font-weight: 800;
+}
+.fc-flashcard-panel {
+ display: none;
+}
+.fc-flashcard-panel.open {
+ display: block;
+}
+.fc-voice-verse-header {
+ margin-top: 6px;
+ padding: 10px 12px;
+ border-radius: 12px;
+ background: rgba(99, 102, 241, 0.09);
+ border: 1px solid var(--border);
+}
+.fc-voice-verse-meta {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+ flex-wrap: wrap;
+ margin-bottom: 4px;
+}
+.fc-voice-ref-display {
+ font-size: 1.12rem;
+ font-weight: 900;
+ color: var(--primary);
+ line-height: 1.25;
+}
+
+/* ===== v21 Tools Between Letters & Wheel ===== */
+.wheel-tools-wrap {
+ margin: 0 0 6px;
+}
+
+/* ===== v21 Portrait Phone Auto-Fit Layout (iPad & Landscape Untouched) ===== */
+@media (max-width: 699px) and (orientation: portrait) {
+ .topbar { padding: 6px 10px; gap: 4px; }
+ .brand { font-size: 0.95rem; gap: 6px; }
+ .brand-badge { width: 26px; height: 26px; font-size: 0.9rem; border-radius: 7px; }
+ .brand-ver { font-size: 0.66rem; padding: 1px 6px; }
+ .pill { font-size: 0.72rem; padding: 3px 7px; }
+ .icon-btn { width: 32px; height: 32px; font-size: 1rem; border-radius: 9px; }
+ .main-area { padding: 6px 8px 8px; }
+
+ .verses-top-toggle-bar { padding: 4px 8px; margin-bottom: 5px; font-size: 0.76rem; }
+ .bm-subtabs { margin-bottom: 5px; }
+ .bm-subtabs button { padding: 6px 8px; font-size: 0.78rem; }
+ .verses-nav-bar { margin-bottom: 5px; padding: 4px 6px; gap: 5px; }
+ .verses-group-select { padding: 5px 8px; font-size: 0.78rem; }
+ .play-header { margin-bottom: 5px; gap: 4px; }
+ .mode-toggle button { padding: 4px 9px; font-size: 0.74rem; }
+ .token-pill, .chunk-pill { font-size: 0.72rem; padding: 3px 7px; }
+
+ .board-card {
+ padding: 7px 8px 8px;
+ margin-bottom: 5px;
+ border-radius: 13px;
+ max-height: 23vh;
+ }
+ body.v-collapse-1 .board-card { max-height: 28vh; }
+ body.v-collapse-2 .board-card { max-height: 33vh; }
+ body.v-collapse-3 .board-card { max-height: 39vh; }
+
+ .ref-row-wrap { gap: 4px; padding-bottom: 5px; margin-bottom: 6px; }
+ .verse-words-wrap { gap: 5px 4px; }
+ .word-group { gap: 1.5px; padding: 1.5px 2px; }
+ .tile { width: 22px; height: 25px; font-size: 0.8rem; border-radius: 6px; }
+ .tile.ref-tile { width: 20px; height: 23px; font-size: 0.74rem; border-radius: 5px; }
+ .punct { font-size: 0.85rem; }
+
+ .preview-bar { min-height: 28px; margin-bottom: 4px; gap: 3px; }
+ .preview-chip { min-width: 24px; height: 25px; font-size: 0.84rem; border-radius: 6px; padding: 0 5px; }
+ .preview-placeholder { font-size: 0.74rem; }
+
+ .wheel-tools-wrap { margin: 0 0 4px; }
+ .wheel-tools-toggle { padding: 3px 11px; font-size: 0.7rem; margin-bottom: 4px; }
+ .play-tools { gap: 4px; }
+ .play-tools .btn-sm { padding: 4px 7px; font-size: 0.72rem; border-radius: 8px; }
+
+ .wheel-wrap { margin: 2px auto 4px; }
+ .wheel-center-badge { width: 42px; height: 42px; font-size: 0.68rem; }
+
+ .bottom-nav { padding: 5px 8px 6px; }
+ .nav-btn { padding: 3px 2px; font-size: 0.68rem; gap: 2px; }
+ .nav-btn .ico { font-size: 1.12rem; }
+}
+
 </style>
 </head>
 <body>
@@ -1230,6 +1363,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <div class="brand">
  <div class="brand-badge">📖</div>
  <span>Bible Word</span>
+ <span class="brand-ver" id="topbar-version-pill">v21</span>
  </div>
  <div class="top-stats">
  <button class="install-pill" id="btn-install-top" title="Install App">⬇ Install</button>
@@ -1294,10 +1428,6 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  </div>
 
  <div class="wheel-section">
- <div class="wheel-wrap" id="wheel-wrap">
- <svg id="wheel-svg"></svg>
- <div class="wheel-center-badge" id="wheel-badge">ABC</div>
- </div>
  <div class="wheel-tools-wrap">
  <button class="wheel-tools-toggle" id="btn-wheel-tools-toggle" type="button" aria-expanded="true">🛠 Tools ▴</button>
  <div class="play-tools" id="wheel-tools-drawer">
@@ -1308,6 +1438,10 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <button class="btn btn-sm" id="btn-peek">👁 Peek</button>
  <button class="btn btn-sm btn-accent" id="btn-sweep">◔ Memory</button>
  </div>
+ </div>
+ <div class="wheel-wrap" id="wheel-wrap">
+ <svg id="wheel-svg"></svg>
+ <div class="wheel-center-badge" id="wheel-badge">ABC</div>
  </div>
  </div>
  </div>
@@ -1585,33 +1719,41 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <div class="cards-top-bar" id="btn-cards-top-toggle" role="button" tabindex="0" aria-expanded="true">
  <span class="verses-top-summary" id="cards-top-summary">🃏 All (0 / 0)</span>
  <div class="cards-top-right">
- <button class="btn btn-sm" id="fc-voice-toggle" type="button">🎤 Voice</button>
  <span class="verses-top-toggle-pill" id="cards-top-toggle-label">▴ Hide</span>
  </div>
  </div>
- <div class="card">
+
+ <div class="card cards-chooser-card" id="cards-chooser-card">
  <div id="cards-top-drawer">
- <h3>🃏 Category Flashcard Decks</h3>
+ <h3>🃏 Verse Category</h3>
  <div class="chip-row" id="fc-deck-chips"></div>
- <div class="row" style="justify-content:space-between; margin-top:6px;">
+ <div class="cards-selected-verse" id="cards-selected-verse"></div>
+ </div>
+ <div class="cards-mode-stack" id="cards-mode-stack">
+ <button class="btn cards-mode-btn" id="fc-voice-toggle" type="button">🎤 Voice</button>
+ <button class="btn cards-mode-btn" id="fc-flashcard-toggle" type="button">🃏 Flashcard</button>
+ </div>
+ </div>
+
+ <div class="card fc-flashcard-panel" id="fc-flashcard-panel">
+ <div class="row" style="justify-content:space-between; margin-bottom:6px;">
  <span class="small-note" id="fc-progress">0 / 0</span>
  <div class="row">
- <button class="btn btn-sm" id="fc-flip-side">🔁 Ref ↔ Verse</button>
- <button class="btn btn-sm" id="fc-peek-first">🔤 Peek 1st</button>
+ <button class="btn btn-sm" id="fc-flip-side" type="button">🔁 Ref ↔ Verse</button>
+ <button class="btn btn-sm" id="fc-peek-first" type="button">🔤 Peek 1st</button>
  </div>
  </div>
  <div class="fc-hint-bar">
  <div class="row" style="gap:4px;">
  <span class="small-note" style="font-weight:800;">Flip Hint:</span>
- <button class="chip" data-fcmode="all">Full</button>
- <button class="chip" data-fcmode="1">1st Word</button>
- <button class="chip" data-fcmode="10">First 10</button>
+ <button class="chip active" data-fcmode="all" type="button">Full</button>
+ <button class="chip" data-fcmode="1" type="button">1st Word</button>
+ <button class="chip" data-fcmode="10" type="button">First 10</button>
  </div>
- <div class="row" style="gap:4px;" id="fc-reveal-actions">
- <button class="btn btn-sm" id="fc-rev-1">+1 Word</button>
- <button class="btn btn-sm" id="fc-rev-10">+10 Words</button>
- <button class="btn btn-sm btn-primary" id="fc-rev-all">Show All</button>
- </div>
+ <div class="row" style="gap:4px; display:none;" id="fc-reveal-actions">
+ <button class="btn btn-sm" id="fc-rev-1" type="button">+1 Word</button>
+ <button class="btn btn-sm" id="fc-rev-10" type="button">+10 Words</button>
+ <button class="btn btn-sm btn-primary" id="fc-rev-all" type="button">Show All</button>
  </div>
  </div>
  <div class="fc-scene" id="fc-scene">
@@ -1621,10 +1763,10 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  </div>
  </div>
  <div class="row" style="justify-content:space-between;">
- <button class="btn btn-sm" id="fc-prev">◀ Prev</button>
- <button class="btn btn-sm btn-accent" id="fc-master">⭐ Mastered</button>
- <button class="btn btn-sm" id="fc-shuffle">🔀 Shuffle</button>
- <button class="btn btn-sm btn-primary" id="fc-next">Next ▶</button>
+ <button class="btn btn-sm" id="fc-prev" type="button">◀ Prev</button>
+ <button class="btn btn-sm btn-accent" id="fc-master" type="button">⭐ Mastered</button>
+ <button class="btn btn-sm" id="fc-shuffle" type="button">🔀 Shuffle</button>
+ <button class="btn btn-sm btn-primary" id="fc-next" type="button">Next ▶</button>
  </div>
  </div>
 
@@ -1633,8 +1775,15 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <span id="fc-voice-title">🎤 Voice Recitation</span>
  <span class="fc-voice-status" id="fc-voice-status">Ready</span>
  </h3>
- <p class="small-note" id="fc-voice-tip" style="margin:0;">Say the <strong>Bible reference first</strong>, followed by the <strong>full verse (or verses)</strong>. Tap anywhere in the box to edit or place your cursor.</p>
- <textarea class="fc-voice-textarea" id="fc-voice-input" placeholder="Press Start Dictating and say the Bible reference first, followed by the full verse(s)..."></textarea>
+ <div class="fc-voice-verse-header" id="fc-voice-verse-header">
+ <div class="fc-voice-verse-meta">
+ <span class="pill" id="fc-voice-cat-pill">Category</span>
+ <span class="small-note" id="fc-voice-pos-pill">Card 1 / 1</span>
+ </div>
+ <div class="fc-voice-ref-display" id="fc-voice-ref-display">Reference</div>
+ </div>
+ <p class="small-note" id="fc-voice-tip" style="margin:6px 0 0;">Recite only the <strong>verse text</strong> below (no need to say the reference). Tap anywhere in the box to edit or place your cursor.</p>
+ <textarea class="fc-voice-textarea" id="fc-voice-input" placeholder="Press Start Dictating and recite the verse text from memory..."></textarea>
  <div class="row" style="margin-top:8px;">
  <button class="btn btn-primary btn-sm" id="fc-voice-rec" type="button">🎤 Start Dictating</button>
  <button class="btn btn-accent btn-sm" id="fc-voice-compare" type="button">✅ Compare</button>
@@ -1652,6 +1801,12 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  </div>
  <div class="fc-diff-wrap" id="fc-voice-diff"></div>
  </div>
+ <div class="row" style="justify-content:space-between; margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
+ <button class="btn btn-sm" id="fc-voice-prev" type="button">◀ Prev</button>
+ <button class="btn btn-sm btn-accent" id="fc-voice-master" type="button">⭐ Mastered</button>
+ <button class="btn btn-sm" id="fc-voice-shuffle" type="button">🔀 Shuffle</button>
+ <button class="btn btn-sm btn-primary" id="fc-voice-next" type="button">Next ▶</button>
+ </div>
  </div>
  </section>
 
@@ -1660,7 +1815,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v20</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v21</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -1818,12 +1973,12 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
 
  <div class="card" id="about-card">
  <button class="settings-collapse-btn" data-settings-target="settings-about-body" type="button" aria-expanded="false">
- <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v20</span></span>
+ <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v21</span></span>
  <span class="settings-chev" aria-hidden="true">▾</span>
  </button>
  <div class="settings-collapse-body" id="settings-about-body">
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v20</span> • <strong>Build:</strong> Dec 24, 2026</p>
- <p class="small-note" style="margin:0;">Long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic snowflakes (higher-contrast Winter Snowfall), veined autumn leaves, teardrop raindrops, and winged fireflies, collapsible Settings tiles, unified Reference + Verse voice recitation comparator, single-rotation Memory mode, swipeable bottom menu, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v21</span> • <strong>Build:</strong> Dec 26, 2026</p>
+ <p class="small-note" style="margin:0;">Top-banner version badge, portrait phone auto-fit layout, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </div>
  </section>
@@ -1938,7 +2093,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
 
 <script>
 (() => {
- const APP_VERSION_NUM = 20;
+ const APP_VERSION_NUM = 21;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -3124,6 +3279,12 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  elp.className = 'chunk-ellipsis'; elp.textContent = '…';
  bodyEl.appendChild(elp);
  }
+ const activeWordEl = bodyEl.querySelector('.word-group.active-target');
+ if (activeWordEl && typeof activeWordEl.scrollIntoView === 'function') {
+ requestAnimationFrame(() => {
+ try { activeWordEl.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (e) {}
+ });
+ }
  }
 
  function renderPreview() {
@@ -3157,29 +3318,41 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  const visible = wheelTiles.filter(t => !zappedChars.has(t.ch));
  const n = visible.length;
  const isTablet = window.innerWidth >= 700;
+ const isPortraitPhone = !isTablet && window.innerHeight > window.innerWidth;
  const scale = (parseInt(state.settings.wheelScale, 10) || 100) / 100;
  const collapsedCount = (state.settings.versesTopCollapsed ? 1 : 0)
  + (state.settings.versesToolsCollapsed ? 1 : 0)
  + (state.settings.bottomNavCollapsed ? 1 : 0);
  const collapseBoost = 1 + (collapsedCount * 0.05);
  const baseSize = n >= 10
- ? (isTablet ? 370 : 284)
+ ? (isTablet ? 370 : (isPortraitPhone ? 248 : 284))
  : (n >= 8
- ? (isTablet ? 340 : 256)
- : (isTablet ? 310 : 228));
- const maxAllowed = isTablet
+ ? (isTablet ? 340 : (isPortraitPhone ? 228 : 256))
+ : (isTablet ? 310 : (isPortraitPhone ? 208 : 228)));
+ let maxAllowed = isTablet
  ? Math.min(440 + collapsedCount * 14, Math.floor(window.innerWidth * 0.90))
- : Math.min(340 + collapsedCount * 10, Math.floor(window.innerWidth * 0.94));
- const size = Math.max(190, Math.min(maxAllowed, Math.round(baseSize * scale * collapseBoost)));
+ : Math.min(340 + collapsedCount * 10, Math.floor(window.innerWidth * 0.92));
+ if (isPortraitPhone) {
+ const reservedH = 385
+ - (state.settings.versesTopCollapsed ? 76 : 0)
+ - (state.settings.versesToolsCollapsed ? 46 : 0)
+ - (state.settings.bottomNavCollapsed ? 52 : 0);
+ const maxByHeight = Math.max(168, Math.min(285, Math.floor(window.innerHeight - reservedH)));
+ maxAllowed = Math.min(maxAllowed, maxByHeight);
+ }
+ const minSize = isPortraitPhone ? 168 : 190;
+ const size = Math.max(minSize, Math.min(maxAllowed, Math.round(baseSize * scale * collapseBoost)));
  wrap.style.width = `${size}px`;
  wrap.style.height = `${size}px`;
 
  const cx = size / 2, cy = size / 2;
  const rad = size * (n >= 10 ? 0.395 : (n >= 8 ? 0.375 : 0.345));
- const idealTile = isTablet ? Math.round(62 * Math.min(scale, 1.18)) : Math.round(48 * Math.min(scale, 1.15));
+ const idealTile = isTablet
+ ? Math.round(62 * Math.min(scale, 1.18))
+ : Math.round((isPortraitPhone && size < 210 ? 42 : 48) * Math.min(scale, 1.15));
  const maxNoOverlap = n > 0 ? Math.floor((2 * Math.PI * rad / n) * 0.78) : idealTile;
- const tileDia = Math.max(36, Math.min(idealTile, maxNoOverlap));
- const fontPx = Math.max(15, Math.round(tileDia * 0.43));
+ const tileDia = Math.max(isPortraitPhone ? 32 : 36, Math.min(idealTile, maxNoOverlap));
+ const fontPx = Math.max(14, Math.round(tileDia * 0.43));
 
  visible.forEach((t, i) => {
  const ang = (i / n) * Math.PI * 2 - Math.PI / 2;
@@ -3863,7 +4036,9 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  fcIdx = allIdx >= 0 ? allIdx : 0;
  }
  fcPeek = false;
+ state.settings.fcRevealMode = 'all';
  resetFcReveal();
+ setCardsMode(null);
  resetVoicePanelForCard();
  $('fc-card').classList.remove('flipped');
  switchTab('cards');
@@ -4026,15 +4201,35 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (e.target === $('edit-overlay')) closeEditModal();
  });
 
- // ===== 3D FLASHCARDS =====
+ // ===== 3D FLASHCARDS & CHOOSER-FIRST EXCLUSIVE MODES =====
  let fcDeck = 'All', fcIdx = 0, fcRefFirst = true, fcPeek = false;
  let fcRevealCount = Infinity;
+ let cardsMode = null; // null (chooser) | 'voice' | 'flashcard'
 
  function resetFcReveal() {
  const mode = state.settings.fcRevealMode || 'all';
  fcRevealCount = mode === '1' ? 1 : (mode === '10' ? 10 : Infinity);
  }
  resetFcReveal();
+
+ function setCardsMode(mode) {
+ const nextMode = (mode === 'voice' || mode === 'flashcard') ? mode : null;
+ cardsMode = nextMode;
+ const fcPanel = $('fc-flashcard-panel');
+ const voicePanel = $('fc-voice-panel');
+ const voiceBtn = $('fc-voice-toggle');
+ const fcBtn = $('fc-flashcard-toggle');
+
+ if (fcPanel) fcPanel.classList.toggle('open', cardsMode === 'flashcard');
+ if (voicePanel) voicePanel.classList.toggle('open', cardsMode === 'voice');
+ if (voiceBtn) voiceBtn.classList.toggle('btn-primary', cardsMode === 'voice');
+ if (fcBtn) fcBtn.classList.toggle('btn-primary', cardsMode === 'flashcard');
+
+ if (cardsMode !== 'voice' && typeof stopVoiceRecognition === 'function') {
+ stopVoiceRecognition('Ready');
+ }
+ if (typeof updateScrollFabs === 'function') requestAnimationFrame(updateScrollFabs);
+ }
 
  function getDeckVerses() {
  return fcDeck === 'All' ? state.verses : state.verses.filter(v => v.category === fcDeck);
@@ -4057,6 +4252,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  const cnt = cat === 'All' ? state.verses.length : state.verses.filter(v => v.category === cat).length;
  if (cat !== 'All' && cnt === 0) return;
  const b = document.createElement('button');
+ b.type = 'button';
  b.className = 'chip' + (fcDeck === cat ? ' active' : '');
  b.textContent = `${cat} (${cnt})`;
  b.onclick = () => { fcDeck = cat; fcIdx = 0; fcPeek = false; resetFcReveal(); resetVoicePanelForCard(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
@@ -4066,11 +4262,34 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  document.querySelectorAll('[data-fcmode]').forEach(btn => {
  btn.classList.toggle('active', btn.dataset.fcmode === mode);
  });
+ const revActions = $('fc-reveal-actions');
+ if (revActions) {
+ revActions.style.display = (mode === 'all') ? 'none' : 'flex';
+ }
  const deck = getDeckVerses();
- if (!deck.length) { $('fc-front').innerHTML = 'No cards in this deck.'; $('fc-back').innerHTML = ''; $('fc-progress').textContent = '0 / 0'; if (typeof updateCardsTopSummary === 'function') updateCardsTopSummary(); return; }
+ const selEl = $('cards-selected-verse');
+ if (!deck.length) {
+ $('fc-front').innerHTML = 'No cards in this deck.';
+ $('fc-back').innerHTML = '';
+ $('fc-progress').textContent = '0 / 0';
+ if (selEl) selEl.innerHTML = '<span>No verses in this category yet.</span>';
+ if ($('fc-voice-cat-pill')) $('fc-voice-cat-pill').textContent = fcDeck;
+ if ($('fc-voice-pos-pill')) $('fc-voice-pos-pill').textContent = '0 / 0';
+ if ($('fc-voice-ref-display')) $('fc-voice-ref-display').textContent = 'No verse selected';
+ if (typeof updateCardsTopSummary === 'function') updateCardsTopSummary();
+ return;
+ }
  if (fcIdx >= deck.length) fcIdx = 0;
  const v = deck[fcIdx];
- $('fc-progress').textContent = `Card ${fcIdx + 1} / ${deck.length} • ${v.mastered ? '⭐ Mastered' : 'Learning'}`;
+ const progStr = `Card ${fcIdx + 1} / ${deck.length} • ${v.mastered ? '⭐ Mastered' : 'Learning'}`;
+ $('fc-progress').textContent = progStr;
+ if (selEl) {
+ selEl.innerHTML = `<span>📖 ${escHtml(v.ref)} <span class="small-note">(${escHtml(v.trans || 'CUSTOM')})</span></span><span class="pill">${escHtml(v.category || fcDeck)} • ${fcIdx + 1}/${deck.length}</span>`;
+ }
+ if ($('fc-voice-cat-pill')) $('fc-voice-cat-pill').textContent = v.category || fcDeck;
+ if ($('fc-voice-pos-pill')) $('fc-voice-pos-pill').textContent = progStr;
+ if ($('fc-voice-ref-display')) $('fc-voice-ref-display').textContent = `${v.ref} (${v.trans || 'CUSTOM'})`;
+
  const peekStr = v.text.split(/\s+/).map(w => w[0] + '…').join(' ');
  const formatted = formatFlashcardVerse(v.text);
  const sumHtml = (v.summary && v.summary.trim()) ? `<div style="margin-top:8px;font-size:0.84rem;color:var(--primary);font-weight:600;">💡 ${escHtml(v.summary.trim())}</div>` : '';
@@ -4132,21 +4351,44 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  $('fc-card').classList.toggle('flipped');
  $('fc-front').scrollTop = 0;
  $('fc-back').scrollTop = 0;
- resetVoicePanelForCard();
- syncVoiceModeUI();
  };
- $('fc-prev').onclick = () => { const d = getDeckVerses(); if (!d.length) return; fcIdx = (fcIdx - 1 + d.length) % d.length; fcPeek = false; resetFcReveal(); resetVoicePanelForCard(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
- $('fc-next').onclick = () => { const d = getDeckVerses(); if (!d.length) return; fcIdx = (fcIdx + 1) % d.length; fcPeek = false; resetFcReveal(); resetVoicePanelForCard(); $('fc-card').classList.remove('flipped'); renderFlashcards(); };
- $('fc-flip-side').onclick = () => { fcRefFirst = !fcRefFirst; $('fc-card').classList.remove('flipped'); resetVoicePanelForCard(); renderFlashcards(); };
- $('fc-peek-first').onclick = () => { fcPeek = !fcPeek; renderFlashcards(); };
- $('fc-shuffle').onclick = () => { const d = getDeckVerses(); if (d.length > 1) { fcIdx = Math.floor(Math.random() * d.length); resetFcReveal(); resetVoicePanelForCard(); $('fc-card').classList.remove('flipped'); renderFlashcards(); } };
- $('fc-master').onclick = () => {
+ function stepCardDeck(delta) {
+ const d = getDeckVerses(); if (!d.length) return;
+ fcIdx = (fcIdx + delta + d.length) % d.length;
+ fcPeek = false;
+ resetFcReveal();
+ resetVoicePanelForCard();
+ $('fc-card').classList.remove('flipped');
+ renderFlashcards();
+ }
+ function shuffleCardDeck() {
+ const d = getDeckVerses();
+ if (d.length > 1) {
+ fcIdx = Math.floor(Math.random() * d.length);
+ fcPeek = false;
+ resetFcReveal();
+ resetVoicePanelForCard();
+ $('fc-card').classList.remove('flipped');
+ renderFlashcards();
+ }
+ }
+ function toggleCardMastered() {
  const d = getDeckVerses(); if (!d.length) return;
  d[fcIdx].mastered = !d[fcIdx].mastered;
  state.stats.flashcardsMastered = state.verses.filter(v => v.mastered).length;
  saveState(); renderFlashcards();
  showToast(d[fcIdx].mastered ? '⭐ Marked Mastered!' : 'Moved back to Learning');
- };
+ }
+ $('fc-prev').onclick = () => stepCardDeck(-1);
+ $('fc-next').onclick = () => stepCardDeck(1);
+ $('fc-flip-side').onclick = () => { fcRefFirst = !fcRefFirst; $('fc-card').classList.remove('flipped'); renderFlashcards(); };
+ $('fc-peek-first').onclick = () => { fcPeek = !fcPeek; renderFlashcards(); };
+ $('fc-shuffle').onclick = shuffleCardDeck;
+ $('fc-master').onclick = toggleCardMastered;
+ $('fc-voice-prev').onclick = () => stepCardDeck(-1);
+ $('fc-voice-next').onclick = () => stepCardDeck(1);
+ $('fc-voice-shuffle').onclick = shuffleCardDeck;
+ $('fc-voice-master').onclick = toggleCardMastered;
 
  // ===== CARDS VOICE DICTATION (CURSOR-AWARE) & VERSE TEXT COMPARE =====
  const SpeechRecClass = window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -4342,113 +4584,11 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  titleEl.textContent = '🎤 Voice Recitation';
  }
  if (tipEl) {
- tipEl.innerHTML = 'Say the <strong>Bible reference first</strong>, followed by the <strong>full verse (or verses)</strong>. Tap anywhere in the box to edit or place your cursor.';
+ tipEl.innerHTML = 'Recite only the <strong>verse text</strong> below (no need to say the reference). Tap anywhere in the box to edit or place your cursor.';
  }
  if (ta) {
- ta.placeholder = 'Press Start Dictating and say the Bible reference first, followed by the full verse(s)...';
+ ta.placeholder = 'Press Start Dictating and recite the verse text from memory...';
  }
- }
-
- function spokenNumbersToDigits(str) {
- const ones = {
- zero:0, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9,
- ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15,
- sixteen:16, seventeen:17, eighteen:18, nineteen:19
- };
- const tens = { twenty:20, thirty:30, forty:40, fifty:50, sixty:60, seventy:70, eighty:80, ninety:90 };
- const toks = str.split(/\s+/).filter(Boolean);
- const out = [];
- let i = 0;
- while (i < toks.length) {
- const w = toks[i];
- if ((w === 'one' || w === '1' || w === 'a') && toks[i + 1] === 'hundred') {
- let val = 100;
- i += 2;
- if (toks[i] === 'and') i++;
- if (toks[i] && tens[toks[i]] !== undefined) {
- val += tens[toks[i]];
- i++;
- if (toks[i] && ones[toks[i]] !== undefined && ones[toks[i]] < 10) {
- val += ones[toks[i]];
- i++;
- }
- } else if (toks[i] && ones[toks[i]] !== undefined) {
- val += ones[toks[i]];
- i++;
- } else if (toks[i] && /^\d{1,2}$/.test(toks[i])) {
- val += parseInt(toks[i], 10);
- i++;
- }
- out.push(String(val));
- continue;
- }
- if (tens[w] !== undefined) {
- let val = tens[w];
- i++;
- if (toks[i] && ones[toks[i]] !== undefined && ones[toks[i]] < 10) {
- val += ones[toks[i]];
- i++;
- }
- out.push(String(val));
- continue;
- }
- if (ones[w] !== undefined) {
- out.push(String(ones[w]));
- i++;
- continue;
- }
- out.push(w);
- i++;
- }
- return out;
- }
-
- function normalizeBookSynonym(word) {
- const map = {
- first: '1', '1st': '1', second: '2', '2nd': '2', third: '3', '3rd': '3',
- psalms: 'psalm', revelations: 'revelation', proverb: 'proverbs',
- corinthian: 'corinthians', thessalonian: 'thessalonians', philippian: 'philippians',
- colossian: 'colossians', ephesian: 'ephesians', galatian: 'galatians',
- roman: 'romans', hebrew: 'hebrews'
- };
- return map[word] || word;
- }
-
- function tokenizeReferenceForCompare(rawStr) {
- let s = String(rawStr || '')
- .toLowerCase()
- .replace(/[\u2013\u2014\-–—:/,.;()]/g, ' ')
- .replace(/[\u2018\u2019\u0060\x27]/g, '');
-
- s = s
- .replace(/\bsong\s+of\s+songs\b/g, 'song of solomon')
- .replace(/\bsongs\s+of\s+solomon\b/g, 'song of solomon')
- .replace(/\bsong\s+of\s+solomon\b/g, 'song_of_solomon');
-
- const fillers = new Set(['book', 'of', 'the', 'chapter', 'chapters', 'verse', 'verses', 'v', 'vs', 'to', 'through', 'thru', 'and', 'dash', 'colon', 'hyphen']);
- const numExpanded = spokenNumbersToDigits(s);
- const tokens = [];
- numExpanded.forEach(tok => {
- const clean = normalizeBookSynonym(tok.replace(/[^a-z0-9_]/g, ''));
- if (!clean) return;
- if (clean === 'song_of_solomon') {
- tokens.push({ raw: 'Song', norm: 'song' });
- tokens.push({ raw: 'of', norm: 'of' });
- tokens.push({ raw: 'Solomon', norm: 'solomon' });
- return;
- }
- if (fillers.has(clean)) return;
- tokens.push({ raw: tok, norm: clean });
- });
- return tokens;
- }
-
- function buildTargetReferenceTokens(refStr) {
- const normToks = tokenizeReferenceForCompare(refStr);
- return normToks.map(t => {
- const disp = /^\d+$/.test(t.raw) ? t.raw : (t.raw === 'of' ? 'of' : t.raw.charAt(0).toUpperCase() + t.raw.slice(1));
- return { raw: disp, norm: t.norm };
- });
  }
 
  function tokenizeVerseTextForCompare(textStr) {
@@ -4460,60 +4600,6 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (norm) out.push({ raw, norm });
  }
  return out;
- }
-
- function tokenizeSpokenRefAndVerse(spokenRaw, targetRefTokens) {
- // Cleanly parse any leading spoken reference (converting spoken chapter/verse numbers & ignoring filler words like "chapter"/"verse"/"through")
- // without stripping normal words ("the", "of", "and", etc.) from the verse body.
- const cleanedLead = String(spokenRaw || '').trim().replace(/:/g, ' ');
- const rawParts = cleanedLead.split(/[\s\u2013\u2014\-–—]+/).filter(Boolean);
- const refFillers = new Set(['chapter', 'chapters', 'verse', 'verses', 'v', 'vs', 'through', 'thru', 'to', 'dash', 'colon', 'hyphen']);
- const refNormSet = new Set(targetRefTokens.map(t => t.norm));
-
- // Determine how many leading raw words belong to the spoken reference
- let splitIdx = 0;
- let refMatched = 0;
- const scanLimit = Math.min(rawParts.length, targetRefTokens.length + 10);
- let i = 0;
- while (i < scanLimit && refMatched < targetRefTokens.length) {
- const wLow = normalizeCompareWord(rawParts[i]);
- if (!wLow) { i++; continue; }
- // Check two-word spoken numbers (e.g., "twenty three") or single spoken number
- const nextLow = (i + 1 < scanLimit) ? normalizeCompareWord(rawParts[i + 1]) : '';
- const pairDigits = nextLow ? spokenNumbersToDigits(`${wLow} ${nextLow}`) : [];
- const singleDigits = spokenNumbersToDigits(wLow);
- const candNorm = normalizeBookSynonym(singleDigits[0] || wLow);
-
- if (pairDigits.length === 1 && /^\d+$/.test(pairDigits[0]) && refNormSet.has(pairDigits[0])) {
- refMatched++;
- i += 2;
- splitIdx = i;
- continue;
- }
- if (refNormSet.has(candNorm)) {
- refMatched++;
- i++;
- splitIdx = i;
- continue;
- }
- if (refFillers.has(wLow) || (wLow === 'and' && refMatched > 0 && refMatched < targetRefTokens.length)) {
- i++;
- continue;
- }
- // Allow "book of" before book name
- if (refMatched === 0 && (wLow === 'book' || wLow === 'of' || wLow === 'the')) {
- i++;
- continue;
- }
- // Stop scanning reference prefix once verse body starts
- break;
- }
-
- const refPartStr = rawParts.slice(0, splitIdx).join(' ');
- const bodyPartStr = rawParts.slice(splitIdx).join(' ');
- const spokenRefToks = refPartStr ? tokenizeReferenceForCompare(refPartStr) : [];
- const spokenBodyToks = bodyPartStr ? tokenizeVerseTextForCompare(bodyPartStr) : [];
- return [...spokenRefToks, ...spokenBodyToks];
  }
 
  function runTokenLcsDiff(targetTokens, spokenTokens) {
@@ -4561,15 +4647,12 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
 
  const spokenRaw = $('fc-voice-input').value.trim();
  if (!spokenRaw) {
- showToast('Say the Bible reference first, followed by the full verse(s), then tap Compare.');
+ showToast('Recite or type the verse text first, then tap Compare.');
  return;
  }
 
- const targetRefTokens = buildTargetReferenceTokens(v.ref);
- const targetVerseTokens = tokenizeVerseTextForCompare(v.text);
- const targetTokens = [...targetRefTokens, ...targetVerseTokens];
- const spokenTokens = tokenizeSpokenRefAndVerse(spokenRaw, targetRefTokens);
-
+ const targetTokens = tokenizeVerseTextForCompare(v.text);
+ const spokenTokens = tokenizeVerseTextForCompare(spokenRaw);
  const res = runTokenLcsDiff(targetTokens, spokenTokens);
 
  $('fc-voice-score-title').textContent = `${v.ref} — ${res.matchedCount} / ${res.totalTarget} words`;
@@ -4588,7 +4671,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (res.pct === 100) {
  playChime('win');
  launchFireworks();
- showToast('🎉 100% Exact Reference & Verse Match!');
+ showToast('🎉 100% Exact Verse Match!');
  } else if (res.pct >= 80) {
  playChime('word');
  showToast(`Nice! ${res.pct}% match.`);
@@ -4599,12 +4682,28 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
 
  $('fc-voice-toggle').onclick = (e) => {
  if (e && e.stopPropagation) e.stopPropagation();
- const panel = $('fc-voice-panel');
- const willOpen = !panel.classList.contains('open');
- panel.classList.toggle('open', willOpen);
- $('fc-voice-toggle').classList.toggle('btn-primary', willOpen);
- if (!willOpen) stopVoiceRecognition('Ready');
- else panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+ const nextMode = (cardsMode === 'voice') ? null : 'voice';
+ setCardsMode(nextMode);
+ if (nextMode === 'voice') {
+ renderFlashcards();
+ $('fc-voice-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+ }
+ };
+
+ $('fc-flashcard-toggle').onclick = (e) => {
+ if (e && e.stopPropagation) e.stopPropagation();
+ const nextMode = (cardsMode === 'flashcard') ? null : 'flashcard';
+ if (nextMode === 'flashcard') {
+ // Default to showing the full verse when opening Flashcards
+ state.settings.fcRevealMode = 'all';
+ resetFcReveal();
+ saveState();
+ }
+ setCardsMode(nextMode);
+ if (nextMode === 'flashcard') {
+ renderFlashcards();
+ $('fc-flashcard-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+ }
  };
 
  $('fc-voice-rec').onclick = () => {
@@ -6205,6 +6304,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  document.querySelectorAll('[data-wscale]').forEach(b => {
  b.classList.toggle('active', parseInt(b.dataset.wscale, 10) === ws);
  });
+ if ($('topbar-version-pill')) $('topbar-version-pill').textContent = APP_VERSION;
  $('updates-version-pill').textContent = APP_VERSION;
  $('about-version-pill').textContent = APP_VERSION;
  $('about-version-text').textContent = `Bible Word ${APP_VERSION}`;
@@ -6351,7 +6451,7 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
  if (tab === 'books') switchBooksSubtab(state.settings.booksSubtab || 'map');
  if (tab === 'library') renderLibrary();
  if (tab !== 'cards' && typeof stopVoiceRecognition === 'function' && voiceListening) stopVoiceRecognition('Paused');
- if (tab === 'cards') renderFlashcards();
+ if (tab === 'cards') { setCardsMode(null); renderFlashcards(); }
  if (tab === 'settings') { syncSettingsUI(); renderBadges(); }
  if (typeof updateScrollFabs === 'function') { requestAnimationFrame(updateScrollFabs); setTimeout(updateScrollFabs, 120); }
  }
@@ -6514,6 +6614,8 @@ body.cards-top-collapsed.bottom-nav-collapsed .fc-scene { height: 410px; }
 
  const toggleBooksTop = () => {
  state.settings.booksTopCollapsed = !state.settings.booksTopCollapsed;
+ if ($('topbar-version-pill')) $('topbar-version-pill').textContent = APP_VERSION;
+ setCardsMode(null);
  applyCollapsibleBarsUI(false);
  saveState();
  };
