@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="21">
+<meta name="app-version" content="22">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -82,6 +82,9 @@
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html {
+ font-size: calc(16px * var(--device-scale, 1));
+}
 html, body {
  margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -342,8 +345,8 @@ body.bottom-nav-collapsed .scroll-fab-wrap {
 
 /* Preview bar */
 .preview-bar {
- display: flex; align-items: center; justify-content: center; gap: 4px;
- min-height: 36px; margin-bottom: 6px;
+ display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px;
+ min-height: 36px; margin-bottom: 6px; max-width: 100%;
 }
 .preview-chip {
  min-width: 28px; height: 30px; padding: 0 6px; border-radius: 8px;
@@ -1300,59 +1303,102 @@ body.cards-top-collapsed .cards-mode-stack {
  margin: 0 0 6px;
 }
 
-/* ===== v21 Portrait Phone Auto-Fit Layout (iPad & Landscape Untouched) ===== */
-@media (max-width: 699px) and (orientation: portrait) {
- .topbar { padding: 6px 10px; gap: 4px; }
- .brand { font-size: 0.95rem; gap: 6px; }
- .brand-badge { width: 26px; height: 26px; font-size: 0.9rem; border-radius: 7px; }
- .brand-ver { font-size: 0.66rem; padding: 1px 6px; }
- .pill { font-size: 0.72rem; padding: 3px 7px; }
- .icon-btn { width: 32px; height: 32px; font-size: 1rem; border-radius: 9px; }
- .main-area { padding: 6px 8px 8px; }
-
- .verses-top-toggle-bar { padding: 4px 8px; margin-bottom: 5px; font-size: 0.76rem; }
- .bm-subtabs { margin-bottom: 5px; }
- .bm-subtabs button { padding: 6px 8px; font-size: 0.78rem; }
- .verses-nav-bar { margin-bottom: 5px; padding: 4px 6px; gap: 5px; }
- .verses-group-select { padding: 5px 8px; font-size: 0.78rem; }
- .play-header { margin-bottom: 5px; gap: 4px; }
- .mode-toggle button { padding: 4px 9px; font-size: 0.74rem; }
- .token-pill, .chunk-pill { font-size: 0.72rem; padding: 3px 7px; }
-
- .board-card {
- padding: 7px 8px 8px;
- margin-bottom: 5px;
- border-radius: 13px;
- max-height: 23vh;
+/* ===== v22 Zero-Clip & All-Tab Portrait Phone Scaling (iPad & Landscape Preserved) ===== */
+.board-card { overflow-x: hidden; }
+.word-group { max-width: 100%; }
+.preview-bar.compact-chips .preview-chip {
+ min-width: 22px; height: 24px; font-size: 0.78rem; padding: 0 4px; border-radius: 6px;
+}
+@media (min-width: 700px) {
+ .preview-bar.compact-chips .preview-chip {
+ min-width: 28px; height: 32px; font-size: 0.96rem; padding: 0 6px; border-radius: 8px;
  }
- body.v-collapse-1 .board-card { max-height: 28vh; }
- body.v-collapse-2 .board-card { max-height: 33vh; }
- body.v-collapse-3 .board-card { max-height: 39vh; }
-
- .ref-row-wrap { gap: 4px; padding-bottom: 5px; margin-bottom: 6px; }
- .verse-words-wrap { gap: 5px 4px; }
- .word-group { gap: 1.5px; padding: 1.5px 2px; }
- .tile { width: 22px; height: 25px; font-size: 0.8rem; border-radius: 6px; }
- .tile.ref-tile { width: 20px; height: 23px; font-size: 0.74rem; border-radius: 5px; }
- .punct { font-size: 0.85rem; }
-
- .preview-bar { min-height: 28px; margin-bottom: 4px; gap: 3px; }
- .preview-chip { min-width: 24px; height: 25px; font-size: 0.84rem; border-radius: 6px; padding: 0 5px; }
- .preview-placeholder { font-size: 0.74rem; }
-
- .wheel-tools-wrap { margin: 0 0 4px; }
- .wheel-tools-toggle { padding: 3px 11px; font-size: 0.7rem; margin-bottom: 4px; }
- .play-tools { gap: 4px; }
- .play-tools .btn-sm { padding: 4px 7px; font-size: 0.72rem; border-radius: 8px; }
-
- .wheel-wrap { margin: 2px auto 4px; }
- .wheel-center-badge { width: 42px; height: 42px; font-size: 0.68rem; }
-
- .bottom-nav { padding: 5px 8px 6px; }
- .nav-btn { padding: 3px 2px; font-size: 0.68rem; gap: 2px; }
- .nav-btn .ico { font-size: 1.12rem; }
 }
 
+@media (max-width: 699px) and (orientation: portrait) {
+ /* Scale root rem down across ALL 5 tabs (Verses, Books, Library, Cards, Settings) */
+ html {
+ font-size: calc(13.2px * var(--device-scale, 1));
+ }
+ .topbar { padding: 5px 10px; gap: 4px; }
+ .brand { font-size: 0.96rem; gap: 5px; }
+ .brand-badge { width: 24px; height: 24px; font-size: 0.88rem; border-radius: 7px; }
+ .brand-ver { font-size: 0.66rem; padding: 1px 6px; }
+ .pill { font-size: 0.74rem; padding: 2px 7px; }
+ .icon-btn { width: 30px; height: 30px; font-size: 0.96rem; border-radius: 8px; }
+ .main-area { padding: 6px 8px 8px; }
+
+ /* Global compact cards, buttons, chips, inputs across all tabs */
+ .card { padding: 10px 11px; border-radius: 14px; margin-bottom: 8px; }
+ .card h3 { font-size: 0.98rem; margin-bottom: 6px; }
+ .btn { padding: 7px 11px; font-size: 0.84rem; border-radius: 10px; }
+ .btn-sm { padding: 5px 8px; font-size: 0.78rem; border-radius: 8px; }
+ .chip { padding: 4px 9px; font-size: 0.78rem; }
+ .chip-row { gap: 5px; }
+ input[type="text"], textarea, select { padding: 7px 9px; font-size: 0.88rem; border-radius: 10px; }
+ label.field-lbl { margin: 6px 0 3px; font-size: 0.78rem; }
+
+ /* Verses Tab */
+ .verses-top-toggle-bar, .books-top-bar, .cards-top-bar { padding: 4px 8px; margin-bottom: 5px; font-size: 0.78rem; }
+ .bm-subtabs { margin-bottom: 5px; }
+ .bm-subtabs button { padding: 5px 8px; font-size: 0.8rem; }
+ .verses-nav-bar { margin-bottom: 5px; padding: 4px 6px; gap: 5px; }
+ .verses-group-select { padding: 4px 7px; font-size: 0.8rem; }
+ .play-header { margin-bottom: 4px; gap: 4px; }
+ .mode-toggle button { padding: 4px 8px; font-size: 0.76rem; }
+ .token-pill, .chunk-pill { font-size: 0.74rem; padding: 2px 7px; }
+
+ .board-card {
+ padding: 6px 7px 7px;
+ margin-bottom: 4px;
+ border-radius: 12px;
+ max-height: 22vh;
+ }
+ body.v-collapse-1 .board-card { max-height: 27vh; }
+ body.v-collapse-2 .board-card { max-height: 32vh; }
+ body.v-collapse-3 .board-card { max-height: 38vh; }
+
+ .ref-row-wrap { gap: 3px; padding-bottom: 4px; margin-bottom: 5px; }
+ .verse-words-wrap { gap: 4px 3px; }
+ .word-group { gap: 1.5px; padding: 1.5px 2px; }
+ .tile { width: 20px; height: 23px; font-size: 0.78rem; border-radius: 5px; border-width: 1.5px; }
+ .tile.ref-tile { width: 18px; height: 21px; font-size: 0.72rem; border-radius: 4px; }
+ .punct { font-size: 0.82rem; }
+
+ .preview-bar { min-height: 24px; margin-bottom: 3px; gap: 3px; }
+ .preview-chip { min-width: 21px; height: 22px; font-size: 0.8rem; border-radius: 5px; padding: 0 4px; }
+ .preview-placeholder { font-size: 0.74rem; }
+
+ .wheel-tools-wrap { margin: 0 0 3px; }
+ .wheel-tools-toggle { padding: 2px 10px; font-size: 0.72rem; margin-bottom: 3px; }
+ .play-tools { gap: 4px; }
+ .play-tools .btn-sm { padding: 4px 7px; font-size: 0.74rem; border-radius: 7px; }
+
+ .wheel-wrap { margin: 2px auto 3px; }
+ .wheel-center-badge { width: 38px; height: 38px; font-size: 0.68rem; }
+
+ /* Books & Word Search */
+ .bm-grid { max-width: min(92vw, 330px); }
+ .bm-grid-card { padding: 7px; }
+
+ /* Library */
+ .lib-pill-head { padding: 8px 10px; }
+ .lib-pill-body { padding: 0 10px 10px; }
+
+ /* Cards & Voice */
+ .cards-mode-btn { padding: 9px 12px; font-size: 0.92rem; }
+ .fc-scene { height: 210px; margin: 7px 0; }
+ body.cards-top-collapsed .fc-scene { height: 270px; }
+ .fc-face { padding: 13px; border-radius: 14px; }
+ .fc-ref { font-size: 1.2rem; }
+ .fc-text { font-size: 0.96rem; line-height: 1.42; }
+ .fc-voice-textarea { min-height: 74px; }
+
+ /* Bottom Navigation */
+ .bottom-nav { padding: 4px 8px 5px; }
+ .nav-btn { padding: 3px 2px; font-size: 0.7rem; gap: 1px; }
+ .nav-btn .ico { font-size: 1.08rem; }
+}
 </style>
 </head>
 <body>
@@ -1363,7 +1409,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <div class="brand">
  <div class="brand-badge">📖</div>
  <span>Bible Word</span>
- <span class="brand-ver" id="topbar-version-pill">v21</span>
+ <span class="brand-ver" id="topbar-version-pill">v22</span>
  </div>
  <div class="top-stats">
  <button class="install-pill" id="btn-install-top" title="Install App">⬇ Install</button>
@@ -1815,7 +1861,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v21</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v22</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -1844,6 +1890,15 @@ body.cards-top-collapsed .cards-mode-stack {
  <span>Ambient Weather Animations</span>
  <input type="checkbox" id="set-ambient" checked>
  </div>
+ <label class="field-lbl">This Device Display Scale: <span id="device-scale-val">100%</span></label>
+ <p class="small-note" style="margin:0 0 6px;">Saved only on this device (won't affect your other devices when restoring backups).</p>
+ <div class="chip-row">
+ <button class="chip" data-dscale="75" type="button">Extra Compact (75%)</button>
+ <button class="chip" data-dscale="85" type="button">Compact (85%)</button>
+ <button class="chip" data-dscale="100" type="button">Standard (100%)</button>
+ <button class="chip" data-dscale="115" type="button">Large (115%)</button>
+ </div>
+ <input type="range" id="set-device-scale" min="70" max="120" step="5" value="100" style="width:100%;">
  </div>
  </div>
 
@@ -1973,12 +2028,12 @@ body.cards-top-collapsed .cards-mode-stack {
 
  <div class="card" id="about-card">
  <button class="settings-collapse-btn" data-settings-target="settings-about-body" type="button" aria-expanded="false">
- <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v21</span></span>
+ <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v22</span></span>
  <span class="settings-chev" aria-hidden="true">▾</span>
  </button>
  <div class="settings-collapse-body" id="settings-about-body">
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v21</span> • <strong>Build:</strong> Dec 26, 2026</p>
- <p class="small-note" style="margin:0;">Top-banner version badge, portrait phone auto-fit layout, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v22</span> • <strong>Build:</strong> Dec 26, 2026</p>
+ <p class="small-note" style="margin:0;">All-tab portrait phone scaling with per-device Display Scale control, live height-fit Letter Wheel, zero-clip long-word auto-sizing for iPad &amp; phone, top-banner version badge, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </div>
  </section>
@@ -2093,7 +2148,7 @@ body.cards-top-collapsed .cards-mode-stack {
 
 <script>
 (() => {
- const APP_VERSION_NUM = 21;
+ const APP_VERSION_NUM = 22;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -2726,8 +2781,8 @@ body.cards-top-collapsed .cards-mode-stack {
  let particles = [];
  let rainRipples = [];
  function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
- window.addEventListener('resize', () => { resizeCanvas(); if (puzzle) renderWheel(); if (typeof updateScrollFabs === 'function') updateScrollFabs(); });
- window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); if (puzzle) renderWheel(); if (typeof updateScrollFabs === 'function') updateScrollFabs(); }, 180));
+ window.addEventListener('resize', () => { resizeCanvas(); if (puzzle) { renderBoard(); renderWheel(); } if (typeof updateScrollFabs === 'function') updateScrollFabs(); });
+ window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); if (puzzle) { renderBoard(); renderWheel(); } if (typeof updateScrollFabs === 'function') updateScrollFabs(); }, 220));
  resizeCanvas();
 
  function drawSnowflake(ctx, radius, alpha) {
@@ -3231,9 +3286,32 @@ body.cards-top-collapsed .cards-mode-stack {
 
  const showHintFirst = w.isRef ? state.settings.hintRef : state.settings.hintVerse;
 
+ // Zero-clip auto-fit for long words (prevents clipping on portrait iPad & phone)
+ const boardEl = $('board-card');
+ const isTabletW = window.innerWidth >= 700;
+ const isPortPhoneW = !isTabletW && window.innerHeight > window.innerWidth;
+ const dScale = (typeof getDeviceScale === 'function' ? getDeviceScale() : 100) / 100;
+ const availBoardW = Math.max(200, ((boardEl && boardEl.clientWidth) ? boardEl.clientWidth : Math.min(window.innerWidth - 24, 540)) - (isTabletW ? 52 : 24));
+ const baseTileW = isTabletW ? (w.isRef ? 36 : 40) : (isPortPhoneW ? (w.isRef ? 18 : 20) : (w.isRef ? 24 : 25));
+ const baseTileH = isTabletW ? (w.isRef ? 42 : 46) : (isPortPhoneW ? (w.isRef ? 21 : 23) : (w.isRef ? 27 : 29));
+ const tileGap = isTabletW ? 4 : 2;
+ const punctW = w.punct ? (isTabletW ? 14 : 9) : 0;
+ const neededW = (w.target.length * baseTileW) + Math.max(0, w.target.length - 1) * tileGap + punctW + 10;
+ let fitW = null, fitH = null, fitFont = null;
+ if (neededW > availBoardW && w.target.length > 0) {
+ fitW = Math.max(14, Math.floor((availBoardW - punctW - 10 - Math.max(0, w.target.length - 1) * tileGap) / w.target.length));
+ fitH = Math.max(18, Math.round(fitW * (baseTileH / baseTileW)));
+ fitFont = Math.max(10, Math.round(fitW * 0.56));
+ }
+
  for (let cIdx = 0; cIdx < w.target.length; cIdx++) {
  const tile = document.createElement('div');
  tile.className = 'tile' + (w.isRef ? ' ref-tile' : '');
+ if (fitW !== null) {
+ tile.style.width = `${fitW}px`;
+ tile.style.height = `${fitH}px`;
+ tile.style.fontSize = `${fitFont}px`;
+ }
  const colorClass = `tc-${(wIdx + cIdx) % 5}`;
 
  if (w.solved) {
@@ -3290,6 +3368,8 @@ body.cards-top-collapsed .cards-mode-stack {
  function renderPreview() {
  const bar = $('preview-bar');
  bar.innerHTML = '';
+ const previewLen = repairState ? repairState.chars.length : typedChars.length;
+ bar.classList.toggle('compact-chips', previewLen >= 10);
  if (repairState) {
  repairState.chars.forEach((ch, idx) => {
  const chip = document.createElement('div');
@@ -3318,41 +3398,53 @@ body.cards-top-collapsed .cards-mode-stack {
  const visible = wheelTiles.filter(t => !zappedChars.has(t.ch));
  const n = visible.length;
  const isTablet = window.innerWidth >= 700;
- const isPortraitPhone = !isTablet && window.innerHeight > window.innerWidth;
+ const isPortrait = window.innerHeight > window.innerWidth;
+ const isPortraitPhone = !isTablet && isPortrait;
  const scale = (parseInt(state.settings.wheelScale, 10) || 100) / 100;
+ const dScale = (typeof getDeviceScale === 'function' ? getDeviceScale() : 100) / 100;
  const collapsedCount = (state.settings.versesTopCollapsed ? 1 : 0)
  + (state.settings.versesToolsCollapsed ? 1 : 0)
  + (state.settings.bottomNavCollapsed ? 1 : 0);
  const collapseBoost = 1 + (collapsedCount * 0.05);
  const baseSize = n >= 10
- ? (isTablet ? 370 : (isPortraitPhone ? 248 : 284))
+ ? (isTablet ? 360 : (isPortraitPhone ? 236 : 276))
  : (n >= 8
- ? (isTablet ? 340 : (isPortraitPhone ? 228 : 256))
- : (isTablet ? 310 : (isPortraitPhone ? 208 : 228)));
+ ? (isTablet ? 332 : (isPortraitPhone ? 216 : 250))
+ : (isTablet ? 304 : (isPortraitPhone ? 198 : 224)));
  let maxAllowed = isTablet
- ? Math.min(440 + collapsedCount * 14, Math.floor(window.innerWidth * 0.90))
- : Math.min(340 + collapsedCount * 10, Math.floor(window.innerWidth * 0.92));
- if (isPortraitPhone) {
- const reservedH = 385
- - (state.settings.versesTopCollapsed ? 76 : 0)
- - (state.settings.versesToolsCollapsed ? 46 : 0)
- - (state.settings.bottomNavCollapsed ? 52 : 0);
- const maxByHeight = Math.max(168, Math.min(285, Math.floor(window.innerHeight - reservedH)));
- maxAllowed = Math.min(maxAllowed, maxByHeight);
+ ? Math.min(430 + collapsedCount * 14, Math.floor(window.innerWidth * 0.88))
+ : Math.min(320 + collapsedCount * 10, Math.floor(window.innerWidth * 0.90));
+
+ // Measure actual remaining vertical height on screen in portrait so the wheel fits cleanly below the tools
+ if (isPortrait) {
+ const wrapRect = wrap.getBoundingClientRect();
+ const navWrap = document.querySelector('.bottom-nav-wrap');
+ const navH = navWrap ? navWrap.getBoundingClientRect().height : (state.settings.bottomNavCollapsed ? 24 : 68);
+ if (wrapRect.top > 0) {
+ const availH = Math.floor(window.innerHeight - wrapRect.top - navH - 12);
+ if (availH > 120) {
+ const minFloor = isTablet ? 240 : 156;
+ maxAllowed = Math.min(maxAllowed, Math.max(minFloor, availH));
  }
- const minSize = isPortraitPhone ? 168 : 190;
- const size = Math.max(minSize, Math.min(maxAllowed, Math.round(baseSize * scale * collapseBoost)));
+ }
+ }
+
+ const minSize = isPortraitPhone ? 156 : 190;
+ const effectiveScale = isPortraitPhone ? (scale * Math.min(1.05, dScale)) : scale;
+ const size = Math.max(minSize, Math.min(maxAllowed, Math.round(baseSize * effectiveScale * collapseBoost)));
  wrap.style.width = `${size}px`;
  wrap.style.height = `${size}px`;
 
  const cx = size / 2, cy = size / 2;
- const rad = size * (n >= 10 ? 0.395 : (n >= 8 ? 0.375 : 0.345));
  const idealTile = isTablet
- ? Math.round(62 * Math.min(scale, 1.18))
- : Math.round((isPortraitPhone && size < 210 ? 42 : 48) * Math.min(scale, 1.15));
- const maxNoOverlap = n > 0 ? Math.floor((2 * Math.PI * rad / n) * 0.78) : idealTile;
- const tileDia = Math.max(isPortraitPhone ? 32 : 36, Math.min(idealTile, maxNoOverlap));
- const fontPx = Math.max(14, Math.round(tileDia * 0.43));
+ ? Math.round(60 * Math.min(scale, 1.15))
+ : Math.round((isPortraitPhone && size < 205 ? 39 : 46) * Math.min(effectiveScale, 1.12));
+ const prelimRad = size * (n >= 10 ? 0.385 : (n >= 8 ? 0.37 : 0.345));
+ const maxNoOverlap = n > 0 ? Math.floor((2 * Math.PI * prelimRad / n) * 0.76) : idealTile;
+ const tileDia = Math.max(isPortraitPhone ? 30 : 35, Math.min(idealTile, maxNoOverlap));
+ // Guarantee outer wheel tiles never clip past the wheel perimeter
+ const rad = Math.max(24, Math.min(prelimRad, (size / 2) - (tileDia / 2) - 5));
+ const fontPx = Math.max(13, Math.round(tileDia * 0.43));
 
  visible.forEach((t, i) => {
  const ang = (i / n) * Math.PI * 2 - Math.PI / 2;
@@ -6285,7 +6377,36 @@ body.cards-top-collapsed .cards-mode-stack {
  });
  }
 
+ const DEVICE_SCALE_KEY = 'bible_word_device_scale_v1';
+ function getDeviceScale() {
+ try {
+ const raw = localStorage.getItem(DEVICE_SCALE_KEY);
+ if (raw) {
+ const n = parseInt(raw, 10);
+ if (n >= 70 && n <= 120) return n;
+ }
+ } catch (e) {}
+ return 100;
+ }
+ function applyDeviceScale(val, save = true) {
+ const pct = Math.max(70, Math.min(120, parseInt(val, 10) || 100));
+ document.documentElement.style.setProperty('--device-scale', String(pct / 100));
+ if (save) {
+ try { localStorage.setItem(DEVICE_SCALE_KEY, String(pct)); } catch (e) {}
+ }
+ if ($('set-device-scale')) $('set-device-scale').value = pct;
+ if ($('device-scale-val')) $('device-scale-val').textContent = `${pct}%`;
+ document.querySelectorAll('[data-dscale]').forEach(b => {
+ b.classList.toggle('active', parseInt(b.dataset.dscale, 10) === pct);
+ });
+ if (typeof puzzle !== 'undefined' && puzzle) {
+ requestAnimationFrame(() => { renderBoard(); renderWheel(); });
+ }
+ if (typeof updateScrollFabs === 'function') requestAnimationFrame(updateScrollFabs);
+ }
+
  function syncSettingsUI() {
+ applyDeviceScale(getDeviceScale(), false);
  $('set-ambient').checked = !!state.settings.ambient;
  $('set-sfx').checked = !!state.settings.sfx;
  $('set-bgm').checked = !!state.settings.bgm;
@@ -6304,6 +6425,7 @@ body.cards-top-collapsed .cards-mode-stack {
  document.querySelectorAll('[data-wscale]').forEach(b => {
  b.classList.toggle('active', parseInt(b.dataset.wscale, 10) === ws);
  });
+ applyDeviceScale(getDeviceScale(), false);
  if ($('topbar-version-pill')) $('topbar-version-pill').textContent = APP_VERSION;
  $('updates-version-pill').textContent = APP_VERSION;
  $('about-version-pill').textContent = APP_VERSION;
@@ -6361,6 +6483,12 @@ body.cards-top-collapsed .cards-mode-stack {
  $('set-chunk-verses').onchange = (e) => { state.settings.chunkLongVerses = e.target.checked; saveState(); if (puzzle) startPuzzle(puzzle.verse.id); };
  $('set-long-spell').onchange = (e) => { state.settings.longWordSpellMaxWrong = parseInt(e.target.value, 10); saveState(); };
  $('set-decoys').onchange = (e) => { state.settings.decoys = parseInt(e.target.value, 10); buildWheelForCurrentStep(); saveState(); };
+ if ($('set-device-scale')) {
+ $('set-device-scale').oninput = (e) => applyDeviceScale(e.target.value, true);
+ }
+ document.querySelectorAll('[data-dscale]').forEach(b => {
+ b.onclick = () => applyDeviceScale(b.dataset.dscale, true);
+ });
  $('set-wheel-scale').oninput = (e) => {
  state.settings.wheelScale = parseInt(e.target.value, 10);
  syncSettingsUI();
@@ -6850,6 +6978,7 @@ body.cards-top-collapsed .cards-mode-stack {
  $('btn-verse-next').onclick = () => stepVerseInGroup(1);
  applyCollapsibleBarsUI(false);
  startPuzzle(state.currentVerseId);
+ requestAnimationFrame(() => { if (puzzle) { renderBoard(); renderWheel(); } });
  refreshVersesNavBar();
  switchVersesSubtab(state.settings.versesSubtab || 'wheel');
  initPWA();
