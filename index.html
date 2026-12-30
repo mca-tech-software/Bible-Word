@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="25">
+<meta name="app-version" content="26">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -1629,6 +1629,20 @@ body.cards-top-collapsed .cards-mode-stack {
  transform: scale(0.94);
 }
 
+
+/* ===== v26 Phone Board Height Cap & Wheel Bottom Clearance ===== */
+@media (max-width: 699px) and (orientation: portrait) {
+ .board-card {
+ max-height: 24vh;
+ }
+ body.v-collapse-1 .board-card { max-height: 27vh; }
+ body.v-collapse-2 .board-card { max-height: 30vh; }
+ body.v-collapse-3 .board-card { max-height: 34vh; }
+ .wheel-section {
+ padding-bottom: 14px;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -1639,7 +1653,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <div class="brand">
  <div class="brand-badge">📖</div>
  <span>Bible Word</span>
- <span class="brand-ver" id="topbar-version-pill">v25</span>
+ <span class="brand-ver" id="topbar-version-pill">v26</span>
  </div>
  <div class="top-stats">
  <button class="install-pill" id="btn-install-top" title="Install App">⬇ Install</button>
@@ -2154,7 +2168,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v25</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v26</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -2321,12 +2335,12 @@ body.cards-top-collapsed .cards-mode-stack {
 
  <div class="card" id="about-card">
  <button class="settings-collapse-btn" data-settings-target="settings-about-body" type="button" aria-expanded="false">
- <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v25</span></span>
+ <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v26</span></span>
  <span class="settings-chev" aria-hidden="true">▾</span>
  </button>
  <div class="settings-collapse-body" id="settings-about-body">
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v25</span> • <strong>Build:</strong> Dec 30, 2026</p>
- <p class="small-note" style="margin:0;">Live in-tile letter entry with Tools underneath the wheel, multi-book Bible Reading Tracker (Psalms &amp; Proverbs on top, + Add Book / Remove for OT &amp; NT, instant +/− steppers), manual-only cache-first app updates, height-aware iPad/phone detection, dedicated side-by-side phone landscape layout, zero-clip iPad landscape &amp; long-word auto-sizing, per-device Display Scale control, top-banner version badge, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v26</span> • <strong>Build:</strong> Dec 30, 2026</p>
+ <p class="small-note" style="margin:0;">6-word phone verse chunks with wheel clearance above the bottom menu handle, instant-boot multi-book Bible Reading Tracker steppers, live in-tile letter entry with Tools underneath the wheel, multi-book Bible Reading Tracker (Psalms &amp; Proverbs on top, + Add Book / Remove for OT &amp; NT, instant +/− steppers), manual-only cache-first app updates, height-aware iPad/phone detection, dedicated side-by-side phone landscape layout, zero-clip iPad landscape &amp; long-word auto-sizing, per-device Display Scale control, top-banner version badge, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </div>
  </section>
@@ -2442,7 +2456,7 @@ body.cards-top-collapsed .cards-mode-stack {
 
 <script>
 (() => {
- const APP_VERSION_NUM = 25;
+ const APP_VERSION_NUM = 26;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -3437,16 +3451,19 @@ body.cards-top-collapsed .cards-mode-stack {
  const chunks = [];
  const bodyStart = refWords.length;
  const totalBody = bodyWords.length;
- if (!state.settings.chunkLongVerses || totalBody <= 10) {
+ const isTabletChunk = window.innerWidth >= 700 && window.innerHeight >= 550;
+ const maxChunkWords = isTabletChunk ? 10 : 6;
+ const minBreakOffset = isTabletChunk ? 4 : 2;
+ if (!state.settings.chunkLongVerses || totalBody <= maxChunkWords) {
  chunks.push({ start: bodyStart, end: allWords.length });
  } else {
  let pos = 0;
  while (pos < totalBody) {
- let maxEnd = Math.min(pos + 10, totalBody);
+ let maxEnd = Math.min(pos + maxChunkWords, totalBody);
  let chosenEnd = maxEnd;
- // Prefer a natural sentence end (. ! ?) between words 5 and 10 if more words remain
+ // Prefer a natural sentence end (. ! ?) if more words remain
  if (maxEnd < totalBody) {
- for (let k = maxEnd - 1; k >= pos + 4; k--) {
+ for (let k = maxEnd - 1; k >= pos + minBreakOffset; k--) {
  if (/[.!?]/.test(bodyWords[k].punct || '')) {
  chosenEnd = k + 1;
  break;
@@ -3714,15 +3731,16 @@ body.cards-top-collapsed .cards-mode-stack {
  ? Math.min(420 + collapsedCount * 12, colW, Math.floor(window.innerWidth * 0.88))
  : Math.min(340 + collapsedCount * 10, colW, Math.floor(window.innerWidth * 0.92));
 
- // In landscape (phone & iPad), also fit cleanly within remaining vertical space below tools
- if (isLandscape) {
+ // Fit cleanly within remaining vertical space above bottom nav & Swipe-up handle (all phone orientations & iPad landscape)
+ if (isLandscape || !isTablet) {
  const wrapRect = wrap.getBoundingClientRect();
  const navWrap = document.querySelector('.bottom-nav-wrap');
- const navH = navWrap ? navWrap.getBoundingClientRect().height : (state.settings.bottomNavCollapsed ? 20 : 58);
+ const navH = navWrap ? navWrap.getBoundingClientRect().height : (state.settings.bottomNavCollapsed ? 32 : 68);
+ const clearance = (!isTablet && !isLandscape) ? 18 : 10;
  if (wrapRect.top > 0) {
- const availH = Math.floor(window.innerHeight - wrapRect.top - navH - 10);
+ const availH = Math.floor(window.innerHeight - wrapRect.top - navH - clearance);
  if (availH > 110) {
- const minFloor = isTablet ? 230 : 140;
+ const minFloor = isTablet ? 230 : (isPhoneLandscape ? 140 : 168);
  maxAllowed = Math.min(maxAllowed, Math.max(minFloor, availH));
  }
  }
@@ -4429,8 +4447,6 @@ body.cards-top-collapsed .cards-mode-stack {
  state.settings.fcRevealMode = 'all';
  resetFcReveal();
  setCardsMode(null);
- initReadingTrackerEvents();
- renderReadingTracker();
  resetVoicePanelForCard();
  $('fc-card').classList.remove('flipped');
  switchTab('cards');
@@ -7567,6 +7583,8 @@ body.cards-top-collapsed .cards-mode-stack {
  renderLibrary();
  renderFlashcards();
  renderBadges();
+ initReadingTrackerEvents();
+ renderReadingTracker();
  $('verses-group-select').onchange = (e) => {
  state.settings.versesGroup = e.target.value;
  const groupVerses = getVersesInSelectedGroup();
