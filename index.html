@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="26">
+<meta name="app-version" content="27">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -1653,7 +1653,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <div class="brand">
  <div class="brand-badge">📖</div>
  <span>Bible Word</span>
- <span class="brand-ver" id="topbar-version-pill">v26</span>
+ <span class="brand-ver" id="topbar-version-pill">v27</span>
  </div>
  <div class="top-stats">
  <button class="install-pill" id="btn-install-top" title="Install App">⬇ Install</button>
@@ -2168,7 +2168,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v26</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v27</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -2335,11 +2335,11 @@ body.cards-top-collapsed .cards-mode-stack {
 
  <div class="card" id="about-card">
  <button class="settings-collapse-btn" data-settings-target="settings-about-body" type="button" aria-expanded="false">
- <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v26</span></span>
+ <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v27</span></span>
  <span class="settings-chev" aria-hidden="true">▾</span>
  </button>
  <div class="settings-collapse-body" id="settings-about-body">
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v26</span> • <strong>Build:</strong> Dec 30, 2026</p>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v27</span> • <strong>Build:</strong> Dec 30, 2026</p>
  <p class="small-note" style="margin:0;">6-word phone verse chunks with wheel clearance above the bottom menu handle, instant-boot multi-book Bible Reading Tracker steppers, live in-tile letter entry with Tools underneath the wheel, multi-book Bible Reading Tracker (Psalms &amp; Proverbs on top, + Add Book / Remove for OT &amp; NT, instant +/− steppers), manual-only cache-first app updates, height-aware iPad/phone detection, dedicated side-by-side phone landscape layout, zero-clip iPad landscape &amp; long-word auto-sizing, per-device Display Scale control, top-banner version badge, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </div>
@@ -2456,7 +2456,7 @@ body.cards-top-collapsed .cards-mode-stack {
 
 <script>
 (() => {
- const APP_VERSION_NUM = 26;
+ const APP_VERSION_NUM = 27;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -2511,6 +2511,38 @@ body.cards-top-collapsed .cards-mode-stack {
  };
 
  let state = loadState();
+ function cloneReadingTrackerState(raw) {
+ if (!raw || typeof raw !== 'object') {
+ return {
+ psalmsChap: 1,
+ proverbsChap: 1,
+ otList: [{ book: 'Genesis', chap: 1 }],
+ ntList: [{ book: 'Matthew', chap: 1 }]
+ };
+ }
+ const out = {
+ psalmsChap: raw.psalmsChap ?? 1,
+ proverbsChap: raw.proverbsChap ?? 1
+ };
+ if (Array.isArray(raw.otList) && raw.otList.length) {
+ out.otList = raw.otList.map(x => ({ book: x && x.book, chap: x && x.chap }));
+ } else if (raw.otBook) {
+ out.otBook = raw.otBook;
+ out.otChap = raw.otChap ?? 1;
+ } else {
+ out.otList = [{ book: 'Genesis', chap: 1 }];
+ }
+ if (Array.isArray(raw.ntList) && raw.ntList.length) {
+ out.ntList = raw.ntList.map(x => ({ book: x && x.book, chap: x && x.chap }));
+ } else if (raw.ntBook) {
+ out.ntBook = raw.ntBook;
+ out.ntChap = raw.ntChap ?? 1;
+ } else {
+ out.ntList = [{ book: 'Matthew', chap: 1 }];
+ }
+ return out;
+ }
+
  function loadState() {
  let raw = localStorage.getItem(STORAGE_KEY);
  if (!raw) {
@@ -2528,7 +2560,7 @@ body.cards-top-collapsed .cards-mode-stack {
  stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
  settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
  booksFound: Array.isArray(parsed.booksFound) ? parsed.booksFound : [],
- readingTracker: { ...DEFAULT_STATE.readingTracker, ...(parsed.readingTracker || {}) },
+ readingTracker: cloneReadingTrackerState(parsed.readingTracker),
  verses: Array.isArray(parsed.verses) && parsed.verses.length ? parsed.verses : DEFAULT_STATE.verses.map(v => ({...v})),
  categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_STATE.categories]
  };
@@ -6833,7 +6865,7 @@ body.cards-top-collapsed .cards-mode-stack {
  ...DEFAULT_STATE,
  ...payload,
  booksFound: Array.isArray(payload.booksFound) ? payload.booksFound : [],
- readingTracker: { ...DEFAULT_STATE.readingTracker, ...(payload.readingTracker || {}) },
+ readingTracker: cloneReadingTrackerState(payload.readingTracker),
  stats: { ...DEFAULT_STATE.stats, ...(payload.stats || {}) },
  settings: { ...DEFAULT_STATE.settings, ...(payload.settings || {}) }
  };
@@ -6924,16 +6956,22 @@ body.cards-top-collapsed .cards-mode-stack {
  }
  t.psalmsChap = Math.max(1, Math.min(150, parseInt(t.psalmsChap, 10) || 1));
  t.proverbsChap = Math.max(1, Math.min(31, parseInt(t.proverbsChap, 10) || 1));
- t.otList = t.otList.map(item => {
+ for (let i = 0; i < t.otList.length; i++) {
+ const item = t.otList[i];
  const book = (item && OT_CHAPTERS.some(x => x[0] === item.book)) ? item.book : 'Genesis';
  const maxC = getChapterMax(OT_CHAPTERS, book);
- return { book, chap: Math.max(1, Math.min(maxC, parseInt(item && item.chap, 10) || 1)) };
- });
- t.ntList = t.ntList.map(item => {
+ const chap = Math.max(1, Math.min(maxC, parseInt(item && item.chap, 10) || 1));
+ if (!item || typeof item !== 'object') t.otList[i] = { book, chap };
+ else { item.book = book; item.chap = chap; }
+ }
+ for (let i = 0; i < t.ntList.length; i++) {
+ const item = t.ntList[i];
  const book = (item && NT_CHAPTERS.some(x => x[0] === item.book)) ? item.book : 'Matthew';
  const maxC = getChapterMax(NT_CHAPTERS, book);
- return { book, chap: Math.max(1, Math.min(maxC, parseInt(item && item.chap, 10) || 1)) };
- });
+ const chap = Math.max(1, Math.min(maxC, parseInt(item && item.chap, 10) || 1));
+ if (!item || typeof item !== 'object') t.ntList[i] = { book, chap };
+ else { item.book = book; item.chap = chap; }
+ }
  return t;
  }
 
@@ -7020,7 +7058,8 @@ body.cards-top-collapsed .cards-mode-stack {
  delBtn.textContent = '🗑 Remove';
  delBtn.setAttribute('aria-label', `Remove ${entry.book}`);
  delBtn.onclick = () => {
- arr.splice(rowIdx, 1);
+ const liveArr = which === 'ot' ? ensureTrackerState().otList : ensureTrackerState().ntList;
+ if (liveArr.length > 1) liveArr.splice(rowIdx, 1);
  saveState();
  renderReadingTracker();
  };
@@ -7039,8 +7078,11 @@ body.cards-top-collapsed .cards-mode-stack {
  sel.appendChild(opt);
  });
  sel.onchange = (e) => {
- entry.book = e.target.value;
- entry.chap = 1;
+ const liveArr = which === 'ot' ? ensureTrackerState().otList : ensureTrackerState().ntList;
+ const liveEntry = liveArr[rowIdx];
+ if (!liveEntry) return;
+ liveEntry.book = e.target.value;
+ liveEntry.chap = 1;
  saveState();
  renderReadingTracker();
  };
@@ -7073,16 +7115,24 @@ body.cards-top-collapsed .cards-mode-stack {
  inp.setAttribute('aria-label', `${entry.book} chapter`);
  inp.onfocus = () => { try { inp.select(); } catch (e) {} };
  inp.oninput = () => {
+ const liveArr = which === 'ot' ? ensureTrackerState().otList : ensureTrackerState().ntList;
+ const liveEntry = liveArr[rowIdx];
+ if (!liveEntry) return;
+ const liveMax = getChapterMax(list, liveEntry.book);
  const n = parseInt(inp.value, 10);
  if (!isNaN(n)) {
- entry.chap = Math.max(1, Math.min(maxChap, n));
+ liveEntry.chap = Math.max(1, Math.min(liveMax, n));
  saveState();
  }
  };
  inp.onblur = () => {
+ const liveArr = which === 'ot' ? ensureTrackerState().otList : ensureTrackerState().ntList;
+ const liveEntry = liveArr[rowIdx];
+ if (!liveEntry) return;
+ const liveMax = getChapterMax(list, liveEntry.book);
  const n = parseInt(inp.value, 10);
- entry.chap = isNaN(n) ? 1 : Math.max(1, Math.min(maxChap, n));
- inp.value = String(entry.chap);
+ liveEntry.chap = isNaN(n) ? 1 : Math.max(1, Math.min(liveMax, n));
+ inp.value = String(liveEntry.chap);
  saveState();
  };
 
@@ -7122,6 +7172,7 @@ body.cards-top-collapsed .cards-mode-stack {
  if ($('trk-pr-chap')) $('trk-pr-chap').value = t.proverbsChap;
  renderTestamentRows('ot');
  renderTestamentRows('nt');
+ if (typeof updateScrollFabs === 'function') requestAnimationFrame(updateScrollFabs);
  }
 
  function initReadingTrackerEvents() {
