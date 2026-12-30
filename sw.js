@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bible-word-v24-cache';
+const CACHE_NAME = 'bible-word-v25-cache';
 const APP_SHELL = [
   './',
   './index.html',
@@ -41,37 +41,40 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Always bypass cache for live GitHub version checks
+  // Always bypass cache for manual "Check for Updates" requests
   if (url.searchParams.has('vcheck')) {
     event.respondWith(fetch(req, { cache: 'no-store' }));
     return;
   }
 
-  // Network-first for HTML / navigation so GitHub updates load immediately when online
+  // Cache-first for HTML / navigation so installed version stays locked until user approves an update
   if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
     event.respondWith(
-      fetch(req).then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, clone));
-        }
-        return res;
-      }).catch(() => caches.match(req).then((c) => c || caches.match('./index.html')))
+      caches.match('./index.html').then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put('./index.html', clone));
+          }
+          return res;
+        });
+      })
     );
     return;
   }
 
-  // Cache-first with background refresh for icons & manifest
+  // Cache-first for icons & manifest
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkFetch = fetch(req).then((res) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
         if (res && res.status === 200) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, clone));
         }
         return res;
-      }).catch(() => cached);
-      return cached || networkFetch;
+      });
     })
   );
 });
