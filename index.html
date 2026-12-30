@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Bible Word">
-<meta name="app-version" content="23">
+<meta name="app-version" content="24">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
@@ -157,7 +157,7 @@ html, body {
 }
 .bottom-nav-handle:active { transform: scale(0.97); }
 .bottom-nav {
- display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+ display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
  padding: 6px 10px 8px; background: var(--surface); border-top: 1px solid var(--border);
  backdrop-filter: blur(12px); flex-shrink: 0;
  touch-action: none;
@@ -1412,6 +1412,175 @@ body.cards-top-collapsed .cards-mode-stack {
  .nav-btn { padding: 2px 4px; font-size: 0.68rem; gap: 1px; }
  .nav-btn .ico { font-size: 1.05rem; }
 }
+
+/* ===== v24 Bible Reading Tracker Tab ===== */
+.trk-table {
+ display: flex;
+ flex-direction: column;
+ gap: 10px;
+}
+.trk-head {
+ display: grid;
+ grid-template-columns: minmax(0, 1.15fr) minmax(136px, 0.95fr);
+ gap: 10px;
+ padding: 6px 10px;
+ border-radius: 10px;
+ background: rgba(99, 102, 241, 0.10);
+ border: 1px solid var(--border);
+ font-size: 0.78rem;
+ font-weight: 800;
+ text-transform: uppercase;
+ letter-spacing: 0.04em;
+ color: var(--primary);
+}
+.trk-row {
+ display: grid;
+ grid-template-columns: minmax(0, 1.15fr) minmax(136px, 0.95fr);
+ gap: 10px;
+ align-items: end;
+ padding: 10px;
+ border-radius: 14px;
+ background: var(--surface-strong);
+ border: 1.5px solid var(--border);
+ box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+.trk-book-col {
+ display: flex;
+ flex-direction: column;
+ gap: 4px;
+ min-width: 0;
+}
+.trk-row-lbl {
+ font-size: 0.72rem;
+ font-weight: 800;
+ color: var(--muted);
+ text-transform: uppercase;
+ letter-spacing: 0.03em;
+}
+.trk-select {
+ width: 100%;
+ padding: 9px 10px;
+ font-size: 0.94rem;
+ font-weight: 700;
+ border-radius: 10px;
+ border: 1.5px solid var(--border);
+ background: var(--surface);
+ color: var(--text);
+}
+.trk-fixed-book {
+ width: 100%;
+ padding: 9px 11px;
+ font-size: 0.94rem;
+ font-weight: 800;
+ border-radius: 10px;
+ border: 1.5px solid var(--border);
+ background: rgba(99, 102, 241, 0.07);
+ color: var(--text);
+}
+.trk-chap-col {
+ display: flex;
+ align-items: center;
+ justify-content: center;
+}
+.trk-stepper {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px;
+ width: 100%;
+}
+.trk-step-btn {
+ width: 38px;
+ height: 38px;
+ flex-shrink: 0;
+ border-radius: 10px;
+ border: 1.5px solid var(--border);
+ background: var(--surface);
+ color: var(--primary);
+ font-size: 1.25rem;
+ font-weight: 900;
+ line-height: 1;
+ display: grid;
+ place-items: center;
+ cursor: pointer;
+ box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+ transition: transform 0.1s ease, background 0.14s ease;
+ -webkit-tap-highlight-color: transparent;
+}
+.trk-step-btn:active {
+ transform: scale(0.92);
+ background: rgba(99, 102, 241, 0.14);
+}
+.trk-chap-box {
+ flex: 1;
+ min-width: 56px;
+ display: flex;
+ align-items: center;
+ justify-content: center;
+ gap: 3px;
+ padding: 4px 6px;
+ border-radius: 10px;
+ border: 1.5px solid var(--border);
+ background: var(--surface);
+}
+.trk-chap-input {
+ width: 42px;
+ padding: 4px 2px !important;
+ border: none !important;
+ background: transparent !important;
+ text-align: center;
+ font-size: 1rem !important;
+ font-weight: 900;
+ color: var(--text);
+ -moz-appearance: textfield;
+}
+.trk-chap-input::-webkit-outer-spin-button,
+.trk-chap-input::-webkit-inner-spin-button {
+ -webkit-appearance: none;
+ margin: 0;
+}
+.trk-chap-input:focus {
+ outline: none;
+}
+.trk-chap-max {
+ font-size: 0.78rem;
+ font-weight: 700;
+ color: var(--muted);
+ white-space: nowrap;
+}
+@media (min-width: 700px) and (min-height: 550px) {
+ .trk-head, .trk-row {
+ grid-template-columns: minmax(0, 1.3fr) minmax(190px, 0.85fr);
+ gap: 16px;
+ padding: 12px 16px;
+ }
+ .trk-select, .trk-fixed-book {
+ padding: 11px 14px;
+ font-size: 1.04rem;
+ }
+ .trk-step-btn {
+ width: 44px;
+ height: 44px;
+ font-size: 1.35rem;
+ }
+ .trk-chap-input {
+ width: 50px;
+ font-size: 1.12rem !important;
+ }
+ .trk-chap-max {
+ font-size: 0.88rem;
+ }
+}
+@media (max-height: 549px) and (orientation: landscape) {
+ .trk-table { gap: 6px; }
+ .trk-head { padding: 4px 8px; }
+ .trk-row { padding: 6px 8px; gap: 8px; }
+ .trk-select, .trk-fixed-book { padding: 6px 8px; font-size: 0.86rem; }
+ .trk-step-btn { width: 32px; height: 32px; font-size: 1.1rem; }
+ .trk-chap-box { padding: 2px 4px; }
+ .trk-chap-input { width: 36px; font-size: 0.9rem !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1422,7 +1591,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <div class="brand">
  <div class="brand-badge">📖</div>
  <span>Bible Word</span>
- <span class="brand-ver" id="topbar-version-pill">v23</span>
+ <span class="brand-ver" id="topbar-version-pill">v24</span>
  </div>
  <div class="top-stats">
  <button class="install-pill" id="btn-install-top" title="Install App">⬇ Install</button>
@@ -1871,10 +2040,97 @@ body.cards-top-collapsed .cards-mode-stack {
 
  
 
+ <!-- TRACKER TAB -->
+ <section id="tab-tracker" class="tab-panel">
+ <div class="card tracker-card">
+ <h3>📖 Bible Reading Tracker</h3>
+ <p class="small-note" style="margin:0 0 12px;">Track your current chapter so you know right where to pick up reading next. Tapping <strong>+</strong> on the last chapter of a book automatically rolls over to the next book.</p>
+
+ <div class="trk-table" role="table" aria-label="Bible Reading Tracker">
+ <div class="trk-head" role="row">
+ <div role="columnheader">Book of the Bible</div>
+ <div role="columnheader" style="text-align:center;">Chapter</div>
+ </div>
+
+ <!-- Row 1: Old Testament -->
+ <div class="trk-row" role="row">
+ <div class="trk-book-col" role="cell">
+ <span class="trk-row-lbl">Old Testament</span>
+ <select id="trk-ot-book" class="trk-select" aria-label="Old Testament book"></select>
+ </div>
+ <div class="trk-chap-col" role="cell">
+ <div class="trk-stepper">
+ <button type="button" class="trk-step-btn" id="trk-ot-dec" aria-label="Previous Old Testament chapter">−</button>
+ <div class="trk-chap-box">
+ <input type="number" inputmode="numeric" id="trk-ot-chap" class="trk-chap-input" min="1" max="50" value="1" aria-label="Old Testament chapter">
+ <span class="trk-chap-max" id="trk-ot-max">/ 50</span>
+ </div>
+ <button type="button" class="trk-step-btn" id="trk-ot-inc" aria-label="Next Old Testament chapter">+</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Row 2: Psalms (Fixed) -->
+ <div class="trk-row" role="row">
+ <div class="trk-book-col" role="cell">
+ <span class="trk-row-lbl">Psalms</span>
+ <div class="trk-fixed-book">Psalms</div>
+ </div>
+ <div class="trk-chap-col" role="cell">
+ <div class="trk-stepper">
+ <button type="button" class="trk-step-btn" id="trk-ps-dec" aria-label="Previous Psalm">−</button>
+ <div class="trk-chap-box">
+ <input type="number" inputmode="numeric" id="trk-ps-chap" class="trk-chap-input" min="1" max="150" value="1" aria-label="Psalm chapter">
+ <span class="trk-chap-max">/ 150</span>
+ </div>
+ <button type="button" class="trk-step-btn" id="trk-ps-inc" aria-label="Next Psalm">+</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Row 3: Proverbs (Fixed) -->
+ <div class="trk-row" role="row">
+ <div class="trk-book-col" role="cell">
+ <span class="trk-row-lbl">Proverbs</span>
+ <div class="trk-fixed-book">Proverbs</div>
+ </div>
+ <div class="trk-chap-col" role="cell">
+ <div class="trk-stepper">
+ <button type="button" class="trk-step-btn" id="trk-pr-dec" aria-label="Previous Proverb">−</button>
+ <div class="trk-chap-box">
+ <input type="number" inputmode="numeric" id="trk-pr-chap" class="trk-chap-input" min="1" max="31" value="1" aria-label="Proverbs chapter">
+ <span class="trk-chap-max">/ 31</span>
+ </div>
+ <button type="button" class="trk-step-btn" id="trk-pr-inc" aria-label="Next Proverb">+</button>
+ </div>
+ </div>
+ </div>
+
+ <!-- Row 4: New Testament -->
+ <div class="trk-row" role="row">
+ <div class="trk-book-col" role="cell">
+ <span class="trk-row-lbl">New Testament</span>
+ <select id="trk-nt-book" class="trk-select" aria-label="New Testament book"></select>
+ </div>
+ <div class="trk-chap-col" role="cell">
+ <div class="trk-stepper">
+ <button type="button" class="trk-step-btn" id="trk-nt-dec" aria-label="Previous New Testament chapter">−</button>
+ <div class="trk-chap-box">
+ <input type="number" inputmode="numeric" id="trk-nt-chap" class="trk-chap-input" min="1" max="28" value="1" aria-label="New Testament chapter">
+ <span class="trk-chap-max" id="trk-nt-max">/ 28</span>
+ </div>
+ <button type="button" class="trk-step-btn" id="trk-nt-inc" aria-label="Next New Testament chapter">+</button>
+ </div>
+ </div>
+ </div>
+ </div>
+ </div>
+ </section>
+
  <!-- SETTINGS TAB -->
  <section id="tab-settings" class="tab-panel">
  <div class="card" id="updates-card">
- <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v23</span></h3>
+ <h3>🔄 App Updates <span class="pill" id="updates-version-pill">v24</span></h3>
  <p class="small-note" style="margin:0 0 8px;">Checks GitHub for a newer version of Bible Word. If an update is found, a banner will appear at the top where you can choose to Update or Dismiss.</p>
  <div class="row" style="align-items:center;">
  <button class="btn btn-primary btn-sm" id="btn-check-updates" type="button">🔄 Check for Updates</button>
@@ -2041,12 +2297,12 @@ body.cards-top-collapsed .cards-mode-stack {
 
  <div class="card" id="about-card">
  <button class="settings-collapse-btn" data-settings-target="settings-about-body" type="button" aria-expanded="false">
- <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v23</span></span>
+ <span>ℹ️ About Bible Word <span class="pill" id="about-version-pill">v24</span></span>
  <span class="settings-chev" aria-hidden="true">▾</span>
  </button>
  <div class="settings-collapse-body" id="settings-about-body">
- <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v23</span> • <strong>Build:</strong> Dec 26, 2026</p>
- <p class="small-note" style="margin:0;">Height-aware iPad/phone detection, dedicated side-by-side phone landscape layout, zero-clip iPad landscape &amp; long-word auto-sizing, per-device Display Scale control, top-banner version badge, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
+ <p class="small-note" style="margin:0 0 6px;"><strong>Version:</strong> <span id="about-version-text">Bible Word v24</span> • <strong>Build:</strong> Dec 30, 2026</p>
+ <p class="small-note" style="margin:0;">Bible Reading Tracker tab (Old Testament, Psalms, Proverbs, and New Testament with exact 66-book chapter counts, +/− steppers, and automatic book/testament rollover), height-aware iPad/phone detection, dedicated side-by-side phone landscape layout, zero-clip iPad landscape &amp; long-word auto-sizing, per-device Display Scale control, top-banner version badge, Verses tools placed between letters and wheel, chooser-first Cards tab with exclusive Voice (verse-only compare with Category &amp; Reference header) and Flashcard modes (defaulting to Full verse), long-word green/red slow-blink spell-check repair mode, floating bottom-right scroll arrows, realistic acoustic chimes &amp; stereo soundscapes, realistic weather animations, collapsible Settings tiles, single-rotation Memory mode, Word Search Maps, 66-book Scramble, and offline PWA support.</p>
  </div>
  </div>
  </section>
@@ -2063,6 +2319,7 @@ body.cards-top-collapsed .cards-mode-stack {
  <button class="nav-btn" data-tab="books"><span class="ico">🗺️</span>Books</button>
  <button class="nav-btn" data-tab="library"><span class="ico">📚</span>Library</button>
  <button class="nav-btn" data-tab="cards"><span class="ico">🃏</span>Cards</button>
+ <button class="nav-btn" data-tab="tracker"><span class="ico">📖</span>Tracker</button>
  </nav>
  </div>
 </div>
@@ -2161,7 +2418,7 @@ body.cards-top-collapsed .cards-mode-stack {
 
 <script>
 (() => {
- const APP_VERSION_NUM = 23;
+ const APP_VERSION_NUM = 24;
  const APP_VERSION = 'v' + APP_VERSION_NUM;
  const UPDATE_FLAG_KEY = 'bible_word_updated_to';
  const STORAGE_KEY = 'bible_word_v1';
@@ -2204,6 +2461,7 @@ body.cards-top-collapsed .cards-mode-stack {
  categories: ['Peace', 'Strength', 'Survival Verses', 'Promises', 'Wisdom'],
  currentVerseId: 'demo-1',
  booksFound: [],
+ readingTracker: { otBook: 'Genesis', otChap: 1, psalmsChap: 1, proverbsChap: 1, ntBook: 'Matthew', ntChap: 1 },
  stats: { points: 0, stars: 0, wordsSolved: 0, versesSolved: 0, tokensFound: 0, flashcardsMastered: 0, spinsUsed: 0, customAdded: 0, scramblesWon: 0 },
  settings: {
  theme: 'jewel', ambient: true, sfx: true, bgm: false, bgmTrack: 'rain', bgmVol: 35,
@@ -2232,6 +2490,7 @@ body.cards-top-collapsed .cards-mode-stack {
  stats: { ...DEFAULT_STATE.stats, ...(parsed.stats || {}) },
  settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
  booksFound: Array.isArray(parsed.booksFound) ? parsed.booksFound : [],
+ readingTracker: { ...DEFAULT_STATE.readingTracker, ...(parsed.readingTracker || {}) },
  verses: Array.isArray(parsed.verses) && parsed.verses.length ? parsed.verses : DEFAULT_STATE.verses.map(v => ({...v})),
  categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_STATE.categories]
  };
@@ -4145,6 +4404,8 @@ body.cards-top-collapsed .cards-mode-stack {
  state.settings.fcRevealMode = 'all';
  resetFcReveal();
  setCardsMode(null);
+ initReadingTrackerEvents();
+ renderReadingTracker();
  resetVoicePanelForCard();
  $('fc-card').classList.remove('flipped');
  switchTab('cards');
@@ -6531,6 +6792,7 @@ body.cards-top-collapsed .cards-mode-stack {
  ...DEFAULT_STATE,
  ...payload,
  booksFound: Array.isArray(payload.booksFound) ? payload.booksFound : [],
+ readingTracker: { ...DEFAULT_STATE.readingTracker, ...(payload.readingTracker || {}) },
  stats: { ...DEFAULT_STATE.stats, ...(payload.stats || {}) },
  settings: { ...DEFAULT_STATE.settings, ...(payload.settings || {}) }
  };
@@ -6541,6 +6803,7 @@ body.cards-top-collapsed .cards-mode-stack {
  renderLibrary();
  renderFlashcards();
  renderBadges();
+ if (typeof renderReadingTracker === 'function') renderReadingTracker();
  startPuzzle(state.verses[0].id);
  showToast(`Restored ${state.verses.length} verses & all settings!`);
  } catch (e) { showToast('Invalid backup JSON format.'); }
@@ -6578,6 +6841,173 @@ body.cards-top-collapsed .cards-mode-stack {
  applyBackupJSON(txt);
  };
 
+
+ // ===== BIBLE READING TRACKER (66 BOOKS, EXACT CHAPTERS, AUTO-ROLLOVER) =====
+ const OT_CHAPTERS = [
+ ['Genesis', 50], ['Exodus', 40], ['Leviticus', 27], ['Numbers', 36], ['Deuteronomy', 34],
+ ['Joshua', 24], ['Judges', 21], ['Ruth', 4], ['1 Samuel', 31], ['2 Samuel', 24],
+ ['1 Kings', 22], ['2 Kings', 25], ['1 Chronicles', 29], ['2 Chronicles', 36], ['Ezra', 10],
+ ['Nehemiah', 13], ['Esther', 10], ['Job', 42], ['Psalms', 150], ['Proverbs', 31],
+ ['Ecclesiastes', 12], ['Song of Solomon', 8], ['Isaiah', 66], ['Jeremiah', 52], ['Lamentations', 5],
+ ['Ezekiel', 48], ['Daniel', 12], ['Hosea', 14], ['Joel', 3], ['Amos', 9],
+ ['Obadiah', 1], ['Jonah', 4], ['Micah', 7], ['Nahum', 3], ['Habakkuk', 3],
+ ['Zephaniah', 3], ['Haggai', 2], ['Zechariah', 14], ['Malachi', 4]
+ ];
+ const NT_CHAPTERS = [
+ ['Matthew', 28], ['Mark', 16], ['Luke', 24], ['John', 21], ['Acts', 28],
+ ['Romans', 16], ['1 Corinthians', 16], ['2 Corinthians', 13], ['Galatians', 6], ['Ephesians', 6],
+ ['Philippians', 4], ['Colossians', 4], ['1 Thessalonians', 5], ['2 Thessalonians', 3], ['1 Timothy', 6],
+ ['2 Timothy', 4], ['Titus', 3], ['Philemon', 1], ['Hebrews', 13], ['James', 5],
+ ['1 Peter', 5], ['2 Peter', 3], ['1 John', 5], ['2 John', 1], ['3 John', 1],
+ ['Jude', 1], ['Revelation', 22]
+ ];
+
+ function ensureTrackerState() {
+ if (!state.readingTracker || typeof state.readingTracker !== 'object') {
+ state.readingTracker = { ...DEFAULT_STATE.readingTracker };
+ }
+ const t = state.readingTracker;
+ if (!OT_CHAPTERS.some(b => b[0] === t.otBook)) t.otBook = 'Genesis';
+ if (!NT_CHAPTERS.some(b => b[0] === t.ntBook)) t.ntBook = 'Matthew';
+ const otMax = (OT_CHAPTERS.find(b => b[0] === t.otBook) || ['Genesis', 50])[1];
+ const ntMax = (NT_CHAPTERS.find(b => b[0] === t.ntBook) || ['Matthew', 28])[1];
+ t.otChap = Math.max(1, Math.min(otMax, parseInt(t.otChap, 10) || 1));
+ t.psalmsChap = Math.max(1, Math.min(150, parseInt(t.psalmsChap, 10) || 1));
+ t.proverbsChap = Math.max(1, Math.min(31, parseInt(t.proverbsChap, 10) || 1));
+ t.ntChap = Math.max(1, Math.min(ntMax, parseInt(t.ntChap, 10) || 1));
+ return t;
+ }
+
+ function populateTrackerSelects() {
+ const otSel = $('trk-ot-book');
+ const ntSel = $('trk-nt-book');
+ if (otSel && !otSel.options.length) {
+ OT_CHAPTERS.forEach(([name]) => {
+ const opt = document.createElement('option');
+ opt.value = name;
+ opt.textContent = name;
+ otSel.appendChild(opt);
+ });
+ }
+ if (ntSel && !ntSel.options.length) {
+ NT_CHAPTERS.forEach(([name]) => {
+ const opt = document.createElement('option');
+ opt.value = name;
+ opt.textContent = name;
+ ntSel.appendChild(opt);
+ });
+ }
+ }
+
+ function renderReadingTracker() {
+ populateTrackerSelects();
+ const t = ensureTrackerState();
+ const otMax = (OT_CHAPTERS.find(b => b[0] === t.otBook) || ['Genesis', 50])[1];
+ const ntMax = (NT_CHAPTERS.find(b => b[0] === t.ntBook) || ['Matthew', 28])[1];
+
+ if ($('trk-ot-book')) $('trk-ot-book').value = t.otBook;
+ if ($('trk-ot-chap')) { $('trk-ot-chap').value = t.otChap; $('trk-ot-chap').max = otMax; }
+ if ($('trk-ot-max')) $('trk-ot-max').textContent = `/ ${otMax}`;
+
+ if ($('trk-ps-chap')) $('trk-ps-chap').value = t.psalmsChap;
+ if ($('trk-pr-chap')) $('trk-pr-chap').value = t.proverbsChap;
+
+ if ($('trk-nt-book')) $('trk-nt-book').value = t.ntBook;
+ if ($('trk-nt-chap')) { $('trk-nt-chap').value = t.ntChap; $('trk-nt-chap').max = ntMax; }
+ if ($('trk-nt-max')) $('trk-nt-max').textContent = `/ ${ntMax}`;
+ }
+
+ function stepTestamentTracker(which, delta) {
+ const t = ensureTrackerState();
+ const list = which === 'ot' ? OT_CHAPTERS : NT_CHAPTERS;
+ const bookKey = which === 'ot' ? 'otBook' : 'ntBook';
+ const chapKey = which === 'ot' ? 'otChap' : 'ntChap';
+ let idx = list.findIndex(b => b[0] === t[bookKey]);
+ if (idx < 0) idx = 0;
+ const maxChap = list[idx][1];
+ let nextChap = t[chapKey] + delta;
+ if (nextChap > maxChap) {
+ idx = (idx + 1) % list.length;
+ t[bookKey] = list[idx][0];
+ t[chapKey] = 1;
+ } else if (nextChap < 1) {
+ idx = (idx - 1 + list.length) % list.length;
+ t[bookKey] = list[idx][0];
+ t[chapKey] = list[idx][1];
+ } else {
+ t[chapKey] = nextChap;
+ }
+ playChime('tap');
+ saveState();
+ renderReadingTracker();
+ }
+
+ function stepFixedTracker(chapKey, maxChap, delta) {
+ const t = ensureTrackerState();
+ let nextChap = t[chapKey] + delta;
+ if (nextChap > maxChap) nextChap = 1;
+ else if (nextChap < 1) nextChap = maxChap;
+ t[chapKey] = nextChap;
+ playChime('tap');
+ saveState();
+ renderReadingTracker();
+ }
+
+ function initReadingTrackerEvents() {
+ populateTrackerSelects();
+ if ($('trk-ot-book')) {
+ $('trk-ot-book').onchange = (e) => {
+ const t = ensureTrackerState();
+ t.otBook = e.target.value;
+ t.otChap = 1;
+ saveState();
+ renderReadingTracker();
+ };
+ }
+ if ($('trk-nt-book')) {
+ $('trk-nt-book').onchange = (e) => {
+ const t = ensureTrackerState();
+ t.ntBook = e.target.value;
+ t.ntChap = 1;
+ saveState();
+ renderReadingTracker();
+ };
+ }
+ if ($('trk-ot-dec')) $('trk-ot-dec').onclick = () => stepTestamentTracker('ot', -1);
+ if ($('trk-ot-inc')) $('trk-ot-inc').onclick = () => stepTestamentTracker('ot', 1);
+ if ($('trk-ps-dec')) $('trk-ps-dec').onclick = () => stepFixedTracker('psalmsChap', 150, -1);
+ if ($('trk-ps-inc')) $('trk-ps-inc').onclick = () => stepFixedTracker('psalmsChap', 150, 1);
+ if ($('trk-pr-dec')) $('trk-pr-dec').onclick = () => stepFixedTracker('proverbsChap', 31, -1);
+ if ($('trk-pr-inc')) $('trk-pr-inc').onclick = () => stepFixedTracker('proverbsChap', 31, 1);
+ if ($('trk-nt-dec')) $('trk-nt-dec').onclick = () => stepTestamentTracker('nt', -1);
+ if ($('trk-nt-inc')) $('trk-nt-inc').onclick = () => stepTestamentTracker('nt', 1);
+
+ const bindChapInput = (id, getMax, setVal) => {
+ const el = $(id);
+ if (!el) return;
+ const commit = () => {
+ const maxC = getMax();
+ const n = Math.max(1, Math.min(maxC, parseInt(el.value, 10) || 1));
+ setVal(n);
+ saveState();
+ renderReadingTracker();
+ };
+ el.onchange = commit;
+ el.onblur = commit;
+ el.onfocus = () => { try { el.select(); } catch (e) {} };
+ };
+ bindChapInput('trk-ot-chap', () => {
+ const t = ensureTrackerState();
+ return (OT_CHAPTERS.find(b => b[0] === t.otBook) || ['Genesis', 50])[1];
+ }, (n) => { ensureTrackerState().otChap = n; });
+ bindChapInput('trk-ps-chap', () => 150, (n) => { ensureTrackerState().psalmsChap = n; });
+ bindChapInput('trk-pr-chap', () => 31, (n) => { ensureTrackerState().proverbsChap = n; });
+ bindChapInput('trk-nt-chap', () => {
+ const t = ensureTrackerState();
+ return (NT_CHAPTERS.find(b => b[0] === t.ntBook) || ['Matthew', 28])[1];
+ }, (n) => { ensureTrackerState().ntChap = n; });
+ }
+
  // ===== NAVIGATION & COLLAPSIBLE PANELS =====
  let activeTab = 'play';
  let lastMainTab = 'play';
@@ -6594,6 +7024,7 @@ body.cards-top-collapsed .cards-mode-stack {
  if (tab === 'library') renderLibrary();
  if (tab !== 'cards' && typeof stopVoiceRecognition === 'function' && voiceListening) stopVoiceRecognition('Paused');
  if (tab === 'cards') { setCardsMode(null); renderFlashcards(); }
+ if (tab === 'tracker') renderReadingTracker();
  if (tab === 'settings') { syncSettingsUI(); renderBadges(); }
  if (typeof updateScrollFabs === 'function') { requestAnimationFrame(updateScrollFabs); setTimeout(updateScrollFabs, 120); }
  }

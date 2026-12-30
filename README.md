@@ -1,6 +1,6 @@
-# Bible Word (v23)
+# Bible Word (v24)
 
-**Bible Word** is an offline-capable Progressive Web App (PWA) for Android and iPad designed to help you memorize Scripture and master all 66 books of the Bible through interactive word puzzles, word-search maps, single-rotation **◔ Memory** drills, book scrambles, and voice-checked flashcards.
+**Bible Word** is an offline-capable Progressive Web App (PWA) for Android and iPad designed to help you memorize Scripture, master all 66 books of the Bible, and track your daily Bible reading across the Old Testament, Psalms, Proverbs, and New Testament.
 
 ---
 
@@ -8,29 +8,32 @@
 
 | File | Purpose |
 | :--- | :--- |
-| `index.html` | Complete single-file web application (HTML, CSS, and JavaScript) for **Bible Word v23** |
+| `index.html` | Complete single-file web application (HTML, CSS, and JavaScript) for **Bible Word v24** |
 | `manifest.json` | Web App Manifest for installing Bible Word to Android and iPad Home Screens |
-| `sw.js` | Network-first service worker (`bible-word-v23-cache`) with offline caching and `?vcheck=` live update bypass |
+| `sw.js` | Network-first service worker (`bible-word-v24-cache`) with offline caching and `?vcheck=` live update bypass |
 | `icon-192.png` | Standard 192×192 app icon |
 | `icon-512.png` | High-resolution 512×512 app icon |
 | `icon-maskable-512.png` | Android adaptive maskable 512×512 app icon (safe-zone padded) |
 | `apple-touch-icon.png` | iPad / iOS 180×180 Home Screen icon |
-| `README.md` | Documentation, feature overview, and deployment guide for v23 |
+| `README.md` | Documentation, feature overview, and deployment guide for v24 |
 
 ---
 
-## What's New in v23
+## What's New in v24
 
-* **Restored Phone Portrait Mode:** Removed the extra v22 phone-portrait shrinking so portrait mode returns to its clean default sizing (while keeping the optional per-device **Display Scale** in **⚙️ Settings → 🎨 Themes & Atmosphere**).
-* **Height-Aware iPad Detection:** Tablet layouts now require **both** screen width (`700px+`) and height (`550px+`), preventing landscape phones from triggering oversized iPad tiles, cards, and wheels across any tab.
-* **Dedicated Side-by-Side Phone Landscape Layout:** Rotating a phone to landscape switches **Verses** into a compact side-by-side layout—verse letters and preview on the left, collapsible **`🛠 Tools`** and a height-fitted Letter Wheel on the right—along with compact landscape spacing across **Books**, **Library**, **Cards**, and **Settings**.
-* **Zero-Clip iPad Landscape:** Clamped the right-hand Letter Wheel to both column width and remaining vertical height (with perimeter-safe tile radius) so 10–12 letter wheels never clip, and preserved automatic long-word shrinking inside the left verse board and preview bar.
+* **New `📖 Tracker` Tab (5th Bottom Tab):** A dedicated two-column **Book of the Bible | Chapter** reading tracker with 4 rows:
+  * **Old Testament:** Picker for all **39 Old Testament books** (Genesis–Malachi) with exact chapter counts and `−` / `+` steppers.
+  * **Psalms (Fixed):** Locked to **Psalms** (`1–150`) with `−` / `+` steppers.
+  * **Proverbs (Fixed):** Locked to **Proverbs** (`1–31`) with `−` / `+` steppers.
+  * **New Testament:** Picker for all **27 New Testament books** (Matthew–Revelation) with exact chapter counts and `−` / `+` steppers.
+* **Automatic Book & Testament Rollover:** Tapping `+` on the last chapter of an OT or NT book automatically advances to Chapter 1 of the next book (looping **Malachi 4 → Genesis 1**, **Revelation 22 → Matthew 1**, **Psalm 150 → 1**, and **Proverbs 31 → 1**), and `−` steps cleanly backward across book and testament boundaries.
+* **Direct Chapter Entry & Backup Sync:** Tap any chapter number to type your starting chapter directly. All 4 reading spots save automatically and are included in **⚙️ Settings → Backup & Restore** `.json` exports and imports.
 
 ---
 
 ## Deploying to GitHub Pages
 
-1. Unzip `Bible-Word-v23.zip`.
+1. Unzip `Bible-Word-v24.zip`.
 2. Open your **Bible Word** GitHub repository on the `main` branch.
 3. Click **Add file → Upload files**, select all 8 extracted files (`index.html`, `manifest.json`, `sw.js`, `README.md`, and all 4 `.png` icons), and click **Commit changes**.
 4. Wait 1–2 minutes for the **Actions** tab to finish deploying GitHub Pages.
